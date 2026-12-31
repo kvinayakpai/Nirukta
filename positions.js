@@ -55,15 +55,27 @@ const KG_POSITIONS = {
   'devapi_shantanu':         [340, 1225, 14],
   'vishvamitra_nadya':       [690, 1225, 15],
 
-  // ── Tier 8: Acharyas & Tradition (y 1335–1415) ──────────────────────
-  'yaska':                   [550, 1335, 20],
-  'shakatayana':             [115, 1365, 14],
-  'gargya':                  [275, 1405, 14],
-  'varsyayani_audumbarayana':[445, 1405, 14],
-  'agrayana':                [655, 1405, 14],
-  'shakapuni':               [825, 1365, 14],
-  'aitihasika_nairukta':     [985, 1405, 14],
-  'durga_sarup':             [550, 1435, 14],
+  // ── Tier 8: Naigama — Similes & Homonyms (y 1340–1435) ──────────────
+  'dayabhaga_putrika':       [135, 1345, 14],
+  'upama_nirukta':           [345, 1345, 17],
+  'anukarana_shabda':        [565, 1345, 14],
+  'dyavaprthivi_namani':     [785, 1345, 15],
+  'aikapadika_naigama':      [995, 1345, 17],
+  'anavagata_samskara':      [145, 1435, 14],
+  'jathara_vyutpatti':       [355, 1435, 14],
+  'vishnu_trivikrama':       [565, 1435, 15],
+  'indra_rshi_samvada':      [785, 1435, 15],
+  'bekanata_kusida':         [995, 1435, 14],
+
+  // ── Tier 9: Acharyas & Tradition (y 1560–1660) ──────────────────────
+  'yaska':                   [550, 1560, 20],
+  'shakatayana':             [115, 1590, 14],
+  'gargya':                  [275, 1630, 14],
+  'varsyayani_audumbarayana':[445, 1630, 14],
+  'agrayana':                [655, 1630, 14],
+  'shakapuni':               [825, 1590, 14],
+  'aitihasika_nairukta':     [985, 1630, 14],
+  'durga_sarup':             [550, 1660, 14],
 };
 
 if (typeof window !== 'undefined') {
