@@ -1,0 +1,3018 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4ead8">
+<title>ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ — ಯಾಸ್ಕಮುನಿ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ead8; --bg-2:#ebdfc7; --ink:#1f1a13; --ink-soft:#4a3f30; --ink-fade:#7a6c54;
+  --rule:#d6c599; --rule-soft:#e6d8b0; --paper:#fbf5e6; --paper-2:#f6ecd2;
+  --hl:#f9d57a; --rust:#9e3a1a;
+
+  /* Tier colors matching Tatva Jalam palette */
+  --t-shastra:#8b1e1a;
+  --t-padajata:#a83f1a;
+  --t-bhavavikara:#b8702a;
+  --t-vyutpatti:#3f7a4a;
+  --t-kautsa:#2f6e7a;
+  --t-prayojana:#3a4a7a;
+  --t-acharya:#6a2e5a;
+
+  /* Edge colors matching Tatva Jalam palette */
+  --e-is-a:#5a5a5a;
+  --e-includes:#3a6a3a;
+  --e-leads-to:#2e6a7a;
+  --e-opposite-of:#8a3a3a;
+  --e-antidote-to:#3a6a7a;
+  --e-arises-from:#7a4a2a;
+  --e-predicates-on:#4a3a7a;
+  --e-grounded-in:#7a5a3a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100svh;margin:0;padding:0}
+body{
+  background:
+    radial-gradient(ellipse at 20% -10%, #f9efd9 0%, transparent 55%),
+    radial-gradient(ellipse at 110% 110%, #ead9b3 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans Kannada','Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+.app{
+  position:relative;z-index:1;
+  max-width:840px;margin:0 auto;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+}
+
+/* ============ HEADER ============ */
+header.top{
+  position:sticky;top:0;z-index:12;
+  display:flex;align-items:center;gap:10px;
+  padding:max(10px,env(safe-area-inset-top,0)) 14px 10px;
+  background:#f4ead8;
+  border-bottom:1px solid var(--rule);
+}
+header .brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+header .brand .name{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-weight:700;font-size:16px;line-height:1.25;
+  color:var(--ink);cursor:pointer;
+}
+header .brand .crumb{
+  font-size:11px;letter-spacing:.12em;
+  color:var(--ink-fade);white-space:nowrap;flex:0 0 auto;
+}
+header .lang{
+  display:flex;gap:0;background:var(--paper);border:1px solid var(--rule);
+  border-radius:8px;overflow:hidden;font-size:11.5px;flex-shrink:0;
+}
+header .lang button{
+  background:transparent;border:0;color:var(--ink-soft);
+  padding:6px 10px;cursor:pointer;font-family:'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;
+  font-size:11.5px;font-weight:500;
+}
+header .lang button.on{background:var(--ink);color:var(--paper)}
+header .lang button + button{border-left:1px solid var(--rule)}
+
+/* ============ SUBHEADER / VIEW TABS ============ */
+.subhead{
+  display:flex;gap:0;border-bottom:1px solid var(--rule);background:#f4ead8;
+  position:sticky;top:49px;z-index:11;
+}
+.subhead button{
+  flex:1;padding:10px 4px;background:transparent;border:0;
+  font-family:'Noto Sans Kannada',sans-serif;color:var(--ink-fade);
+  font-size:12.5px;font-weight:500;letter-spacing:.03em;cursor:pointer;
+  transition:color .15s, box-shadow .15s;
+}
+.subhead button:hover{color:var(--ink-soft)}
+.subhead button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2.5px 0 var(--ink)}
+
+/* ============ SEARCH ============ */
+.search{
+  padding:10px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft);
+  position:sticky;top:88px;z-index:10;
+}
+.search input{
+  width:100%;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);font-family:'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;
+  font-size:13.5px;color:var(--ink);
+}
+.search input:focus{outline:0;border-color:var(--rust);box-shadow:0 0 0 2px rgba(158,58,26,.12)}
+
+/* ============ MAIN ============ */
+main{flex:1;padding:8px 0 76px}
+#view-map{padding-bottom:24px;min-height:0}
+.hl{background:var(--hl);padding:0 2px;border-radius:2px}
+
+/* ============ CHAPTERS & PREFACE ============ */
+.ch-grid{
+  display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 4px;align-items:center;
+}
+.ch-btn{
+  min-width:34px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);color:var(--ink);font-size:13px;font-weight:500;
+  cursor:pointer;font-family:'Noto Sans Kannada',sans-serif;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.ch-btn:hover:not(:disabled){border-color:var(--rust);color:var(--rust)}
+.ch-btn.active{background:var(--rust);color:#fff;border-color:var(--rust);font-weight:600}
+.ch-btn.planned{
+  opacity:.52;cursor:not-allowed;background:var(--bg-2);border-style:dashed;
+  font-size:12px;padding:5px 8px;min-width:28px;color:var(--ink-fade);
+}
+.ch-planned-note{
+  width:100%;font-size:11.5px;color:var(--ink-fade);margin-top:4px;
+}
+.ch-list-wrap{padding:10px 14px 36px}
+.ch-hd{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;
+  font-size:20px;font-weight:700;color:var(--ink);margin:6px 0 2px;line-height:1.35;
+}
+.ch-sub{
+  font-size:12px;color:var(--ink-fade);margin-bottom:12px;line-height:1.5;
+}
+.ch-nav-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin:14px 0 8px;flex-wrap:wrap;
+}
+.ch-nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--paper);color:var(--rust);font-family:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:background .15s, border-color .15s;
+}
+.ch-nav-btn:hover{background:var(--paper-2);border-color:var(--rust)}
+.ch-nav-btn.primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+.ch-nav-btn.primary:hover{opacity:.92}
+
+/* Preface cards */
+.pref-card{
+  margin:12px 0;padding:16px 18px;border-radius:10px;
+  background:var(--paper);border:1px solid var(--rule);
+  box-shadow:0 1px 4px rgba(31,26,19,.04);
+}
+.pref-badge{
+  display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  color:var(--rust);background:rgba(158,58,26,.09);
+  padding:2px 8px;border-radius:10px;margin-bottom:8px;
+}
+.pref-card h2{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;
+  font-size:17.5px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.4;
+}
+.pref-meta{
+  font-size:11.5px;color:var(--ink-fade);margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--rule-soft);
+}
+.pref-body{
+  font-size:14.5px;line-height:1.85;color:var(--ink-soft);white-space:pre-wrap;
+}
+
+/* Chapter controls */
+.ch-controls{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin:12px 0 14px;padding-bottom:12px;
+  border-bottom:1px solid var(--rule-soft);
+}
+.ch-select-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+.sh-dropdown{
+  padding:6px 10px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;
+  outline:none;cursor:pointer;max-width:260px;
+}
+.ch-toggle-group{
+  display:flex;background:var(--paper-2);border:1px solid var(--rule);
+  border-radius:10px;overflow:hidden;padding:2px;
+}
+.ch-toggle-btn{
+  background:transparent;border:none;color:var(--ink-fade);
+  padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;
+  border-radius:8px;transition:background .15s, color .15s;font-family:inherit;
+}
+.ch-toggle-btn.active{background:var(--rust);color:#fff}
+
+/* Concepts index inside chapters */
+.ch-section-hd{
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-fade);
+  margin:18px 0 8px;border-top:1px solid var(--rule);padding-top:12px;
+}
+.ch-concept-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:7px 2px;border-bottom:1px solid var(--rule-soft);
+}
+.ch-concept-label{font-size:14px;color:var(--rust);cursor:pointer;font-weight:600}
+.ch-concept-label:hover{text-decoration:underline}
+.ch-verses{font-size:11.5px;color:var(--ink-fade);white-space:nowrap}
+
+/* Section cards */
+.sl-card{
+  background:var(--paper);border:1px solid var(--rule);border-radius:10px;
+  padding:14px 16px;margin-bottom:12px;scroll-margin-top:150px;
+  transition:border-color .25s, box-shadow .25s;
+}
+.sl-card.flash{
+  border-color:var(--rust);
+  box-shadow:0 0 0 3px rgba(158,58,26,.18);
+}
+.sl-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  flex-wrap:wrap;margin-bottom:6px;
+}
+.sl-ref{
+  font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--rust);
+}
+.sl-pages{font-size:11px;color:var(--ink-fade)}
+.sl-topic{
+  font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.4;
+}
+.sl-verse{
+  font-size:16px;line-height:1.85;color:var(--ink);white-space:pre-wrap;
+  margin-bottom:8px;padding:11px 14px;
+  background:linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+  border-left:3px solid var(--rule);border-radius:0 6px 6px 0;
+  font-family:'Tiro Kannada','Noto Sans Kannada',serif;
+}
+body.script-dev .sl-verse{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;
+  font-size:17.5px;line-height:1.8;
+}
+.sl-toggle-btn{
+  background:transparent;border:1px solid var(--rule);color:var(--rust);
+  padding:5px 12px;border-radius:12px;font-size:11.5px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  transition:background .15s, border-color .15s;margin-top:4px;font-family:inherit;
+}
+.sl-toggle-btn:hover{background:var(--paper-2);border-color:var(--rust)}
+.sl-meaning{
+  font-size:14.5px;line-height:1.85;color:var(--ink-soft);white-space:pre-wrap;
+  margin-top:10px;padding:12px 14px;
+  background:rgba(0,0,0,0.018);border-left:3px solid var(--rust);
+  border-radius:0 6px 6px 0;font-family:'Noto Sans Kannada',sans-serif;
+}
+.sl-meaning.collapsed{display:none}
+.sl-concepts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule-soft)}
+.sl-concept-chip{
+  font-size:11.5px;background:var(--rust);color:#fff;border-radius:12px;
+  padding:3px 10px;cursor:pointer;font-weight:500;
+  transition:opacity .15s, transform .1s;
+}
+.sl-concept-chip:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ============ BROWSE ============ */
+.tier-section{padding:12px 14px 4px}
+.tier-section .tier-head{
+  display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap;
+}
+.tier-section .tier-dot{
+  display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0;
+}
+.tier-section .tier-name{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:16px;font-weight:700;
+}
+.tier-section .tier-gloss{font-size:11.5px;color:var(--ink-fade)}
+.tier-section .tier-count{font-size:11px;color:var(--ink-fade);margin-left:auto}
+ul.entry-list{list-style:none;margin:0;padding:0 14px 10px}
+ul.entry-list li{
+  padding:10px 12px;margin:5px 0;border-radius:8px;
+  background:var(--paper);border:1px solid var(--rule-soft);
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  cursor:pointer;transition:transform .08s, border-color .08s;
+}
+ul.entry-list li:hover{border-color:var(--rule);transform:translateY(-1px)}
+ul.entry-list li .label{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:16px;font-weight:600;color:var(--ink);
+}
+ul.entry-list li .sub{font-size:12px;color:var(--ink-fade);margin-top:2px;line-height:1.4}
+ul.entry-list li .ref{font-size:11px;color:var(--ink-fade);white-space:nowrap}
+
+/* ============ FOCUS ============ */
+.focus-card{
+  margin:10px 14px;padding:16px 18px;border-radius:10px;
+  background:var(--paper);border:1px solid var(--rule);
+}
+.focus-card .tier-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-fade);
+}
+.focus-card .tier-badge .tdot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+}
+.focus-card h1{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-weight:700;font-size:24px;
+  margin:8px 0 4px;line-height:1.3;
+}
+.focus-card .subtitle{font-size:13.5px;color:var(--ink-soft);font-style:normal;margin-bottom:10px}
+.focus-card .note{font-size:14.5px;line-height:1.8;color:var(--ink);margin:8px 0}
+.focus-card .yaska-box{
+  font-size:13.5px;line-height:1.7;color:var(--ink-soft);
+  padding:10px 12px;background:var(--paper-2);border-left:3px solid var(--rust);
+  border-radius:0 6px 6px 0;margin:10px 0;
+}
+.focus-card .yaska-prefix{font-weight:700;color:var(--rust)}
+.focus-card .focus-shloka{
+  margin:14px 0 10px;padding:12px 14px;
+  border-left:3px solid var(--rule);
+  background:linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+  border-radius:0 6px 6px 0;
+}
+.focus-card .focus-shloka .shloka-script{
+  font-family:'Tiro Kannada','Noto Sans Kannada',serif;
+  font-size:16.5px;line-height:1.75;white-space:pre-wrap;color:var(--ink);
+}
+body.script-dev .focus-card .focus-shloka .shloka-script{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;
+  font-size:18px;
+}
+.focus-card .focus-shloka .shloka-ref{
+  font-size:11px;color:var(--ink-fade);margin-top:6px;text-align:right;
+}
+.focus-card .focus-shloka .shloka-attr{
+  font-size:10.5px;color:var(--ink-fade);margin-top:2px;text-align:right;
+}
+.focus-sections{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--rule-soft);
+}
+.focus-sections .fs-label{font-size:11.5px;color:var(--ink-fade);margin-right:4px}
+.sec-jump-chip{
+  font-size:11.5px;font-weight:600;color:var(--rust);background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:12px;padding:3px 10px;cursor:pointer;
+}
+.sec-jump-chip:hover{background:var(--rust);color:#fff;border-color:var(--rust)}
+.relations{margin:0 14px 40px}
+.relations h2{
+  font-family:'Noto Sans Kannada',sans-serif;font-weight:700;font-size:14.5px;
+  margin:14px 0 6px;color:var(--ink-soft);
+}
+.relations ul{list-style:none;margin:0;padding:0}
+.relations li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+  padding:9px 10px;margin:4px 0;border-radius:6px;
+  background:var(--paper);border:1px solid var(--rule-soft);cursor:pointer;
+  transition:transform .08s, border-color .08s;
+}
+.relations li:hover{border-color:var(--rule);transform:translateX(2px)}
+.relations li .edge-type{
+  font-size:10.5px;padding:2px 7px;border-radius:3px;color:#fff;font-weight:600;
+  white-space:nowrap;
+}
+.relations li .edge-label{font-size:12.5px;color:var(--ink-soft)}
+.relations li .other{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:14.5px;
+  font-weight:600;color:var(--ink);text-align:right;
+}
+
+/* ============ MAP (canvas-based) ============ */
+.map-controls-panel{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:12px;margin:10px 14px 12px;padding:10px 14px;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;
+}
+.map-control-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-control-label{font-weight:600;color:var(--ink-soft);font-size:12.5px;white-space:nowrap}
+.map-dropdown{
+  padding:6px 10px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;
+  outline:none;cursor:pointer;
+}
+.map-hint{font-size:11.5px;color:var(--ink-fade)}
+.map-canvas-wrap{
+  position:relative;width:calc(100% - 28px);margin:0 14px;height:520px;
+  overflow:hidden;background:var(--paper);border-radius:10px;
+  border:1px solid var(--rule);box-sizing:border-box;
+}
+#map-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#map-canvas:active{cursor:grabbing}
+.map-minimap{
+  position:absolute;bottom:10px;right:10px;border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;background:var(--paper);opacity:.9;
+}
+.map-zoom-btns{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px}
+.map-zoom-btns button{
+  width:30px;height:30px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);color:var(--ink);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.map-zoom-btns button:hover{background:var(--paper-2);border-color:var(--rust);color:var(--rust)}
+.map-tooltip{
+  position:absolute;pointer-events:none;background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:6px;padding:6px 10px;
+  font-size:12px;max-width:220px;opacity:0;transition:opacity .12s;
+  white-space:pre-line;z-index:10;line-height:1.45;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.map-tooltip.visible{opacity:1}
+.map-drawer{
+  margin:12px 14px 0;padding:12px 14px;background:var(--paper);
+  border:1px solid var(--rule);border-radius:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.map-drawer-info{flex:1;min-width:200px}
+.map-drawer-title{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.map-drawer-sub{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.map-drawer-tier{font-size:11px;color:var(--ink-fade);margin-top:4px}
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 14px 0;
+  font-size:11.5px;color:var(--ink-soft);
+}
+.map-legend-item{display:inline-flex;align-items:center;gap:5px}
+.map-legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.empty-msg{
+  padding:28px 16px;text-align:center;color:var(--ink-fade);font-size:14px;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  position:fixed;bottom:0;left:0;right:0;z-index:15;
+  padding:8px 14px max(8px,env(safe-area-inset-bottom,0));
+  background:rgba(244,234,216,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--rule);
+  font-size:11px;color:var(--ink-fade);text-align:center;
+}
+@media (max-width:520px){
+  header .brand .name{font-size:14.5px}
+  header .brand .crumb{display:none}
+  .map-canvas-wrap{height:430px}
+  .map-minimap{display:none}
+}
+</style>
+</head>
+<body class="lang-kn script-kn">
+<div class="app">
+
+<header class="top">
+  <div class="brand">
+    <span class="name" id="brand-name" onclick="setView('chapters', null, 0)">ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ</span>
+    <span class="crumb" id="brand-crumb">ಯಾಸ್ಕಮುನಿ</span>
+  </div>
+  <div class="lang" id="script-tabs" aria-label="ಮೂಲಪಠ್ಯ ಲಿಪಿ">
+    <button data-script="kn" class="on">ಕನ್ನಡ</button>
+    <button data-script="dev">देवनागरी</button>
+  </div>
+</header>
+
+<nav class="subhead" id="view-tabs">
+  <button data-view="chapters" class="on">ಅಧ್ಯಾಯಗಳು</button>
+  <button data-view="browse">ಸೂಚಿ</button>
+  <button data-view="focus">ವಿವರಣೆ</button>
+  <button data-view="map">ನಕ್ಷೆ</button>
+</nav>
+
+<section class="search" id="search-bar">
+  <input id="q" type="search" placeholder="ಪ್ರಸ್ತಾವನೆ, ಖಂಡಗಳು, ಪರಿಕಲ್ಪನೆ ಅಥವಾ ಶ್ಲೋಕ ಹುಡುಕಿ…" autocomplete="off" />
+</section>
+
+<main>
+  <div id="view-chapters"></div>
+  <div id="view-browse" hidden></div>
+  <div id="view-focus" hidden></div>
+  <div id="view-map" hidden></div>
+</main>
+
+</div>
+
+<footer>
+  <span id="stats"></span>
+</footer>
+
+<script>
+/* === inlined from data.js === */
+/* data.js — Nirukta Concept Knowledge Graph (Preface & Chapter 1)
+ *
+ * Schema modeled directly on kvinayakpai/Bhagavadgita (Tatva Jalam).
+ * Default language is Kannada (kn), with dev/en fields prepared for future
+ * multi-script expansion.
+ */
+
+const TIERS = [
+  { id: 'shastra',     kn: 'ಶಾಸ್ತ್ರ-ಮೂಲ',         dev: 'शास्त्रमूलम्',            en: 'Treatise & Textual Tradition',  gloss: { kn: 'ಸಮಾಮ್ನಾಯ, ನಿರುಕ್ತ, ನಿಘಂಟು ಸಂಕಲನ ಮತ್ತು ಪಾಠಪರಂಪರೆ' } },
+  { id: 'padajata',    kn: 'ಚತುರ್ವಿಧ ಪದಜಾತ',      dev: 'चतुर्विधं पदजातम्',       en: 'Four Word Classes',             gloss: { kn: 'ನಾಮ, ಆಖ್ಯಾತ, ಉಪಸರ್ಗ ಮತ್ತು ನಿಪಾತಗಳು' } },
+  { id: 'bhavavikara', kn: 'ಭಾವವಿಕಾರ · ಶಬ್ದ',      dev: 'भावविकाराः शब्दश्च',      en: 'Becoming & Word-Permanence',    gloss: { kn: 'ಷಡ್ಭಾವವಿಕಾರಗಳು, ಭಾವ–ಸತ್ತ್ವ ಭೇದ, ಇಂದ್ರಿಯಾನಿತ್ಯತ್ವ' } },
+  { id: 'vyutpatti',   kn: 'ನಾಮಾಖ್ಯಾತಜತ್ವ',        dev: 'नामाख्यातजत्वम्',         en: 'Verbal Derivation Debate',      gloss: { kn: 'ಧಾತು, ಶಾಕಟಾಯನ ಸಿದ್ಧಾಂತ, ಗಾರ್ಗ್ಯನ ಪೂರ್ವಪಕ್ಷ' } },
+  { id: 'kautsa',      kn: 'ಕೌತ್ಸವಾದ · ವೇದಾರ್ಥ',   dev: 'कौत्सवादः वेदार्थश्च',    en: 'Kautsa & Vedic Meaningfulness', gloss: { kn: 'ಮಂತ್ರಾನರ್ಥಕತ್ವ ವಾದ, ಸಾರ್ಥಕತ್ವ, ಪದಪಾಠ, ದೇವತಾಲಿಂಗ' } },
+  { id: 'prayojana',   kn: 'ಪ್ರಯೋಜನ · ಜ್ಞಾನಪ್ರಶಂಸೆ', dev: 'प्रयोजनं ज्ञानप्रशंसा', en: 'Purpose & Praise of Knowledge', gloss: { kn: 'ವ್ಯಾಕರಣ ಕಾರ್ತ್ಸ್ನ್ಯ, ಸ್ಥಾಣುರ್ಭಾರಹಾರ, ವಾಕ್‌ದರ್ಶನ' } },
+  { id: 'acharya',     kn: 'ಆಚಾರ್ಯರು · ಸಂಪ್ರದಾಯ',  dev: 'आचार्याः सम्प्रदायश्च',   en: 'Authorities & Commentators',    gloss: { kn: 'ಯಾಸ್ಕ, ಶಾಕಟಾಯನ, ಗಾರ್ಗ್ಯ, ವಾರ್ಷ್ಯಾಯಣಿ, ದುರ್ಗ, ಸರೂಪ್' } },
+];
+
+const TIER_COLOR = {
+  shastra:     '#8b1e1a',
+  padajata:    '#a83f1a',
+  bhavavikara: '#b8702a',
+  vyutpatti:   '#3f7a4a',
+  kautsa:      '#2f6e7a',
+  prayojana:   '#3a4a7a',
+  acharya:     '#6a2e5a',
+};
+
+const TIER_INDEX = {};
+TIERS.forEach((t, i) => { TIER_INDEX[t.id] = i; });
+
+const CHAPTER_META = [
+  { ch: 0,  status: 'ready',   kn: 'ಪ್ರಸ್ತಾವನೆ',                  dev: 'प्रस्तावना',       en: 'Preface (Sarup 1920 & 1926)' },
+  { ch: 1,  status: 'ready',   kn: 'ಪ್ರಥಮೋಽಧ್ಯಾಯಃ · ಪದಜಾತ-ವೇದಾರ್ಥ', dev: 'प्रथमोऽध्यायः',    en: 'Four Word Classes, Etymology & Kautsa' },
+  { ch: 2,  status: 'planned', kn: 'ದ್ವಿತೀಯೋಽಧ್ಯಾಯಃ · ನಿರುಕ್ತ ಸಿದ್ಧಾಂತ', dev: 'द्वितीयोऽध्यायः', en: 'Principles of Etymology' },
+  { ch: 3,  status: 'planned', kn: 'ತೃತೀಯೋಽಧ್ಯಾಯಃ · ಉಪಮೆ-ಸಮಾನಾರ್ಥ',  dev: 'तृतीयोऽध्यायः',    en: 'Similes & Synonyms' },
+  { ch: 4,  status: 'planned', kn: 'ಚತುರ್ಥೋಽಧ್ಯಾಯಃ · ಅನೇಕಾರ್ಥ',     dev: 'चतुर्थोऽध्यायः',   en: 'Homonyms (Naigama)' },
+  { ch: 5,  status: 'planned', kn: 'ಪಂಚಮೋಽಧ್ಯಾಯಃ · ಅನೇಕಾರ್ಥ-೨',     dev: 'पञ्चमोऽध्यायः',    en: 'Homonyms (cont.)' },
+  { ch: 6,  status: 'planned', kn: 'ಷಷ್ಠೋಽಧ್ಯಾಯಃ · ಅನೇಕಾರ್ಥ-೩',      dev: 'षष्ठोऽध्यायः',     en: 'Homonyms (cont.)' },
+  { ch: 7,  status: 'planned', kn: 'ಸಪ್ತಮೋಽಧ್ಯಾಯಃ · ದೈವತ ಕಾಂಡ',     dev: 'सप्तमोऽध्यायः',    en: 'Deities (Daivata)' },
+  { ch: 8,  status: 'planned', kn: 'ಅಷ್ಟಮೋಽಧ್ಯಾಯಃ · ಅಗ್ನಿ-ಆಪ್ರಿ',    dev: 'अष्टमोऽध्यायः',    en: 'Draviṇodā, Barhis & Āprī' },
+  { ch: 9,  status: 'planned', kn: 'ನವಮೋಽಧ್ಯಾಯಃ · ಪೃಥ್ವಿಸ್ಥಾನ',     dev: 'नवमोऽध्यायः',     en: 'Terrestrial Beings' },
+  { ch: 10, status: 'planned', kn: 'ದಶಮೋಽಧ್ಯಾಯಃ · ಅಂತರಿಕ್ಷಸ್ಥಾನ',   dev: 'दशमोऽध्यायः',     en: 'Atmospheric Deities' },
+  { ch: 11, status: 'planned', kn: 'ಏಕಾದಶೋಽಧ್ಯಾಯಃ · ಆಪ್ತ್ಯ-ಸರಸ್ವತೀ', dev: 'एकादशोऽध्यायः',   en: 'Āptyas & Goddesses' },
+  { ch: 12, status: 'planned', kn: 'ದ್ವಾದಶೋಽಧ್ಯಾಯಃ · ದ್ಯುಸ್ಥಾನ',     dev: 'द्वादशोऽध्यायः',   en: 'Celestial Deities' },
+];
+
+const NODES = [
+  /* ── SHASTRA (4) ── */
+  {
+    id: 'samamnaya', tier: 'shastra',
+    kn: 'ಸಮಾಮ್ನಾಯ (ನಿಘಂಟು)', dev: 'समाम्नायः', en: 'Samāmnāya (Nighaṇṭu)',
+    title: { kn: 'ಸಮಾಮ್ನಾಯ — ಪರಂಪರಾಗತ ವೇದಪದಗಳ ಪಟ್ಟಿ', en: 'Traditional List of Vedic Words' },
+    note: { kn: 'ವೇದಮಂತ್ರಗಳಿಂದ ಆರಿಸಿ ಪರಂಪರೆಯ ಮೂಲಕ ಹಸ್ತಾಂತರಗೊಂಡ ಪದಗಳ ಪಟ್ಟಿಯೇ ಸಮಾಮ್ನಾಯ. ಇದನ್ನು ‘ನಿಘಂಟವಃ’ ಎಂದು ಕರೆಯುತ್ತಾರೆ. ‘ನಿಗಮ’ (ವೇದೋಲ್ಲೇಖ), ‘ಹನ್’ (ಜೋಡಿಸುವುದು) ಅಥವಾ ‘ಹೃ’ (ಸಂಗ್ರಹಿಸುವುದು) ಧಾತುಗಳಿಂದ ಯಾಸ್ಕರು ಇದನ್ನು ವ್ಯುತ್ಪನ್ನಗೊಳಿಸುತ್ತಾರೆ.' },
+    highlight: { kn: 'ದುರ್ಗಾಚಾರ್ಯರು “ಗೌಃ” ಶಬ್ದದಿಂದ “ದೇವಪತ್ನೀ”ವರೆಗಿನ ೫ ಅಧ್ಯಾಯಗಳ ಪಟ್ಟಿಯನ್ನು ಸಮಾಮ್ನಾಯವೆಂದು ಗುರುತಿಸುತ್ತಾರೆ; ಸರೂಪ್ ಅವರು ಇದನ್ನು “traditional list” ಎಂದು ಸ್ಪಷ್ಟಪಡಿಸುತ್ತಾರೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧', sections: ['1.1']
+  },
+  {
+    id: 'nirukta', tier: 'shastra',
+    kn: 'ನಿರುಕ್ತ', dev: 'निरुक्तम्', en: 'Nirukta',
+    title: { kn: 'ನಿರುಕ್ತ — ವೇದಪದಗಳ ವ್ಯುತ್ಪತ್ತಿಶಾಸ್ತ್ರ', en: 'Science of Vedic Etymology & Semantics' },
+    note: { kn: 'ಸಮಾಮ್ನಾಯಕ್ಕೆ (ನಿಘಂಟುವಿಗೆ) ಯಾಸ್ಕಮುನಿಗಳು ನೀಡಿದ ಅರ್ಥವಿವರಣೆಯೇ ನಿರುಕ್ತ. ಆರು ವೇದಾಂಗಗಳಲ್ಲಿ ಒಂದಾದ ಇದು ವೇದಮಂತ್ರಗಳ ನಿಖರ ಅರ್ಥ, ಪದವಿಭಾಗ ಮತ್ತು ದೇವತಾಜ್ಞಾನವನ್ನು ತಿಳಿಸುತ್ತದೆ.' },
+    highlight: { kn: 'ಸರೂಪ್ (ಆಕ್ಸ್‌ಫರ್ಡ್, ೧೯೨೦): ವ್ಯುತ್ಪತ್ತಿ ಮತ್ತು ಅರ್ಥಶಾಸ್ತ್ರದಲ್ಲಿ ಯಾಸ್ಕರು ಪ್ಲೇಟೋ ಹಾಗೂ ಅರಿಸ್ಟಾಟಲ್‌ಗಿಂತ ಬಹಳ ಮುಂದಿದ್ದಾರೆ.' },
+    refs: 'ಪ್ರಸ್ತಾವನೆ · ನಿರುಕ್ತ ೧.೧ · ೧.೧೫', sections: ['1.1', '1.15']
+  },
+  {
+    id: 'nighantu_compilation', tier: 'shastra',
+    kn: 'ನಿಘಂಟು ಸಂಕಲನ', dev: 'निघण्टुसंकलनम्', en: 'Compilation of Nighaṇṭu',
+    title: { kn: 'ನಿಘಂಟು ಸಂಕಲನ — ಋಷಿಪರಂಪರೆ ಮತ್ತು ಬಿಲ್ಮಗ್ರಹಣ', en: 'Origin of Nighaṇṭu, Veda & Vedāṅgas' },
+    note: { kn: 'ಧರ್ಮವನ್ನು ಪ್ರತ್ಯಕ್ಷ ಸಾಕ್ಷಾತ್ಕರಿಸಿಕೊಂಡ ಋಷಿಗಳು ಮಂತ್ರಗಳನ್ನು ಉಪದೇಶದ ಮೂಲಕ ಮುಂದಿನವರಿಗೆ ನೀಡಿದರು. ಮೌಖಿಕ ಗ್ರಹಣಶಕ್ತಿ ಕ್ಷೀಣಿಸಿದ ಮುಂದಿನ ಪೀಳಿಗೆಯವರು ಅರ್ಥಗ್ರಹಣಕ್ಕಾಗಿ (‘ಬಿಲ್ಮಗ್ರಹಣಾಯ’) ನಿಘಂಟು, ವೇದ ಮತ್ತು ವೇದಾಂಗಗಳನ್ನು ಸಂಕಲಿಸಿದರು.' },
+    refs: 'ನಿರುಕ್ತ ೧.೨೦', sections: ['1.20']
+  },
+  {
+    id: 'recensions', tier: 'shastra',
+    kn: 'ಪಾಠಪರಂಪರೆಗಳು (Kn)', dev: 'पाठपरम्पराः', en: 'Two Recensions & Kannada MS',
+    title: { kn: 'ಸಂಕ್ಷಿಪ್ತ–ವಿಸ್ತೃತ ಪಾಠಗಳು ಮತ್ತು ‘Kn’ ಕನ್ನಡ ಹಸ್ತಪ್ರತಿ', en: 'Shorter vs Longer Recension' },
+    note: { kn: 'ಸರೂಪ್ ಅವರು ೬೫ ಹಸ್ತಪ್ರತಿಗಳ (೩೭ ಸ್ವತಃ ಪರಾಮರ್ಶಿಸಿದ) ಆಧಾರದ ಮೇಲೆ ನಿರುಕ್ತದಲ್ಲಿ ಸಂಕ್ಷಿಪ್ತ ಮತ್ತು ವಿಸ್ತೃತ ಎಂಬ ಎರಡು ಪಾಠಪರಂಪರೆಗಳನ್ನು ಗುರುತಿಸಿದ್ದಾರೆ. ವಿಸ್ತೃತ ಪಾಠದ ಸೇರ್ಪಡೆಗಳನ್ನು […] ಆವರಣದಲ್ಲಿ ಗುರುತಿಸಲಾಗಿದೆ.' },
+    highlight: { kn: 'ಲಾಹೋರ್ ಪಂಜಾಬ್ ವಿಶ್ವವಿದ್ಯಾಲಯದಲ್ಲಿರುವ ‘Kn’ ಎಂಬ ಹಳೆಯ ಕನ್ನಡ ಲಿಪಿಯ ತಾಳೆಗರಿ ಹಸ್ತಪ್ರತಿ (೯೪+೧ ಪತ್ರಗಳು, ಕನಿಷ್ಠ ೩೦೦ ವರ್ಷಗಳಷ್ಟು ಪ್ರಾಚೀನ) ಸಂಕ್ಷಿಪ್ತ ಪಾಠಕ್ಕೆ ಸೇರಿದ್ದು, ೧.೯ರಂತಹ ಕಡೆ ಮಹತ್ವದ ಪಾಠವನ್ನು ನೀಡಿದೆ.' },
+    refs: 'ಪ್ರಸ್ತಾವನೆ · ನಿರುಕ್ತ ೧.೯', sections: ['1.9']
+  },
+
+  /* ── PADAJATA (8) ── */
+  {
+    id: 'chaturvidha_pada', tier: 'padajata',
+    kn: 'ಚತುರ್ವಿಧ ಪದಜಾತ', dev: 'चतुर्विधं पदजातम्', en: 'Four Classes of Words',
+    title: { kn: 'ಚತುರ್ವಿಧ ಪದಜಾತ — ನಾಲ್ಕು ಪದಪ್ರಕಾರಗಳು', en: 'Fourfold Classification of Words' },
+    note: { kn: 'ಯಾಸ್ಕರು ಭಾಷೆಯ ಎಲ್ಲಾ ಪದಗಳನ್ನು ನಾಮ, ಆಖ್ಯಾತ, ಉಪಸರ್ಗ ಮತ್ತು ನಿಪಾತ ಎಂಬ ನಾಲ್ಕು ವರ್ಗಗಳಾಗಿ ವಿಭಜಿಸುತ್ತಾರೆ. ಅಧ್ಯಾಯ ೧.೧–೧.೧೧ರಲ್ಲಿ ಇವುಗಳನ್ನು ಕ್ರಮವಾಗಿ ನಿರೂಪಿಸಲಾಗಿದೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧ · ೧.೧೨', sections: ['1.1', '1.12']
+  },
+  {
+    id: 'nama', tier: 'padajata',
+    kn: 'ನಾಮ', dev: 'नाम', en: 'Nāma (Noun)',
+    title: { kn: 'ನಾಮ — ಸತ್ತ್ವಪ್ರಧಾನ ಪದ', en: 'Noun (Entity-Predominant)' },
+    note: { kn: 'ಸತ್ತ್ವ (ದ್ರವ್ಯ/ವಸ್ತು) ಪ್ರಧಾನವಾಗಿರುವ ಪದವೇ ನಾಮ. ಆರಂಭದಿಂದ ಅಂತ್ಯದವರೆಗಿನ ಕ್ರಿಯೆಯೂ ಮೂರ್ತವಾಗಿ ಸತ್ತ್ವರೂಪ ತಾಳಿದಾಗ ನಾಮವಾಗುತ್ತದೆ — ಉದಾ: ‘ವ್ರಜ್ಯಾ’ (ಗಮನ), ‘ಪಕ್ತಿಃ’ (ಪಾಕ). ‘ಅದು’ ಎಂಬ ಸರ್ವನಾಮದಿಂದ ಗೌಃ, ಅಶ್ವಃ ಮುಂತಾದವುಗಳನ್ನು ಸೂಚಿಸುತ್ತಾರೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧', sections: ['1.1']
+  },
+  {
+    id: 'akhyata', tier: 'padajata',
+    kn: 'ಆಖ್ಯಾತ', dev: 'आख्यातम्', en: 'Ākhyāta (Verb)',
+    title: { kn: 'ಆಖ್ಯಾತ — ಭಾವಪ್ರಧಾನ ಕ್ರಿಯಾಪದ', en: 'Verb (Becoming-Predominant)' },
+    note: { kn: 'ಭಾವ (ಕ್ರಿಯೆ/ಆಗುವಿಕೆ) ಪ್ರಧಾನವಾಗಿರುವ ಪದವೇ ಆಖ್ಯಾತ. ಪೂರ್ವಾವಸ್ಥೆಯಿಂದ ಅಪರಾವಸ್ಥೆಯತ್ತ ಕ್ರಮವಾಗಿ ನಡೆಯುವ ಕ್ರಿಯೆಯನ್ನು ಇದು ಹೇಳುತ್ತದೆ — ಉದಾ: ‘ವ್ರಜತಿ’ (ಹೋಗುತ್ತಾನೆ), ‘ಪಚತಿ’ (ಅಡುಗೆ ಮಾಡುತ್ತಾನೆ). ‘ಭವತಿ’ ಎಂಬುದರಿಂದ ಆಸ್ತೆ, ಶೇತೆ ಮುಂತಾದ ಭಾವಗಳು ಸೂಚಿಸಲ್ಪಡುತ್ತವೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧', sections: ['1.1']
+  },
+  {
+    id: 'upasarga', tier: 'padajata',
+    kn: 'ಉಪಸರ್ಗ', dev: 'उपसर्गः', en: 'Upasarga (Preposition)',
+    title: { kn: 'ಉಪಸರ್ಗ — ಅರ್ಥದ್ಯೋತಕ / ಅರ್ಥವಾಚಕ', en: 'Prepositions / Preverbs' },
+    note: { kn: '‘ಆ, ಪ್ರ, ಪರಾ, ಅಭಿ, ಪ್ರತಿ, ಅತಿ, ಸು, ನಿರ್, ದುರ್, ನಿ, ಅವ, ಉದ್, ಸಮ್, ವಿ, ಅಪ, ಅನು, ಅಪಿ, ಉಪ, ಪರಿ, ಅಧಿ’ ಮುಂತಾದ ೨೦ ಉಪಸರ್ಗಗಳ ಅರ್ಥವೈವಿಧ್ಯವನ್ನು ಯಾಸ್ಕರು ವಿವರಿಸುತ್ತಾರೆ.' },
+    highlight: { kn: 'ಶಾಕಟಾಯನ: ಉಪಸರ್ಗಗಳು ಸ್ವತಂತ್ರ ಅರ್ಥಹೀನ, ದ್ಯೋತಕ ಮಾತ್ರ. ಗಾರ್ಗ್ಯ: ಅವಕ್ಕೆ ನಾನಾ ಸ್ವತಂತ್ರ ಅರ್ಥಗಳಿದ್ದು, ನಾಮ-ಆಖ್ಯಾತಗಳ ಅರ್ಥವನ್ನು ಮಾರ್ಪಡಿಸುತ್ತವೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೩', sections: ['1.3']
+  },
+  {
+    id: 'nipata', tier: 'padajata',
+    kn: 'ನಿಪಾತ', dev: 'निपातः', en: 'Nipāta (Particle)',
+    title: { kn: 'ನಿಪಾತ — ನಾನಾ ಅರ್ಥಗಳಲ್ಲಿ ಬರುವ ಪದಗಳು', en: 'Particles in Diverse Senses' },
+    note: { kn: 'ನಿಪಾತಗಳು ಉಪಮಾರ್ಥ, ಕರ್ಮೋಪಸಂಗ್ರಹಾರ್ಥ (ಸಮುಚ್ಚಯ) ಮತ್ತು ಪದಪೂರಣಗಳಾಗಿ ಮೂರು ಮುಖ್ಯ ರೀತಿಗಳಲ್ಲಿ ಬರುತ್ತವೆ. ೧.೪ರಿಂದ ೧.೧೧ರವರೆಗೆ ಯಾಸ್ಕರು ೨೨ ಪ್ರಮುಖ ನಿಪಾತಗಳನ್ನು ಉದಾಹರಣೆಗಳೊಡನೆ ನಿರೂಪಿಸುತ್ತಾರೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೪ · ೧.೫ · ೧.೧೧', sections: ['1.4', '1.5', '1.11']
+  },
+  {
+    id: 'upamartha_nipata', tier: 'padajata',
+    kn: 'ಉಪಮಾರ್ಥೀಯ ನಿಪಾತ', dev: 'उपमार्थीयः निपातः', en: 'Comparative Particles',
+    title: { kn: 'ಉಪಮಾರ್ಥೀಯ ನಿಪಾತಗಳು — ಇವ, ನ, ಚಿದ್, ನು', en: 'Four Comparative Particles' },
+    note: { kn: '‘ಇವ’ (ಲೌಕಿಕ-ವೈದಿಕ ಎರಡರಲ್ಲೂ), ‘ನ’ (ವೇದದಲ್ಲಿ ನಿಷೇಧ ಮತ್ತು ಉಪಮೆ), ‘ಚಿದ್’ (ಪೂಜೆ, ಉಪಮೆ, ನಿಂದೆ) ಮತ್ತು ‘ನು’ (ಹೇತು, ಪ್ರಶ್ನೆ, ಉಪಮೆ) — ಈ ನಾಲ್ಕು ನಿಪಾತಗಳು ಉಪಮಾರ್ಥದಲ್ಲಿ ಬರುತ್ತವೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೪', sections: ['1.4']
+  },
+  {
+    id: 'karmopasangraha', tier: 'padajata',
+    kn: 'ಕರ್ಮೋಪಸಂಗ್ರಹ', dev: 'कर्मोपसंग्रहः', en: 'Conjunctive Particles',
+    title: { kn: 'ಕರ್ಮೋಪಸಂಗ್ರಹ — ಜೋಡಣಾ ನಿಪಾತಗಳು', en: 'Conjunctive & Disjunctive Particles' },
+    note: { kn: 'ಒಂದಕ್ಕೊಂದು ಪ್ರತ್ಯೇಕವಾಗಿದ್ದುಕೊಂಡೇ ಅರ್ಥಸಮುಚ್ಚಯವನ್ನು ತಿಳಿಸುವ ‘ಚ, ಆ, ವಾ, ಅಹ, ಹ, ಉ, ಹಿ, ಕಿಲ, ಮಾ, ಖಲು, ಶಶ್ವತ್, ನೂನಮ್, ಸೀಮ್’ ಮುಂತಾದ ನಿಪಾತಗಳು. ಇವುಗಳಲ್ಲಿ ‘ತ್ವ’ ನಿಪಾತವಲ್ಲ, ವಿಭಕ್ತಿಪಡೆಯುವ ಸರ್ವನಾಮವೆಂದು ಯಾಸ್ಕರು ನಿರೂಪಿಸುತ್ತಾರೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೪ · ೧.೫ · ೧.೬ · ೧.೭ · ೧.೮', sections: ['1.4', '1.5', '1.6', '1.7', '1.8']
+  },
+  {
+    id: 'padapurana', tier: 'padajata',
+    kn: 'ಪದಪೂರಣ', dev: 'पदपूरणः', en: 'Expletive Particles',
+    title: { kn: 'ಪದಪೂರಣ — ಛಂದಃಪೂರಣ ನಿಪಾತಗಳು', en: 'Expletives: Kam, Īm, Id, U' },
+    note: { kn: 'ಅರ್ಥ ಪೂರ್ಣವಾಗಿದ್ದರೂ ಗದ್ಯದಲ್ಲಿ ವಾಕ್ಯವನ್ನೂ ಪದ್ಯದಲ್ಲಿ ಛಂದಸ್ಸಿನ ಪಾದವನ್ನೂ ತುಂಬಲು ಬರುವ ‘ಕಮ್, ಈಮ್, ಇದ್, ಉ’ ಮುಂತಾದ ಶಬ್ದಗಳು ಪದಪೂರಣಗಳು. ‘ನ + ಇದ್’ (ನೇದ್) ಭಯಾರ್ಥದಲ್ಲಿ ಹಾಗೂ ‘ನ ಚ + ಇದ್’ ಪ್ರಶ್ನಾರ್ಥದಲ್ಲಿ ಬರುತ್ತದೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೯ · ೧.೧೦ · ೧.೧೧', sections: ['1.9', '1.10', '1.11']
+  },
+
+  /* ── BHAVAVIKARA (3) ── */
+  {
+    id: 'shad_bhavavikara', tier: 'bhavavikara',
+    kn: 'ಷಡ್ಭಾವವಿಕಾರಗಳು', dev: 'षड्भावविकाराः', en: 'Six Modifications of Becoming',
+    title: { kn: 'ಷಡ್ಭಾವವಿಕಾರಗಳು — ವಾರ್ಷ್ಯಾಯಣಿ ಮತ', en: 'Vārṣyāyaṇi’s Six Modifications' },
+    note: { kn: 'ಜಾಯತೇ (ಜನನ), ಅಸ್ತಿ (ಅಸ್ತಿತ್ವ), ವಿಪರಿಣಮತೇ (ಪರಿಣಾಮ), ವರ್ಧತೇ (ವೃದ್ಧಿ), ಅಪಕ್ಷೀಯತೇ (ಅಪಕ್ಷಯ) ಮತ್ತು ವಿನಶ್ಯತಿ (ವಿನಾಶ) — ಈ ಆರು ಭಾವವಿಕಾರಗಳು. ಇತರ ಎಲ್ಲಾ ಕ್ರಿಯಾವಿಕಾರಗಳೂ ಇವುಗಳ ವಿಸ್ತಾರವೇ ಆಗಿವೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೨ · ೧.೩', sections: ['1.2', '1.3']
+  },
+  {
+    id: 'bhava_sattva', tier: 'bhavavikara',
+    kn: 'ಭಾವ ಮತ್ತು ಸತ್ತ್ವ', dev: 'भावः सत्त्वं च', en: 'Becoming vs Being',
+    title: { kn: 'ಭಾವ (ಕ್ರಿಯೆ) ಮತ್ತು ಸತ್ತ್ವ (ದ್ರವ್ಯ) ಭೇದ', en: 'Process (Flux) vs Embodied Substance' },
+    note: { kn: 'ಕ್ರಿಯೆ ನಡೆದಿರುವ ಹರಿವಿನ ಸ್ಥಿತಿಯನ್ನು ‘ಭಾವ’ (ವ್ರಜತಿ), ಮತ್ತು ಆ ಪ್ರಕ್ರಿಯೆಯು ಪೂರ್ಣಗೊಂಡು ಮೂರ್ತಗೊಂಡ ಸ್ಥಿತಿಯನ್ನು ‘ಸತ್ತ್ವ’ (ವ್ರಜ್ಯಾ) ಎಂದು ಯಾಸ್ಕರು ಸೂಕ್ಷ್ಮವಾಗಿ ಬೇರ್ಪಡಿಸುತ್ತಾರೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧', sections: ['1.1']
+  },
+  {
+    id: 'indriyanitya_vacana', tier: 'bhavavikara',
+    kn: 'ಇಂದ್ರಿಯಾನಿತ್ಯತ್ವ', dev: 'इन्द्रियानित्यं वचनम्', en: 'Impermanence of Spoken Sound',
+    title: { kn: 'ಇಂದ್ರಿಯಾನಿತ್ಯಂ ವಚನಮ್ — ಔದುಂಬರಾಯಣ ವಾದ', en: 'Audumbarāyaṇa on Evanescence of Speech' },
+    note: { kn: '“ಶಬ್ದವು ಕೇವಲ ಇಂದ್ರಿಯಗಳಲ್ಲಿ ಉಚ್ಚಾರಣೆಯ ಕ್ಷಣದಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ” ಎಂಬ ಔದುಂಬರಾಯಣನ ವಾದಕ್ಕೆ ಯಾಸ್ಕರ ಪ್ರತಿಕ್ರಿಯೆ: ಹೀಗಾದರೆ ನಾಲ್ಕು ಪದಜಾತ, ವ್ಯಾಕರಣ ಸಂಬಂಧ, ಮತ್ತು ಕ್ರಮವಾಗಿ ಉಚ್ಚರಿಸಲ್ಪಡುವ ಅಕ್ಷರಗಳ ಪರಸ್ಪರ ಅನ್ವಯವೇ ಅಸಾಧ್ಯವಾಗುತ್ತದೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧ · ೧.೨', sections: ['1.1', '1.2']
+  },
+
+  /* ── VYUTPATTI (4) ── */
+  {
+    id: 'namakhyatajatva', tier: 'vyutpatti',
+    kn: 'ನಾಮಾಖ್ಯಾತಜತ್ವ ವಾದ', dev: 'नामाख्यातजत्ववादः', en: 'Verbal Origin of Nouns',
+    title: { kn: 'ನಾಮಾಖ್ಯಾತಜತ್ವ — ಎಲ್ಲಾ ನಾಮಗಳೂ ಧಾತುಜನ್ಯವೇ?', en: 'Are All Nouns Derived from Verbs?' },
+    note: { kn: 'ಶಾಕಟಾಯನ ಮತ್ತು ನಿರುಕ್ತಕಾರರ ಪ್ರಕಾರ ಎಲ್ಲಾ ನಾಮಪದಗಳೂ ಕ್ರಿಯಾಪದಗಳಿಂದ (ಧಾತುಗಳಿಂದ) ಹುಟ್ಟಿದವು. ಇದು ನಿರುಕ್ತದ ತಾತ್ತ್ವಿಕ ಅಡಿಪಾಯವಾಗಿದೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೨ · ೧.೧೩ · ೧.೧೪', sections: ['1.12', '1.13', '1.14']
+  },
+  {
+    id: 'gargya_purvapaksha', tier: 'vyutpatti',
+    kn: 'ಗಾರ್ಗ್ಯನ ಪೂರ್ವಪಕ್ಷ', dev: 'गार्ग्यपूर्वपक्षः', en: 'Gārgya’s Six Objections',
+    title: { kn: 'ಗಾರ್ಗ್ಯನ ೬ ಆಕ್ಷೇಪಗಳು — ರೂಢಪದಗಳ ವಾದ', en: 'Conventional Nouns & Six Objections' },
+    note: { kn: 'ಗೌಃ, ಅಶ್ವಃ, ಪುರುಷಃ, ಹಸ್ತೀ ಮುಂತಾದ ರೂಢಪದಗಳನ್ನು ಧಾತುವಿನಿಂದ ವ್ಯುತ್ಪನ್ನಗೊಳಿಸಲಾಗದು ಎಂದು ಗಾರ್ಗ್ಯನು ವಾದಿಸುತ್ತಾನೆ: (೧) ಎಲ್ಲಾ ಕರ್ತೃಗಳಿಗೂ ಒಂದೇ ಹೆಸರು ಬರಬೇಕು, (೨) ಒಂದೇ ವಸ್ತುವಿಗೆ ಅನೇಕ ಹೆಸರುಗಳು, (೩) ನಿಯಮಬದ್ಧ ರೂಪದ ಅಭಾವ, (೪) ಪೃಥಿವಿಯಂತಹ ಸಿದ್ಧಪದಗಳ ತರ್ಕ, (೫) ‘ಸತ್ಯ’ದಂತಹ ಕೃತಕ ತುಂಡು-ವ್ಯುತ್ಪತ್ತಿ, (೬) ಪೂರ್ವ-ಅಪರ ಭಾವ ದೋಷ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೨ · ೧.೧೩', sections: ['1.12', '1.13']
+  },
+  {
+    id: 'yaska_siddhanta', tier: 'vyutpatti',
+    kn: 'ಯಾಸ್ಕ ಸಿದ್ಧಾಂತ', dev: 'यास्कसिद्धान्तः', en: 'Yāska’s Rejoinder to Gārgya',
+    title: { kn: 'ಯಾಸ್ಕರ ಉತ್ತರಪಕ್ಷ — ಶಾಸ್ತ್ರದೋಷವಲ್ಲ, ಪುರುಷದೋಷ', en: 'Yāska’s Defence of Etymology' },
+    note: { kn: 'ತಕ್ಷಾ–ಪರಿವ್ರಾಜಕ vs ಜೀವನ–ಭೂಮಿಜ, ಅಪರೂಪದ ಕೃದಂತಗಳು (ವ್ರತತಿ, ದಮೂನಾಃ), ಪೃಥಿವಿಯ ವಿಶಾಲತೆ, ಹಾಗೂ “ಕೃತಕ ವ್ಯುತ್ಪತ್ತಿಯು ವ್ಯಕ್ತಿಯ ದೋಷವೇ ಹೊರತು ಶಾಸ್ತ್ರದ ದೋಷವಲ್ಲ” ಎಂಬ ತರ್ಕಗಳಿಂದ ಯಾಸ್ಕರು ಗಾರ್ಗ್ಯನ ೬ ಆಕ್ಷೇಪಗಳನ್ನೂ ಖಂಡಿಸುತ್ತಾರೆ.' },
+    highlight: { kn: '“ಸೈಷಾ ಪುರುಷಗರ್ಹಾ ನ ಶಾಸ್ತ್ರಗರ್ಹಾ” — ತಪ್ಪು ವ್ಯುತ್ಪತ್ತಿಯು ಮಾಡುವವರ ದೋಷ, ಶಾಸ್ತ್ರದ ದೋಷವಲ್ಲ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೪', sections: ['1.14']
+  },
+  {
+    id: 'dhatu', tier: 'vyutpatti',
+    kn: 'ಧಾತು', dev: 'धातुः', en: 'Dhātu (Verbal Root)',
+    title: { kn: 'ಧಾತು — ಪದಗಳ ಮೂಲರೂಪ', en: 'Primordial Verbal Root' },
+    note: { kn: '“ಧಾತುರ್ದಧಾತೇಃ” — ಧಾ (ಇಡುವುದು/ಧರಿಸುವುದು) ಎಂಬ ಧಾತುವಿನಿಂದ ‘ಧಾತು’ ಪದ. ನಿಘಂಟುವಿನ ಆರಂಭಿಕ ಅಧ್ಯಾಯಗಳು ಸಮಾನಾರ್ಥಕ ಧಾತುಗಳನ್ನು (‘ಏತಾವಂತಃ ಸಮಾನಕರ್ಮಾಣೋ ಧಾತವಃ’) ಸಂಗ್ರಹಿಸುತ್ತವೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೨೦', sections: ['1.20']
+  },
+
+  /* ── KAUTSA (4) ── */
+  {
+    id: 'kautsa_anarthakya', tier: 'kautsa',
+    kn: 'ಕೌತ್ಸನ ಅನರ್ಥಕತ್ವ ವಾದ', dev: 'कौत्सवादः (अनर्थकत्वम्)', en: 'Kautsa’s View: Mantras Lack Meaning',
+    title: { kn: 'ಕೌತ್ಸನ ೭ ಆಕ್ಷೇಪಗಳು — ವೇದಮಂತ್ರಗಳು ನಿರರ್ಥಕವೇ?', en: 'Seven Objections Against Vedic Meaning' },
+    note: { kn: 'ಮಂತ್ರಗಳು ನಿರರ್ಥಕವೆಂದು ಕೌತ್ಸನು ಏಳು ಕಾರಣಗಳನ್ನು ನೀಡುತ್ತಾನೆ: (೧) ನಿಯತ ಪದಕ್ರಮ, (೨) ಬ್ರಾಹ್ಮಣ ಪುನರುಕ್ತಿ, (೩) ಅಸಂಭವ ಅರ್ಥ (ಓಷಧಿ/ಕೊಡಲಿ ಸಂಭಾಷಣೆ), (೪) ವಿರುದ್ಧ ಅರ್ಥ (ರುದ್ರ/ಇಂದ್ರ), (೫) ತಿಳಿದವನಿಗೇ ಉಪದೇಶ, (೬) ಅದಿತಿಯೇ ಎಲ್ಲವೂ, (೭) ಅಮ್ಯಕ್–ಕಾಣುಕಾ ಮುಂತಾದ ಅಸ್ಪಷ್ಟ ಪದಗಳು.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೫', sections: ['1.15']
+  },
+  {
+    id: 'mantra_arthavattva', tier: 'kautsa',
+    kn: 'ಮಂತ್ರ ಸಾರ್ಥಕತ್ವ', dev: 'मन्त्रार्थवत्वम्', en: 'Meaningfulness of Vedic Mantras',
+    title: { kn: 'ಮಂತ್ರಗಳು ಸಾರ್ಥಕ — ಶಬ್ದಸಾಮಾನ್ಯ ಮತ್ತು ಪ್ರಶಂಸೆ', en: 'Vedic Mantras Are Meaningful' },
+    note: { kn: 'ಲೌಕಿಕ ಮತ್ತು ವೈದಿಕ ಪದಗಳ ಸಮಾನತೆಯಿಂದ (“ಶಬ್ದಸಾಮಾನ್ಯಾತ್”) ಮಂತ್ರಗಳು ಅರ್ಥಪೂರ್ಣವಾಗಿವೆ ಎಂದು ಯಾಸ್ಕರು ಸಿದ್ಧಪಡಿಸುತ್ತಾರೆ. ಇಂದ್ರಾಗ್ನೀ–ಪಿತಾಪುತ್ರೌ ಮುಂತಾದ ಲೌಕಿಕ ಉದಾಹರಣೆಗಳಿಂದ ಕೌತ್ಸನ ಎಲ್ಲಾ ಆಕ್ಷೇಪಗಳನ್ನೂ ನಿರಾಕರಿಸುತ್ತಾರೆ.' },
+    highlight: { kn: '“ನೈಷ ಸ್ಥಾಣೋರಪರಾಧೋ ಯದೇನಮಂಧೋ ನ ಪಶ್ಯತಿ | ಪುರುಷಾಪರಾಧಃ ಸ ಭವತಿ ||” — ಕಂಬವನ್ನು ಕುರುಡನು ಕಾಣದಿದ್ದರೆ ಅದು ಕಂಬದ ತಪ್ಪಲ್ಲ!' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೬', sections: ['1.16']
+  },
+  {
+    id: 'padaprakriti_samhita', tier: 'kautsa',
+    kn: 'ಪದಪ್ರಕೃತಿಃ ಸಂಹಿತಾ', dev: 'पदप्रकृतिः संहिता', en: 'Padapāṭha & Saṃhitā',
+    title: { kn: 'ಪದವಿಭಾಗ ಮತ್ತು ಸಂಹಿತಾ — ಪ್ರಾತಿಶಾಖ್ಯಗಳ ಮೂಲ', en: 'Word-Division Depends on Etymology' },
+    note: { kn: 'ನಿರುಕ್ತವಿಲ್ಲದೆ ‘ಅವಸಾಯ’ (ಅವಿಭಜಿತ) vs ‘ಅವ/ಸಾಯ’ (ವಿಭಜಿತ) ಹಾಗೂ ‘ನಿರ್‌ಋತ್ಯಾಃ’ vs ‘ನಿರ್‌ಋತ್ಯೈ’ಗಳ ಪದಪಾಠ ಅಸಾಧ್ಯ. ಎಲ್ಲಾ ವೇದಶಾಖೆಗಳ ಪ್ರಾತಿಶಾಖ್ಯಗಳೂ (‘ಪಾರ್ಷದಾನಿ’) ಪದಗಳನ್ನೇ ಮೂಲವಾಗಿ ಹೊಂದಿವೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೭', sections: ['1.17']
+  },
+  {
+    id: 'devata_linga', tier: 'kautsa',
+    kn: 'ದೇವತಾಲಿಂಗ · ದೈವತ', dev: 'देवतालिङ्गम् दैवतं च', en: 'Deity Marks & Daivata',
+    title: { kn: 'ದೇವತಾಲಿಂಗ ಮತ್ತು ನೈಘಂಟುಕ–ಪ್ರಧಾನ ದೇವತಾ ಭೇದ', en: 'Primary vs Incidental Deity Names' },
+    note: { kn: 'ಅಗ್ನಿಮಂತ್ರದಲ್ಲಿ ಇಂದ್ರ–ವಾಯುಗಳ ಲಿಂಗವೂ, ಮನ್ಯುಮಂತ್ರದಲ್ಲಿ ಅಗ್ನಿಯ ಲಿಂಗವೂ ಬರುವುದರಿಂದ ಕೇವಲ ಲಿಂಗಜ್ಞಾನ ಸಾಲದು. ಬೇರೊಂದು ದೇವತೆಯ ಮಂತ್ರದಲ್ಲಿ ಬರುವ ದೇವತಾನಾಮವು ‘ನೈಘಂಟುಕ’ (ಪ್ರಾಸಂಗಿಕ); ಪ್ರಧಾನ ಸ್ತುತಿಯ ದೇವತಾನಾಮವಿರುವ ವಿಭಾಗವು ‘ದೈವತ’.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೭ · ೧.೨೦', sections: ['1.17', '1.20']
+  },
+
+  /* ── PRAYOJANA (3) ── */
+  {
+    id: 'vyakaranasya_kartsnya', tier: 'prayojana',
+    kn: 'ವ್ಯಾಕರಣಸ್ಯ ಕಾರ್ತ್ಸ್ನ್ಯಮ್', dev: 'व्याकरणस्य कार्त्स्न्यम्', en: 'Complement of Grammar',
+    title: { kn: 'ನಿರುಕ್ತವು ವ್ಯಾಕರಣದ ಪರಿಪೂರ್ಣತೆ', en: 'Etymology Completes Grammar' },
+    note: { kn: 'ಅರ್ಥಜ್ಞಾನವಿಲ್ಲದೆ ಸ್ವರ–ಸಂಸ್ಕಾರಗಳ ಪರಿಶೀಲನೆ ಪೂರ್ಣವಾಗದು. ಆದ್ದರಿಂದ ನಿರುಕ್ತವು ವ್ಯಾಕರಣದ ಪೂರಕ/ಪೂರ್ಣತೆ (“ವ್ಯಾಕರಣಸ್ಯ ಕಾರ್ತ್ಸ್ನ್ಯಮ್”) ಮತ್ತು ಸ್ವಾರ್ಥಸಾಧಕವಾಗಿದೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೫', sections: ['1.15']
+  },
+  {
+    id: 'sthanu_bharahara', tier: 'prayojana',
+    kn: 'ಸ್ಥಾಣುರ್ಭಾರಹಾರಃ', dev: 'स्थाणुरयं भारहारः', en: 'Bearer of a Burden Only',
+    title: { kn: 'ಜ್ಞಾನಪ್ರಶಂಸೆ ಮತ್ತು ಅಜ್ಞಾನನಿಂದೆ', en: 'Rote Recitation vs Understanding' },
+    note: { kn: 'ವೇದವನ್ನು ಓದಿ ಅರ್ಥ ತಿಳಿಯದವನು ಭಾರ ಹೊರುವ ಕಂಬದಂತೆ (‘ಸ್ಥಾಣು’); ಅವನ ಪಠಣವು ಬೆಂಕಿಯಿಲ್ಲದ ಒಣಕಟ್ಟಿಗೆಯಂತೆ ಎಂದೂ ಪ್ರಜ್ವಲಿಸುವುದಿಲ್ಲ. ಅರ್ಥವನ್ನು ಬಲ್ಲವನೇ ಸಕಲ ಮಂಗಳವನ್ನೂ ಪಡೆಯುತ್ತಾನೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೮', sections: ['1.18']
+  },
+  {
+    id: 'vak_darshana', tier: 'prayojana',
+    kn: 'ವಾಕ್‌ದರ್ಶನ ಮತ್ತು ವಾಕ್‌ಸಖ್ಯ', dev: 'वाग्दर्शनं वाक्सख्यं च', en: 'Vision & Friendship of Vāk',
+    title: { kn: 'ವಾಕ್‌ದೇವಿಯ ಸ್ವಪ್ರಕಾಶ ಮತ್ತು ಫಲಪುಷ್ಪ', en: 'Speech Reveals Herself to the Knower' },
+    note: { kn: 'ನೋಡುತ್ತಲೂ ನೋಡದ, ಕೇಳುತ್ತಲೂ ಕೇಳದ ಅಜ್ಞಾನಿಗಿಂತ ಭಿನ್ನವಾಗಿ, ಅರ್ಥಜ್ಞನಿಗೆ ಸುಂದರ ವಸ್ತ್ರ ತೊಟ್ಟ ಪತ್ನಿಯಂತೆ ವೇದವಾಣಿಯು ತನ್ನನ್ನು ತೆರೆದುಕೊಳ್ಳುತ್ತಾಳೆ (ಋ. ೧೦.೭೧.೪). ಅರ್ಥವೇ ವಾಣಿಯ ಹೂವು ಮತ್ತು ಹಣ್ಣು (ಋ. ೧೦.೭೧.೫).' },
+    refs: 'ನಿರುಕ್ತ ೧.೧೯ · ೧.೨೦', sections: ['1.19', '1.20']
+  },
+
+  /* ── ACHARYA (6) ── */
+  {
+    id: 'yaska', tier: 'acharya',
+    kn: 'ಯಾಸ್ಕಮುನಿ', dev: 'यास्कमुनिः', en: 'Yāska',
+    title: { kn: 'ಯಾಸ್ಕ — ನಿರುಕ್ತದ ರಚಯಿತರು', en: 'Author of the Nirukta' },
+    note: { kn: 'ನಿಘಂಟು ಶಬ್ದಕೋಶವನ್ನು ಆಧರಿಸಿ ೧೨ ಅಧ್ಯಾಯಗಳ ನಿರುಕ್ತವನ್ನು ರಚಿಸಿದ ಪ್ರಾಚೀನ ಆಚಾರ್ಯರು. ವ್ಯುತ್ಪತ್ತಿ, ಅರ್ಥವಿಜ್ಞಾನ, ವ್ಯಾಕರಣ ಮತ್ತು ವೇದಾರ್ಥ ವಿಚಾರಗಳಲ್ಲಿ ಪೂರ್ವಸೂರಿಗಳ ಮತಗಳನ್ನು ಸಮನ್ವಯದಿಂದ ಚರ್ಚಿಸಿದ್ದಾರೆ.' },
+    refs: 'ಪ್ರಸ್ತಾವನೆ · ನಿರುಕ್ತ ೧.೧–೧.೨೦', sections: ['1.1', '1.14', '1.16', '1.20']
+  },
+  {
+    id: 'shakatayana', tier: 'acharya',
+    kn: 'ಶಾಕಟಾಯನ', dev: 'शाकटायनः', en: 'Śākaṭāyana',
+    title: { kn: 'ಶಾಕಟಾಯನ — ವ್ಯಾಕರಣ–ನೈರುಕ್ತ ಆಚಾರ್ಯ', en: 'Śākaṭāyana (Verbal-Origin Proponent)' },
+    note: { kn: 'ಉಪಸರ್ಗಗಳು ಸ್ವತಂತ್ರ ಅರ್ಥಹೀನ (ದ್ಯೋತಕಗಳು) ಎಂದೂ, ಎಲ್ಲಾ ನಾಮಪದಗಳೂ ಆಖ್ಯಾತಜನ್ಯ (ಧಾತುಜನ್ಯ) ಎಂದೂ ಪ್ರತಿಪಾದಿಸಿದ ಪ್ರಾಚೀನ ಆಚಾರ್ಯರು.' },
+    refs: 'ನಿರುಕ್ತ ೧.೩ · ೧.೧೨ · ೧.೧೩', sections: ['1.3', '1.12', '1.13']
+  },
+  {
+    id: 'gargya', tier: 'acharya',
+    kn: 'ಗಾರ್ಗ್ಯ', dev: 'गार्ग्यः', en: 'Gārgya',
+    title: { kn: 'ಗಾರ್ಗ್ಯ — ರೂಢಪದವಾದಿ ವ್ಯಾಕರಣಕಾರ', en: 'Gārgya (Ancient Grammarian)' },
+    note: { kn: 'ಉಪಸರ್ಗಗಳಿಗೆ ಸ್ವತಂತ್ರ ನಾನಾ ಅರ್ಥಗಳಿವೆ (೧.೩) ಎಂದೂ, ಎಲ್ಲಾ ನಾಮಗಳೂ ಧಾತುಜನ್ಯವಲ್ಲ (೧.೧೨–೧.೧೩) ಎಂದೂ ವಾದಿಸಿದ ಪ್ರಾಚೀನ ವ್ಯಾಕರಣಕಾರ. ಪಾಣಿನಿಯೂ ಗಾರ್ಗ್ಯರನ್ನು ಉಲ್ಲೇಖಿಸುತ್ತಾರೆ; ದುರ್ಗಾಚಾರ್ಯರು ಇವರನ್ನು ಸಾಮವೇದ ಪದಪಾಠಕಾರರೆಂದು ಹೇಳುತ್ತಾರೆ.' },
+    refs: 'ನಿರುಕ್ತ ೧.೩ · ೧.೧೨ · ೧.೧೩', sections: ['1.3', '1.12', '1.13']
+  },
+  {
+    id: 'varsyayani_audumbarayana', tier: 'acharya',
+    kn: 'ವಾರ್ಷ್ಯಾಯಣಿ · ಔದುಂಬರಾಯಣ', dev: 'वार्ष्यायणिः औदुम्बरायणश्च', en: 'Vārṣyāyaṇi & Audumbarāyaṇa',
+    title: { kn: 'ವಾರ್ಷ್ಯಾಯಣಿ ಮತ್ತು ಔದುಂಬರಾಯಣ', en: 'Early Language Philosophers' },
+    note: { kn: 'ಔದುಂಬರಾಯಣನು “ಶಬ್ದವು ಕೇವಲ ಇಂದ್ರಿಯಗಳಲ್ಲಿಯೇ ನಿತ್ಯ (ಕ್ಷಣಿಕ)” ಎಂದು ವಾದಿಸಿದರೆ (೧.೧), ವಾರ್ಷ್ಯಾಯಣಿಯು ಷಡ್ಭಾವವಿಕಾರಗಳನ್ನು (ಜನನದಿಂದ ವಿನಾಶದವರೆಗೆ) ನಿರೂಪಿಸಿದನು (೧.೨).' },
+    refs: 'ನಿರುಕ್ತ ೧.೧ · ೧.೨', sections: ['1.1', '1.2']
+  },
+  {
+    id: 'agrayana', tier: 'acharya',
+    kn: 'ಆಗ್ರಾಯಣ · ಔಪಮನ್ಯವ', dev: 'आग्रायणः औपमन्यवश्च', en: 'Āgrāyaṇa & Aupamanyava',
+    title: { kn: 'ಆಗ್ರಾಯಣ ಮತ್ತು ಔಪಮನ್ಯವ ಆಚಾರ್ಯರು', en: 'Predecessors Cited by Yāska' },
+    note: { kn: 'ಔಪಮನ್ಯವನು ‘ನಿಘಂಟು’ ಶಬ್ದವನ್ನು ‘ನಿಗಮನ’ದಿಂದ ವ್ಯುತ್ಪನ್ನಗೊಳಿಸುತ್ತಾನೆ (೧.೧). ಆಗ್ರಾಯಣನು ‘ಅಕ್ಷಿ’ (ಅಞ್ಜ್ ಧಾತುವಿನಿಂದ) ಮತ್ತು ‘ಕರ್ಣ’ (ಋಚ್ಛ್ ಧಾತುವಿನಿಂದ) ಶಬ್ದಗಳಿಗೆ ಭಿನ್ನ ವ್ಯುತ್ಪತ್ತಿಗಳನ್ನು ನೀಡುತ್ತಾನೆ (೧.೯).' },
+    refs: 'ನಿರುಕ್ತ ೧.೧ · ೧.೯', sections: ['1.1', '1.9']
+  },
+  {
+    id: 'durga_sarup', tier: 'acharya',
+    kn: 'ದುರ್ಗಾಚಾರ್ಯ · ಲಕ್ಷ್ಮಣ ಸರೂಪ್', dev: 'दुर्गाचार्यः लक्ष्मणसरूपश्च', en: 'Durga & Lakshman Sarup',
+    title: { kn: 'ದುರ್ಗಾಚಾರ್ಯ (ಕ್ರಿ.ಶ. ೧೪ನೆಯ ಶ.) ಮತ್ತು ಲಕ್ಷ್ಮಣ ಸರೂಪ್ (೧೯೨೦–೨೬)', en: 'Commentator & Critical Editor' },
+    note: { kn: 'ದುರ್ಗಾಚಾರ್ಯರು ಜಮ್ಮುವಿನ ಆಶ್ರಮದಲ್ಲಿ ನಿರುಕ್ತದ ಪ್ರತಿ ಪದವನ್ನೂ ಉಳಿಸಿ ವಿಸ್ತೃತ ಭಾಷ್ಯ ರಚಿಸಿದರು (೧೩ನೆಯ ಪರಿಶಿಷ್ಟ ಅಧ್ಯಾಯವಿಲ್ಲದೆ). ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರು ಆಕ್ಸ್‌ಫರ್ಡ್ (೧೯೨೦) ಮತ್ತು ಲಾಹೋರ್‌ನಲ್ಲಿ (೧೯೨೬) ೬೫ ಹಸ್ತಪ್ರತಿಗಳ ಸಾಕ್ಷ್ಯದೊಡನೆ ವಿಮರ್ಶಾತ್ಮಕ ಆವೃತ್ತಿ ಮತ್ತು ಪ್ರಪ್ರಥಮ ಪೂರ್ಣ ಇಂಗ್ಲಿಷ್ ಅನುವಾದವನ್ನು ಸಿದ್ಧಪಡಿಸಿದರು.' },
+    refs: 'ಪ್ರಸ್ತಾವನೆ', sections: []
+  },
+];
+
+const ANCHORS = {
+  samamnaya: {
+    dev: `समाम्नायः समाम्नातः । स व्याख्यातव्यः । तमिमं समाम्नायं निघण्टव इत्याचक्षते ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  nirukta: {
+    dev: `तदिदं विद्यास्थानं व्याकरणस्य कार्त्स्न्यम् । स्वार्थसाधकं च ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೫ · ಪು. ೩೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  nighantu_compilation: {
+    dev: `साक्षात्कृतधर्माण ऋषयो बभूवुः । तेऽवरेभ्योऽसाक्षात्कृतधर्मभ्य उपदेशेन मन्त्रान्संप्रादुः । उपदेशाय ग्लायन्तोऽवरे बिल्मग्रहणायेमं ग्रन्थं समाम्नासिषुः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೨೦ · ಪು. ೪೧–೪೨`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  recensions: {
+    dev: `प्रस्नेया हृदा इवैके ददृशिरे । प्रस्नेया स्नानार्हाः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೯ · ಪು. ೩೫ (Kn ಹಸ್ತಪ್ರತಿ ಪಾಠ)`,
+    source: `ಸರೂಪ್ ಅಡಿಟಿಪ್ಪಣಿ ೪, ಪು. ೩೫`
+  },
+  chaturvidha_pada: {
+    dev: `तद् यानि चत्वारि पदजातानि नामाख्याते चोपसर्गनिपाताश्च तानीमानि भवन्ति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  nama: {
+    dev: `सत्त्वप्रधानानि नामानि । ... उपक्रमप्रभृत्यपवर्गपर्यन्तं मूर्तं सत्त्वभूतं सत्त्वनामभिः । व्रज्या पक्तिरिति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೭–೨೮`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  akhyata: {
+    dev: `भावप्रधानमाख्यातम् । ... पूर्वापरीभूतं भावमाख्यातेनाचष्टे । व्रजति पचतीति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೭–೨೮`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  upasarga: {
+    dev: `न निर्बद्धा उपसर्गा अर्थान्निराहुरिति शाकटायनः । नामाख्यातयोस्तु कर्मोपसंयोगद्योतका भवन्ति । उच्चावचाः पदार्था भवन्तीति गार्ग्यः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೩ · ಪು. ೨೯`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  nipata: {
+    dev: `अथ निपाता उच्चावचेष्वर्थेषु निपतन्ति । अप्युपमार्थे । अपि कर्मोपसंग्रहार्थे । अपि पदपूरणाः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೪ · ಪು. ೩೦`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  upamartha_nipata: {
+    dev: `तेषामेते चत्वार उपमार्थे भवन्ति । इवेति भाषायां च । अन्वध्यायं च ।`,
+    ref: `ನಿರುಕ್ತ ೧.೪ · ಪು. ೩೦`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  karmopasangraha: {
+    dev: `अथ यस्यागमादर्थपृथक्त्वमह विज्ञायते न त्वौदेशिकमिव विग्रहेण पृथक्त्वात् स कर्मोपसंग्रहः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೪ · ಪು. ೩೧`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  padapurana: {
+    dev: `अथ ये प्रवृत्तेऽर्थेऽमिताक्षरेषु ग्रन्थेषु वाक्यपूरणा आगच्छन्ति पदपूर्णास्ते मिताक्षरेष्वनर्थकाः । कमीमिद्विति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೯ · ಪು. ೩೫`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  shad_bhavavikara: {
+    dev: `षड्भावविकारा भवन्तीति वार्ष्यायणिः । जायतेऽस्ति विपरिणमते वर्धतेऽपक्षीयते विनश्यतीति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೨ · ಪು. ೨೯`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  bhava_sattva: {
+    dev: `अद इति सत्त्वानामुपदेशः । गौरश्वः पुरुषो हस्तीति । भवतीति भावस्य । आस्ते शेते व्रजति तिष्ठतीति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೮`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  indriyanitya_vacana: {
+    dev: `इन्द्रियानित्यं वचनमौदुम्बरायणः ॥ १ ॥ तत्र चतुष्ट्वं नोपपद्यते ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧–೧.೨ · ಪು. ೨೯`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  namakhyatajatva: {
+    dev: `तत्र नामान्याख्यातजानीति शाकटायनो नैरुक्तसमयश्च ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೨ · ಪು. ೩೬`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  gargya_purvapaksha: {
+    dev: `न सर्वाणीति गार्ग्यो वैयाकरणानां चैके तद् यत्र स्वरसंस्कारौ समर्थौ प्रादेशिकेन विकारेणान्वितौ स्याताम् ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೨ · ಪು. ೩೬`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  yaska_siddhanta: {
+    dev: `योऽनन्वितेऽर्थे संचस्कार स तेन गर्ह्यः । सैषा पुरुषगर्हा न शास्त्रगर्हा ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೪ · ಪು. ೩೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  dhatu: {
+    dev: `एतावन्तः समानकर्माणो धातवः । धातुर्दधातेः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೨೦ · ಪು. ೪೨`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  kautsa_anarthakya: {
+    dev: `यदि मन्त्रार्थप्रत्ययायानर्थकं भवतीति कौत्सः । अनर्थका हि मन्त्राः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೫ · ಪು. ೩೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  mantra_arthavattva: {
+    dev: `अर्थवन्तः शब्दसामान्यात् । ... नैष स्थाणोरपराधो यदेनमन्धो न पश्यति । पुरुषापराधः स भवति ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೬ · ಪು. ೩೯`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  padaprakriti_samhita: {
+    dev: `परः सन्निकर्षः संहिता । पदप्रकृतिः संहिता । पदप्रकृतीनि सर्वचरणानां पार्षदानि ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೭ · ಪು. ೪೦`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  devata_linga: {
+    dev: `तद् यानि नामानि प्राधान्यस्तुतीनां देवतानां तद् दैवतमित्याचक्षते ।`,
+    ref: `ನಿರುಕ್ತ ೧.೨೦ · ಪು. ೪೨`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  vyakaranasya_kartsnya: {
+    dev: `अर्थमप्रतीयतो नात्यन्तं स्वरसंस्कारोद्देशः । तदिदं विद्यास्थानं व्याकरणस्य कार्त्स्न्यम् ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೫ · ಪು. ೩೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  sthanu_bharahara: {
+    dev: `स्थाणुरयं भारहारः किलाभूदधीत्य वेदं न विजानाति योऽर्थम् ।
+योऽर्थज्ञ इत्सकलं भद्रमश्नुते नाकमेति ज्ञानविधूतपाप्मा ॥`,
+    ref: `ನಿರುಕ್ತ ೧.೧೮ · ಪು. ೪೦`,
+    source: `ಸಂಹಿತೋಪನಿಷದ್ ಬ್ರಾಹ್ಮಣ ೩`
+  },
+  vak_darshana: {
+    dev: `उत त्वः पश्यन्न ददर्श वाचमुत त्वः शृण्वन्न शृणोत्येनाम् ।
+उतो त्वस्मै तन्वं वि सस्रे जायेव पत्य उशती सुवासाः ॥`,
+    ref: `ನಿರುಕ್ತ ೧.೧೯ · ಪು. ೪೧ (ಋ. ೧೦.೭೧.೪)`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  yaska: {
+    dev: `श्रीयास्कमुनिविरचितं निरुक्तं प्रारभ्यते । अथ प्रथमोऽध्यायः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  shakatayana: {
+    dev: `तत्र नामान्याख्यातजानीति शाकटायनो नैरुक्तसमयश्च ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧೨ · ಪು. ೩೬`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  gargya: {
+    dev: `उच्चावचाः पदार्था भवन्तीति गार्ग्यः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೩ · ಪು. ೨೯`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  varsyayani_audumbarayana: {
+    dev: `षड्भावविकारा भवन्तीति वार्ष्यायणिः । ... इन्द्रियानित्यं वचनमौदुम्बरायणः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧–೧.೨ · ಪು. ೨೯`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  agrayana: {
+    dev: `ते निगन्तव एव सन्तो निगमनान्निघण्टव उच्यन्त इत्यौपमन्यवः ।`,
+    ref: `ನಿರುಕ್ತ ೧.೧ · ಪು. ೨೭`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`
+  },
+  durga_sarup: {
+    dev: `अतिरमणीये काव्ये पिशुनोऽन्वेषयति दूषणान्येव ।
+अतिसुन्दरेऽपि वपुषि व्रणमेव हि मक्षिकानिकरः ॥`,
+    ref: `ಸಂಪುಟ I ಪ್ರಸ್ತಾವನೆ · ಪು. ೩೪ (೧೨-೧೧-೧೯೨೬)`,
+    source: `ಲಕ್ಷ್ಮಣ ಸರೂಪ್`
+  },
+};
+
+const E = (source, target, type, label) => ({ source, target, type, label });
+
+const EDGES = [
+  /* Shastra foundation */
+  E('nirukta', 'samamnaya', 'predicates-on', { kn: 'ವಿವರಿಸುತ್ತದೆ' }),
+  E('nighantu_compilation', 'samamnaya', 'leads-to', { kn: 'ಸಂಕಲಿಸಿತು' }),
+  E('nirukta', 'chaturvidha_pada', 'includes', { kn: 'ಮೊದಲ ಪ್ರಕರಣ' }),
+  E('nirukta', 'vyakaranasya_kartsnya', 'is-a', { kn: 'ಪರಿಪೂರ್ಣತೆ' }),
+  E('nirukta', 'recensions', 'grounded-in', { kn: 'ಹಸ್ತಪ್ರತಿ ಆಧಾರ' }),
+  E('durga_sarup', 'recensions', 'leads-to', { kn: 'ಗುರುತಿಸಿ ಸಂಪಾದಿಸಿದರು' }),
+  E('yaska', 'nirukta', 'leads-to', { kn: 'ರಚಿಸಿದರು' }),
+
+  /* Four word classes */
+  E('chaturvidha_pada', 'nama', 'includes', { kn: 'ಒಳಗೊಂಡಿದೆ' }),
+  E('chaturvidha_pada', 'akhyata', 'includes', { kn: 'ಒಳಗೊಂಡಿದೆ' }),
+  E('chaturvidha_pada', 'upasarga', 'includes', { kn: 'ಒಳಗೊಂಡಿದೆ' }),
+  E('chaturvidha_pada', 'nipata', 'includes', { kn: 'ಒಳಗೊಂಡಿದೆ' }),
+  E('nipata', 'upamartha_nipata', 'includes', { kn: 'ಪ್ರಕಾರ' }),
+  E('nipata', 'karmopasangraha', 'includes', { kn: 'ಪ್ರಕಾರ' }),
+  E('nipata', 'padapurana', 'includes', { kn: 'ಪ್ರಕಾರ' }),
+
+  /* Becoming & permanence */
+  E('nama', 'bhava_sattva', 'grounded-in', { kn: 'ಸತ್ತ್ವಪ್ರಧಾನ' }),
+  E('akhyata', 'bhava_sattva', 'grounded-in', { kn: 'ಭಾವಪ್ರಧಾನ' }),
+  E('akhyata', 'shad_bhavavikara', 'includes', { kn: '೬ ವಿಕಾರಗಳು' }),
+  E('indriyanitya_vacana', 'chaturvidha_pada', 'opposite-of', { kn: 'ಸಾಧ್ಯತೆಗೆ ವಿರುದ್ಧ' }),
+  E('varsyayani_audumbarayana', 'shad_bhavavikara', 'leads-to', { kn: 'ನಿರೂಪಿಸಿದರು' }),
+  E('varsyayani_audumbarayana', 'indriyanitya_vacana', 'leads-to', { kn: 'ಪ್ರತಿಪಾದಿಸಿದರು' }),
+
+  /* Verbal derivation debate */
+  E('nama', 'namakhyatajatva', 'predicates-on', { kn: 'ಮೂಲಪ್ರಶ್ನೆ' }),
+  E('namakhyatajatva', 'dhatu', 'grounded-in', { kn: 'ಆಧಾರ' }),
+  E('dhatu', 'akhyata', 'arises-from', { kn: 'ಕ್ರಿಯಾಮೂಲ' }),
+  E('shakatayana', 'namakhyatajatva', 'leads-to', { kn: 'ಸಿದ್ಧಾಂತ' }),
+  E('shakatayana', 'upasarga', 'predicates-on', { kn: 'ದ್ಯೋತಕ ಮತ' }),
+  E('gargya', 'upasarga', 'predicates-on', { kn: 'ವಾಚಕ ಮತ' }),
+  E('gargya', 'gargya_purvapaksha', 'leads-to', { kn: '೬ ಆಕ್ಷೇಪಗಳು' }),
+  E('gargya_purvapaksha', 'namakhyatajatva', 'opposite-of', { kn: 'ಖಂಡಿಸಿತು' }),
+  E('yaska_siddhanta', 'gargya_purvapaksha', 'antidote-to', { kn: 'ಪ್ರತ್ಯುತ್ತರ' }),
+  E('yaska', 'yaska_siddhanta', 'leads-to', { kn: 'ಸ್ಥಾಪಿಸಿದರು' }),
+  E('yaska_siddhanta', 'namakhyatajatva', 'grounded-in', { kn: 'ಸಮರ್ಥನೆ' }),
+
+  /* Kautsa & Vedic meaning */
+  E('kautsa_anarthakya', 'nirukta', 'opposite-of', { kn: 'ಪ್ರಯೋಜನಕ್ಕೆ ಆಕ್ಷೇಪ' }),
+  E('mantra_arthavattva', 'kautsa_anarthakya', 'antidote-to', { kn: '೭ ಉತ್ತರಗಳು' }),
+  E('yaska', 'mantra_arthavattva', 'leads-to', { kn: 'ಸಿದ್ಧಪಡಿಸಿದರು' }),
+  E('nirukta', 'padaprakriti_samhita', 'leads-to', { kn: 'ಸಾಧ್ಯಗೊಳಿಸುತ್ತದೆ' }),
+  E('nirukta', 'devata_linga', 'leads-to', { kn: 'ನಿರ್ಧರಿಸುತ್ತದೆ' }),
+  E('nighantu_compilation', 'devata_linga', 'includes', { kn: 'ದೈವತ ವಿಭಾಗ' }),
+
+  /* Purpose & knowledge */
+  E('vyakaranasya_kartsnya', 'mantra_arthavattva', 'grounded-in', { kn: 'ಅರ್ಥಜ್ಞಾನ' }),
+  E('mantra_arthavattva', 'sthanu_bharahara', 'antidote-to', { kn: 'ಕೇವಲ ಬಾಯಿಪಾಠಕ್ಕೆ' }),
+  E('sthanu_bharahara', 'vak_darshana', 'opposite-of', { kn: 'ಅಜ್ಞಾನ vs ಅರ್ಥಜ್ಞತೆ' }),
+  E('vak_darshana', 'nirukta', 'grounded-in', { kn: 'ಅರ್ಥಪ್ರಕಾಶ' }),
+  E('agrayana', 'samamnaya', 'predicates-on', { kn: 'ನಿಗಮನ ವ್ಯುತ್ಪತ್ತಿ' }),
+  E('agrayana', 'yaska', 'grounded-in', { kn: 'ಪೂರ್ವಾಚಾರ್ಯರು' }),
+  E('durga_sarup', 'yaska', 'grounded-in', { kn: 'ಭಾಷ್ಯ–ಸಂಪಾದನೆ' }),
+];
+
+if (typeof window !== 'undefined') {
+  window.TIERS = TIERS;
+  window.TIER_COLOR = TIER_COLOR;
+  window.TIER_INDEX = TIER_INDEX;
+  window.CHAPTER_META = CHAPTER_META;
+  window.NODES = NODES;
+  window.ANCHORS = ANCHORS;
+  window.EDGES = EDGES;
+}
+</script>
+<script>
+/* === inlined from positions.js === */
+/* positions.js — hand-laid coordinates for the Nirukta · Tatva Jalam concept map.
+ *
+ * Coordinate system: x in [0, 1000], y in [0, 1260], r = node radius.
+ * Spacious horizontal spacing (>= 180 units) prevents Kannada label overlap.
+ */
+
+const KG_POSITIONS = {
+  // ── Tier 1: Shastra (y 80–185) ──────────────────────────────────────
+  'nirukta':                [500,  90, 24],
+  'samamnaya':              [220, 140, 17],
+  'nighantu_compilation':   [780, 140, 17],
+  'recensions':             [500, 195, 14],
+
+  // ── Tier 2: Padajata (y 280–400) ────────────────────────────────────
+  'chaturvidha_pada':       [500, 290, 19],
+  'nama':                   [150, 355, 15],
+  'akhyata':                [375, 355, 15],
+  'upasarga':               [625, 355, 15],
+  'nipata':                 [850, 355, 15],
+  'upamartha_nipata':       [630, 440, 12],
+  'karmopasangraha':        [795, 465, 12],
+  'padapurana':             [920, 435, 12],
+
+  // ── Tier 3: Bhavavikara (y 480–560) ─────────────────────────────────
+  'bhava_sattva':           [245, 485, 15],
+  'shad_bhavavikara':       [425, 515, 16],
+  'indriyanitya_vacana':    [155, 575, 14],
+
+  // ── Tier 4: Vyutpatti (y 630–710) ───────────────────────────────────
+  'namakhyatajatva':        [345, 650, 17],
+  'dhatu':                  [140, 695, 14],
+  'gargya_purvapaksha':     [590, 660, 15],
+  'yaska_siddhanta':        [815, 660, 16],
+
+  // ── Tier 5: Kautsa & Vedic Meaning (y 790–875) ──────────────────────
+  'kautsa_anarthakya':      [205, 815, 16],
+  'mantra_arthavattva':     [455, 815, 18],
+  'padaprakriti_samhita':   [700, 815, 15],
+  'devata_linga':           [875, 815, 14],
+
+  // ── Tier 6: Prayojana & Knowledge (y 940–1010) ──────────────────────
+  'vyakaranasya_kartsnya':  [245, 965, 15],
+  'sthanu_bharahara':       [505, 965, 16],
+  'vak_darshana':           [765, 965, 17],
+
+  // ── Tier 7: Acharyas & Tradition (y 1110–1185) ──────────────────────
+  'yaska':                  [500, 1105, 20],
+  'shakatayana':            [155, 1140, 14],
+  'gargya':                 [325, 1175, 14],
+  'varsyayani_audumbarayana':[675, 1175, 14],
+  'agrayana':               [845, 1140, 13],
+  'durga_sarup':            [500, 1205, 14],
+};
+
+if (typeof window !== 'undefined') {
+  window.KG_POSITIONS = KG_POSITIONS;
+}
+</script>
+<script>
+/* === inlined from nirukta_mula.js === */
+/* nirukta_mula.js — Sanskrit mūla text of Yāska's Nirukta, Chapter 1 (sections 1.1–1.20)
+ *
+ * Source of truth:
+ *   Lakshman Sarup (ed.), "The Nighaṇṭu and the Nirukta",
+ *   Vol. I: Sanskrit Text (Motilal Banarsidass reprint, originally Lahore 1927),
+ *   printed pages 27–43 (PDF pages 71–87).
+ *
+ * Transcribed visually from rendered page scans of the printed Devanāgarī text.
+ * Editorial square brackets [...] mark passages noted by Sarup as absent in the
+ * shorter recension / Durga's commentary (later expansions). Footnote numbers and
+ * apparatus criticus are omitted for clean study reading. Vedic accent marks are
+ * omitted here so Devanāgarī and Kannada-script transliteration render uniformly.
+ */
+const NIRUKTA_MULA = {
+  "1.1": {
+    section: "1.1",
+    pada: 1,
+    bookPages: "२७–२९",
+    sarupTransPage: "5–6",
+    title: {
+      kn: "ಸಮಾಮ್ನಾಯ, ನಿಘಂಟು ಮತ್ತು ಚತುರ್ವಿಧ ಪದಜಾತ",
+      dev: "समाम्नायः निघण्टवः नामाख्यातलक्षणं च",
+      en: "Traditional List, Nighaṇṭu & Four Classes of Words"
+    },
+    dev: `श्रीयास्कमुनिविरचितं निरुक्तं प्रारभ्यते ।
+अथ प्रथमोऽध्यायः ।
+
+समाम्नायः समाम्नातः । स व्याख्यातव्यः । तमिमं समाम्नायं निघण्टव इत्याचक्षते । निघण्टवः कस्मात् । निगमा इमे भवन्ति । छन्दोभ्यः समाहृत्य समाहृत्य समाम्नाताः । ते निगन्तव एव सन्तो निगमनान्निघण्टव उच्यन्त इत्यौपमन्यवः । अपि वा हननादेव स्युः । समाहता भवन्ति । यद्वा समाहृता भवन्ति ।
+
+तद् यानि चत्वारि पदजातानि नामाख्याते चोपसर्गनिपाताश्च तानीमानि भवन्ति । तत्रैतन्नामाख्यातयोर्लक्षणं प्रदिशन्ति । भावप्रधानमाख्यातम् । सत्त्वप्रधानानि नामानि । तद् यत्रोभे भावप्रधाने भवतः पूर्वापरीभूतं भावमाख्यातेनाचष्टे । व्रजति पचतीति । उपक्रमप्रभृत्यपवर्गपर्यन्तं मूर्तं सत्त्वभूतं सत्त्वनामभिः । व्रज्या पक्तिरिति । अद इति सत्त्वानामुपदेशः । गौरश्वः पुरुषो हस्तीति । भवतीति भावस्य । आस्ते शेते व्रजति तिष्ठतीति ।
+
+इन्द्रियानित्यं वचनमौदुम्बरायणः ॥ १ ॥`
+  },
+  "1.2": {
+    section: "1.2",
+    pada: 1,
+    bookPages: "२९",
+    sarupTransPage: "6–7",
+    title: {
+      kn: "ಶಬ್ದನಿತ್ಯತ್ವ ಮತ್ತು ವಾರ್ಷ್ಯಾಯಣಿಯ ಷಡ್ಭಾವವಿಕಾರಗಳು",
+      dev: "शब्दनित्यत्वम् षड्भावविकाराश्च",
+      en: "Audumbarāyaṇa & Six Modifications of Becoming"
+    },
+    dev: `तत्र चतुष्ट्वं नोपपद्यते । अयुगपदुत्पन्नानां वा शब्दानामितरेतरोपदेशः । शास्त्रकृतो योगश्च । व्याप्तिमत्त्वाच्च शब्दस्याणीयस्त्वाच्च शब्देन संज्ञाकरणं व्यवहारार्थं लोके । तेषां मनुष्यवद् देवताभिधानम् । पुरुषविद्यानित्यत्वात् कर्मसंपत्तिर्मन्त्रो वेदे ।
+
+षड्भावविकारा भवन्तीति वार्ष्यायणिः । जायतेऽस्ति विपरिणमते वर्धतेऽपक्षीयते विनश्यतीति । जायत इति पूर्वभावस्यादिमाचष्टे । नापरभावमाचष्टे न प्रतिषेधति । अस्तीत्युत्पन्नस्य सत्त्वस्यावधारणम् । विपरिणमत इत्यप्रच्यवमानस्य तत्त्वाद् विकारम् । वर्धत इति स्वाङ्गाभ्युच्चयम् । सांयोगिकानां वार्थानाम् । वर्धते विजयेनेति वा । वर्धते शरीरेणेति वा । अपक्षीयत इत्येतेनैव व्याख्यातः प्रतिलोमम् । विनश्यतीत्यपरभावस्यादिमाचष्टे । न पूर्वभावमाचष्टे न प्रतिषेधति ॥ २ ॥`
+  },
+  "1.3": {
+    section: "1.3",
+    pada: 1,
+    bookPages: "२९–३०",
+    sarupTransPage: "7",
+    title: {
+      kn: "ಉಪಸರ್ಗನಿರೂಪಣ — ಶಾಕಟಾಯನ ಮತ್ತು ಗಾರ್ಗ್ಯರ ಮತ",
+      dev: "उपसर्गनिरूपणम्",
+      en: "Prepositions (Upasargas): Śākaṭāyana vs Gārgya"
+    },
+    dev: `अतोऽन्ये भावविकारा एतेषामेव विकारा भवन्तीति ह स्माह । ते यथावचनमभ्यूहितव्याः ।
+
+न निर्बद्धा उपसर्गा अर्थान्निराहुरिति शाकटायनः । नामाख्यातयोस्तु कर्मोपसंयोगद्योतका भवन्ति । उच्चावचाः पदार्था भवन्तीति गार्ग्यः । तद् य एषु पदार्थः प्राहुरिमे तं नामाख्यातयोरर्थविकरणम् ।
+
+आ इत्यर्वागर्थे । प्र परा इत्येतस्य प्रातिलोम्यम् । अभि इत्याभिमुख्यम् । प्रति इत्येतस्य प्रातिलोम्यम् । अति सु इत्यभिपूजितार्थे । निर् दुर् इत्येतयोः प्रातिलोम्यम् । नि अव इति विनिग्रहार्थीयौ । उद् इत्येतयोः प्रातिलोम्यम् । सम् इत्येकीभावम् । वि अप इत्येतस्य प्रातिलोम्यम् । अनु इति सादृश्यापरभावम् । अपि इति संसर्गम् । उप इत्युपजनम् । परि इति सर्वतोभावम् । अधि इत्युपरिभावमैश्वर्यं वा । एवमुच्चावचानर्थान्प्राहुः । त उपेक्षितव्याः ॥ ३ ॥`
+  },
+  "1.4": {
+    section: "1.4",
+    pada: 1,
+    bookPages: "३०–३१",
+    sarupTransPage: "7–8",
+    title: {
+      kn: "ನಿಪಾತನಿರೂಪಣ — ಉಪಮಾರ್ಥೀಯ ಮತ್ತು ಕರ್ಮೋಪಸಂಗ್ರಹಾರ್ಥೀಯ ನಿಪಾತಗಳು",
+      dev: "निपातनिरूपणम् — उपमार्थीय-कर्मोपसंग्रहार्थीयौ",
+      en: "Particles (Nipātas): Comparative & Conjunctive"
+    },
+    dev: `अथ निपाता उच्चावचेष्वर्थेषु निपतन्ति । अप्युपमार्थे । अपि कर्मोपसंग्रहार्थे । अपि पदपूरणाः । तेषामेते चत्वार उपमार्थे भवन्ति ।
+
+इवेति भाषायां च । अन्वध्यायं च । अग्निरिव । इन्द्र इव । इति ।
+
+नेति प्रतिषेधार्थीयो भाषायाम् । उभयमन्वध्यायम् ।
+नेन्द्रं देवममंसत ।
+इति प्रतिषेधार्थीयः । पुरस्तादुपाचारस्तस्य यत्प्रतिषेधति ।
+दुर्मदासो न सुरायाम् ।
+इत्युपमार्थीयः । उपरिष्टादुपाचारस्तस्य येनोपमिमीते ।
+
+चिदित्येषोऽनेककर्मा । आचार्यश्चिदिदं ब्रूयात् । इति पूजायाम् । [आचार्यः कस्मात् ।] आचार्य आचारं ग्राहयति । आचिनोत्यर्थान् । आचिनोति बुद्धिमिति वा । दधिचित् । इत्युपमार्थे । कुल्माषांश्चिदाहर । इत्यवकुत्सिते । कुल्माषाः कुलेषु सीदन्ति ।
+
+नु इत्येषोऽनेककर्मा । इदं नु करिष्यति । इति हेत्वपदेशे । कथं नु करिष्यति । इत्यनुपृष्टे । नन्वेतदकार्षीत् । इति च । अथाप्युपमार्थे भवति ।
+वृक्षस्य नु ते पुरुहूत वयाः ।
+वृक्षस्येव ते पुरुहूत शाखाः । वयाः शाखा वेतेः । वातायना भवन्ति । शाखाः खशायाः । शक्नोतेर्वा ।
+
+अथ यस्यागमादर्थपृथक्त्वमह विज्ञायते न त्वौदेशिकमिव विग्रहेण पृथक्त्वात् स कर्मोपसंग्रहः ।
+चेति समुच्चयार्थ उभाभ्यां संप्रयुज्यते ।
+अहं च त्वं च वृत्रहन् । इति ।
+एतस्मिन्नेवार्थे ।
+देवेभ्यश्च पितृभ्य आ । इत्याकारः ।
+वेति विचारणार्थे ।
+हन्ताहं पृथिवीमिमां नि दधानीह वेह वा । इति ।
+अथापि समुच्चयार्थे भवति ॥ ४ ॥`
+  },
+  "1.5": {
+    section: "1.5",
+    pada: 1,
+    bookPages: "३१–३२",
+    sarupTransPage: "9",
+    title: {
+      kn: "ಸಮುಚ್ಚಯ, ವಿನಿಗ್ರಹ ಮತ್ತು ವಿಚಿಕಿತ್ಸಾರ್ಥೀಯ ನಿಪಾತಗಳು",
+      dev: "समुच्चय-विनिग्रह-विचिकित्सार्थीय-निपाताः",
+      en: "Conjunctive, Disjunctive & Doubt-Expressing Particles"
+    },
+    dev: `वायुर्वा त्वा मनुर्वा त्वा । इति ।
+
+अह इति च ह इति च विनिग्रहार्थीयौ । पूर्वेण संप्रयुज्येते । अयमहेदं करोत्वयमिदम् । इदं ह करिष्यतीदं न करिष्यतीति ।
+
+अथाप्युकार एतस्मिन्नेवार्थ उत्तरेण । मृषेमे वदन्ति सत्यमु ते वदन्तीति । अथापि पदपूरणः । इदमु । तदु ।
+
+हीत्येषोऽनेककर्मा । इदं हि करिष्यति । इति हेत्वपदेशे । कथं हि करिष्यति । इत्यनुपृष्टे । कथं हि व्याकरिष्यति । इत्यसूयायाम् ।
+
+किलेति विद्याप्रकर्षे । एवं किलेति । अथापि नु ननु इत्येताभ्यां संप्रयुज्यतेऽनुपृष्टे । न किलैवम् । ननु किलैवम् ।
+
+मेति प्रतिषेधे । मा कार्षीः । मा हार्षीरिति च ।
+
+खल्विति च । खलु कृत्वा । खलु कृतम् । अथापि पदपूरणः । एवं खलु तद् बभूवेति ।
+
+शश्वदिति विचिकित्सार्थीयो भाषायाम् । शश्वदेवम् । इत्यनुपृष्टे । एवं शश्वत् । इत्यस्वयं पृष्टे ।
+
+नूनमिति विचिकित्सार्थीयो भाषायाम् । उभयमन्वध्यायं विचिकित्सार्थीयश्च पदपूरणश्च ।
+
+अगस्त्य इन्द्राय हविर्निरुप्य मरुद्भ्यः संप्रदित्सांचकार । स इन्द्र एत्य परिदेवयांचक्रे ॥ ५ ॥`
+  },
+  "1.6": {
+    section: "1.6",
+    pada: 1,
+    bookPages: "३२",
+    sarupTransPage: "9–10",
+    title: {
+      kn: "‘ನೂನಮ್’ ನಿಪಾತ — ಅಗಸ್ತ್ಯ-ಇಂದ್ರ ಸಂವಾದ ಮಂತ್ರ (ಋ. ೧.೧೭೦.೧)",
+      dev: "नूनमिति निपातः (ऋ. १.१७०.१)",
+      en: "The Particle Nūnam — Indra's Lament (RV 1.170.1)"
+    },
+    dev: `न नूनमस्ति नो श्वः कस्तद्वेद यदद्भुतम् ।
+अन्यस्य चित्तमभि संचरेण्यमुताधीतं विनश्यति ॥
+
+न नूनमस्त्यद्यतनम् । नो एव श्वस्तनम् । अद्यास्मिन् द्यवि । द्युरित्यहो नामधेयम् । द्योतन इति मतः । श्व उपाशंसनीयः कालः । ह्यो हीनः कालः । कस्तद्वेद यदद्भुतम् । कस्तद्वेद यद्भूतम् । इदमपीतरदद्भुतमभूतमिव । अन्यस्य चित्तम् । अभिसंचरेण्यमभिसंचारि । अन्यो नानेयः । चित्तं चेततेः । उताधीतं विनश्यतीति । [अप्याध्यातं विनश्यति] आध्यातमभिप्रेतम् ।
+
+अथापि पदपूरणः ॥ ६ ॥`
+  },
+  "1.7": {
+    section: "1.7",
+    pada: 1,
+    bookPages: "३३",
+    sarupTransPage: "10–11",
+    title: {
+      kn: "‘ನೂನಮ್’ ಪದಪೂರಣ, ‘ಸೀಮ್’ ಮತ್ತು ‘ತ್ವ’ ನಿಪಾತಗಳ ಪ್ರವೇಶ",
+      dev: "नूनं पदपूरणः सीमिति त्व इति च",
+      en: "Nūnam as Expletive, Sīm & Introduction to Tva"
+    },
+    dev: `नूनं सा ते प्रति वरं जरित्रे दुहीयदिन्द्र दक्षिणा मघोनी ।
+शिक्षा स्तोतृभ्यो माति धग्भगो नो बृहद्वदेम विदथे सुवीराः ॥
+
+सा ते प्रतिदुग्धां वरं जरित्रे । वरो वरयितव्यो भवति । जरिता गरिता । दक्षिणा मघोनी मघवती । मघमिति धननामधेयम् । मंहतेर्दानकर्मणः । दक्षिणा दक्षतेः समर्थयतिकर्मणः । व्यृद्धं समर्थयतीति । अपि वा प्रदक्षिणागमनात् । दिशमभिप्रेत्य । दिग्घस्तप्रकृतिर्दक्षिणो हस्तः । दक्षतेरुत्साहकर्मणः । दाशतेर्वा स्याद् दानकर्मणः । हस्तो हन्तेः । प्राशुर्हनने । देहि स्तोतृभ्यः कामान् । मास्मानतिदंहीः । मास्मान्विहाय दाः । भगो नोऽस्तु । बृहद्वदेम स्वे वेदने । भगो भजतेः । बृहदिति महतो नामधेयम् । परिवृढं भवति । वीरवन्तः कल्याणवीरा वा । वीरो वीरयत्यमित्रान् । वेतेर्वा स्याद्गतिकर्मणः । वीर्यतेर्वा ।
+
+सीमिति परिग्रहार्थीयो वा पदपूरणो वा ।
+प्र सीमादित्यो असृजत् ।
+प्रासृजदिति वा । प्रासृजत् सर्वत इति वा ।
+वि सीमतः सुरुचो वेन आवः । इति च ।
+व्यवृणोत् सर्वत आदित्यः । सुरुच आदित्यरश्मयः । सुरोचनात् ।
+अपि वा सीमेत्येतदनर्थकमुपबन्धमाददीत पञ्चमीकर्माणम् । सीम्नः सीमतः सीमातो मर्यादातः । सीमा मर्यादा । विषीव्यति देशाविति ।
+
+त्व इति विनिग्रहार्थीयम् । सर्वनामानुदात्तम् । अर्धनामेत्येके ॥ ७ ॥`
+  },
+  "1.8": {
+    section: "1.8",
+    pada: 1,
+    bookPages: "३४",
+    sarupTransPage: "11–12",
+    title: {
+      kn: "‘ತ್ವ’ ಸರ್ವನಾಮ — ಋತ್ವಿಜರ ಕರ್ಮವಿಭಾಗ (ಋ. ೧೦.೭೧.೧೧)",
+      dev: "त्व इति सर्वनाम (ऋ. १०.७१.११)",
+      en: "Tva as Inflected Pronoun — Duties of Priests (RV 10.71.11)"
+    },
+    dev: `ऋचां त्वः पोषमास्ते पुपुष्वान्गायत्रं त्वो गायति शक्वरीषु ।
+ब्रह्मा त्वो वदति जातविद्यां यज्ञस्य मात्रां वि मिमीत उ त्वः ॥
+
+इत्यृत्विक्कर्मणां विनियोगमाचष्टे । ऋचामेकः पोषमास्ते पुपुष्वान् । होता । ऋगर्चनी । गायत्रमेको गायति शक्वरीषु । उद्गाता । गायत्रं गायतेः स्तुतिकर्मणः । शक्वर्य ऋचः । शक्नोतेः ।
+तद् यदाभिर्वृत्रमशकद्धन्तुं तच्छक्वरीणां शक्वरीत्वम् ।
+इति विज्ञायते । ब्रह्मैको जाते जाते विद्यां वदति । ब्रह्मा । सर्वविद्यः । सर्वं वेदितुमर्हति । ब्रह्मा परिवृढः श्रुततः । ब्रह्मा परिवृढं सर्वतः । यज्ञस्य मात्रां विमिमीत एकः । अध्वर्युः । अध्वर्युरध्वरयुः । अध्वरं युनक्ति । अध्वरस्य नेता । अध्वरं कामयत इति वा । अपि वाधीयाने युरुपबन्धः । अध्वर इति यज्ञनाम । ध्वरतिर्हिंसाकर्मा । तत्प्रतिषेधः ।
+
+निपात इत्येके । तत्कथमनुदात्तप्रकृति नाम स्यात् । दृष्टव्ययं तु भवति ।
+उत त्वं सख्ये स्थिरपीतमाहुः । इति द्वितीयायाम् ।
+उतो त्वस्मै तन्वं वि सस्रे । इति चतुर्थ्याम् ।
+अथापि प्रथमाबहुवचने ॥ ८ ॥`
+  },
+  "1.9": {
+    section: "1.9",
+    pada: 1,
+    bookPages: "३४–३५",
+    sarupTransPage: "12",
+    title: {
+      kn: "‘ತ್ವ’ ಬಹುವಚನ, ಮನೋವೇಗದ ಉಪಮೆ ಮತ್ತು ಪದಪೂರಣ ನಿಪಾತಗಳು",
+      dev: "अक्षण्वन्तः सखायः पदपूरणाश्च (ऋ. १०.७१.७)",
+      en: "Tva in Plural (RV 10.71.7) & Expletives"
+    },
+    dev: `अक्षण्वन्तः कर्णवन्तः सखायो मनोजवेष्वसमा बभूवुः ।
+आदघ्नास उपकक्षास उ त्वे हृदा इव स्नात्वा उ त्वे ददृश्रे ॥
+
+अक्षिमन्तः कर्णवन्तः [सखायः] । अक्षि चष्टेः । अनकेरित्याग्रायणः ।
+तस्मादेते व्यक्ततरे इव भवतः ।
+इति ह विज्ञायते । कर्णः कृन्ततेः । निकृत्तद्वारो भवति । ऋच्छतेरित्याग्रायणः ।
+ऋच्छन्तीव खे उद्गन्ताम् ।
+इति ह विज्ञायते । मनसां प्रजवेष्वसमा बभूवुः । आस्यदघ्ना अपरे । उपकक्षदघ्ना अपरे । आस्यमस्यतेः । आस्यन्दत एनदन्नमिति वा । दघ्नं दघ्यतेः स्रवतिकर्मणः । दस्यतेर्वा स्यात् । विदस्ततरं भवति । प्रस्नेया हृदा इवैके ददृशिरे । प्रस्नेया स्नानार्हाः । हृदो ह्रादतेः शब्दकर्मणः । ह्लादतेर्वा स्याच्छीतीभावकर्मणः ।
+
+अथापि समुच्चयार्थे भवति ।
+पर्याया इव त्वदाश्विनम् ।
+आश्विनं च पर्यायाश्चेति ।
+
+अथ ये प्रवृत्तेऽर्थेऽमिताक्षरेषु ग्रन्थेषु वाक्यपूरणा आगच्छन्ति पदपूर्णास्ते मिताक्षरेष्वनर्थकाः । कमीमिद्विति ॥ ९ ॥`
+  },
+  "1.10": {
+    section: "1.10",
+    pada: 1,
+    bookPages: "३५–३६",
+    sarupTransPage: "12–13",
+    title: {
+      kn: "ಪದಪೂರಣಗಳ ಉದಾಹರಣೆಗಳು — ಕಮ್, ಈಮ್, ಇದ್, ಉ",
+      dev: "पदपूरणाः — कम् ईम् इद् उ",
+      en: "Expletives Illustrated: Kam, Īm, Id, U"
+    },
+    dev: `निष्ट्वक्कासश्चिदन्नरो भूरितोका वृकादिव ।
+बिभ्यस्यन्तो ववाशिरे शिशिरं जीवनाय कम् ॥
+शिशिरं जीवनाय । शिशिरं शृणातेः शम्नातेर्वा ।
+
+एमेनं सृजता सुते ।
+आसृजतैनं सुते ।
+
+तमिद्वर्धन्तु नो गिरः ।
+तं वर्धयन्तु नो गिरः स्तुतयः । गिरो गृणातेः ।
+
+अयमु ते समतसि ।
+अयं ते समतसि ।
+
+इवोऽपि दृश्यते । सु विदुरिव । सु विज्ञायते इव ।
+
+अथापि नेत्येष इदित्येतेन संप्रयुज्यते परिभये ॥ १० ॥`
+  },
+  "1.11": {
+    section: "1.11",
+    pada: 1,
+    bookPages: "३६",
+    sarupTransPage: "13",
+    title: {
+      kn: "‘ನೇದ್’ ಮತ್ತು ‘ನ ಚೇದ್’ — ನಿಪಾತ ಪ್ರಕರಣದ ಸಮಾಪ್ತಿ",
+      dev: "नेद् न चेदिति निपातसमाप्तिः",
+      en: "Ned (Apprehension) & Na Ced (Interrogation)"
+    },
+    dev: `हविर्भिरेके स्वरितः सचन्ते सुन्वन्त एके सवनेषु सोमान् ।
+शचीर्मदन्त उत दक्षिणाभि नेज्जिह्मायन्तो नरकं पताम ॥ इति
+
+नरकं न्यर्कं नीचैर्गमनम् । नास्मिन् रमणं स्थानमल्पमप्यस्तीति वा ।
+
+अथापि न चेत्येष इदित्येतेन संप्रयुज्यतेऽनुपृष्टे । न चेत् सुरां पिबन्तीति । सुरा सुनोतेः । एवमुच्चावचेष्वर्थेषु निपतन्ति । त उपेक्षितव्याः ॥ ११ ॥`
+  },
+  "1.12": {
+    section: "1.12",
+    pada: 1,
+    bookPages: "३६",
+    sarupTransPage: "13–14",
+    title: {
+      kn: "ನಾಮಾಖ್ಯಾತಜತ್ವ ವಾದ — ಶಾಕಟಾಯನ ಸಿದ್ಧಾಂತ ಮತ್ತು ಗಾರ್ಗ್ಯನ ಪೂರ್ವಪಕ್ಷ",
+      dev: "नाम्नामाख्यातजत्ववादः (पूर्वपक्षः १)",
+      en: "Are All Nouns Derived from Verbs? — Gārgya's Objections (Part 1)"
+    },
+    dev: `इतीमानि चत्वारि पदजातान्यनुक्रान्तानि । नामाख्याते चोपसर्गनिपाताश्च ।
+
+तत्र नामान्याख्यातजानीति शाकटायनो नैरुक्तसमयश्च । न सर्वाणीति गार्ग्यो वैयाकरणानां चैके तद् यत्र स्वरसंस्कारौ समर्थौ प्रादेशिकेन विकारेणान्वितौ स्याताम् । संविज्ञातानि तानि यथा गौरश्वः पुरुषो हस्तीति ।
+
+अथ चेत् सर्वाण्याख्यातजानि नामानि स्युः कश्च तत्कर्म कुर्यात् सर्वं तत् सत्त्वं तथाचक्षीरन् । यः कश्चाध्वानमश्नुवीताश्वः स वचनीयः स्यात् । यत् किंचिच्चृन्द्यात् तृणं तत् ।
+
+अथापि चेत् सर्वाण्याख्यातजानि नामानि स्युर्यावद्भिर्भावैः संप्रयुज्येत तावद्भ्यो नामधेयप्रतिलम्भः स्यात् । तत्रैवं स्थूणा दरशया वा संजनी च स्यात् ॥ १२ ॥`
+  },
+  "1.13": {
+    section: "1.13",
+    pada: 1,
+    bookPages: "३६–३७",
+    sarupTransPage: "14",
+    title: {
+      kn: "ಗಾರ್ಗ್ಯನ ಉಳಿದ ಆಕ್ಷೇಪಗಳು — ವ್ಯಾಕರಣರೂಪ, ಪೃಥಿವೀ, ಸತ್ಯ ಮತ್ತು ಪೂರ್ವಾಪರ ಭಾವ",
+      dev: "नाम्नामाख्यातजत्ववादः (पूर्वपक्षः २)",
+      en: "Are All Nouns Derived from Verbs? — Gārgya's Objections (Part 2)"
+    },
+    dev: `अथापि य एषां न्यायवान् कार्मनामिकः संस्कारो यथा चापि प्रतीतार्थानि स्युस्तथैतान्याचक्षीरन् । पुरुषं पुरिशय इत्याचक्षीरन् । अष्टेत्यश्वम् । तर्दनमिति तृणम् ।
+
+अथापि निष्पन्नेऽभिव्याहारेऽभिविचारयन्ति । प्रथनात्पृथिवीत्याहुः । क एनामप्रथयिष्यत् । किमाधारश्चेति ।
+
+अथानन्वितेऽर्थेऽप्रादेशिके विकारे पदेभ्यः पदेतरार्धान्संचस्कार शाकटायनः । एतेः कारितं च यकारादिं चान्तकरणमस्तेः शुद्धं च सकारादिं च ।
+
+अथापि सत्त्वपूर्वो भाव इत्याहुः । अपरस्माद्भावात् पूर्वस्य प्रदेशो नोपपद्यत इति । तदेतन्नोपपद्यते ॥ १३ ॥`
+  },
+  "1.14": {
+    section: "1.14",
+    pada: 1,
+    bookPages: "३७",
+    sarupTransPage: "15",
+    title: {
+      kn: "ಯಾಸ್ಕನ ಸಿದ್ಧಾಂತ — ಗಾರ್ಗ್ಯನ ಎಲ್ಲಾ ಆಕ್ಷೇಪಗಳಿಗೆ ಉತ್ತರ",
+      dev: "नाम्नामाख्यातजत्वसिद्धान्तः (उत्तरपक्षः)",
+      en: "Yāska's Defence: All Nouns Are Derived from Verbs"
+    },
+    dev: `यथो हि नु वा एतत् तद् यत्र स्वरसंस्कारौ समर्थौ प्रादेशिकेन विकारेणान्वितौ स्यातां सर्वे प्रादेशिकमित्येवं सत्यनुपालम्भ एव भवति ।
+
+यथो एतद् यः कश्च तत्कर्म कुर्यात् सर्वं तत् सत्त्वं तथाचक्षीरन्निति पश्यामः समानकर्मणां नामधेयप्रतिलम्भमेकेषां नैकेषां यथा तक्षा परिव्राजको जीवनो भूमिज इति ।
+एतेनैवोत्तरः प्रत्युक्तः ।
+
+यथो एतद् यथा चापि प्रतीतार्थानि स्युस्तथैनान्याचक्षीरन्निति सन्त्यल्पप्रयोगाः कृतोऽप्येकपदिका यथा व्रततिर्दमूना जाट्य आट्नारो जागरूको दर्विहोमीति ।
+
+यथो एतन्निष्पन्नेऽभिव्याहारेऽभिविचारयन्तीति भवति हि निष्पन्नेऽभिव्याहारे योगपरीष्टिः । प्रथनात्पृथिवीत्याहुः । क एनामप्रथयिष्यत् किमाधारश्चेति । अथ वै दर्शनेन पृथुः । अप्रथिता चेदप्यन्यैः । अथाप्येवं सर्व एव दृष्टप्रवादा उपालभ्यन्ते ।
+
+यथो एतत्पदेभ्यः पदेतरार्धान्संचस्कारेति योऽनन्वितेऽर्थे संचस्कार स तेन गर्ह्यः । सैषा पुरुषगर्हा न शास्त्रगर्हा [इति] ।
+
+यथो एतदपरस्माद् भावात्पूर्वस्य प्रदेशो नोपपद्यत इति पश्यामः पूर्वोत्पन्नानां सत्त्वानामपरस्माद्भावात्नामधेयप्रतिलम्भमेकेषां नैकेषां यथा बिल्वादो लम्बचूडक इति । बिल्वं भरणाद्वा भेदनाद्वा ॥ १४ ॥`
+  },
+  "1.15": {
+    section: "1.15",
+    pada: 1,
+    bookPages: "३७–३८",
+    sarupTransPage: "15–16",
+    title: {
+      kn: "ನಿರುಕ್ತದ ಪ್ರಯೋಜನ ಮತ್ತು ಕೌತ್ಸನ ವೇದಮಂತ್ರ-ಅನರ್ಥಕತ್ವ ವಾದ",
+      dev: "व्याकरणस्य कार्त्स्न्यम् कौत्सस्य पूर्वपक्षश्च",
+      en: "Complement of Grammar & Kautsa's Objections"
+    },
+    dev: `अथापीदमन्तरेण मन्त्रेष्वर्थप्रत्ययो न विद्यते । अर्थमप्रतीयतो नात्यन्तं स्वरसंस्कारोद्देशः । तदिदं विद्यास्थानं व्याकरणस्य कार्त्स्न्यम् । स्वार्थसाधकं च ।
+
+यदि मन्त्रार्थप्रत्ययायानर्थकं भवतीति कौत्सः । अनर्थका हि मन्त्राः । तदेतेनोपेक्षितव्यम् ।
+
+नियतवाचो युक्तयो नियतानुपूर्व्या भवन्ति ।
+
+अथापि ब्राह्मणेन रूपसंपन्ना विधीयन्ते ।
+उरु प्रथस्व । इति प्रथयति ।
+प्रोहाणि । इति प्रोहति ।
+
+अथाप्यनुपपन्नार्था भवन्ति ।
+ओषधे त्रायस्वैनम् ।
+स्वधिते मैनं हिंसीः । इत्याह हिंसन् ।
+
+अथापि विप्रतिषिद्धार्था भवन्ति ।
+एक एव रुद्रोऽवतस्थे न द्वितीयः ।
+असंख्याता सहस्राणि ये रुद्रा अधि भूम्याम् ।
+अशत्रुरिन्द्र जज्ञिषे ।
+शतं सेना अजयत् साकमिन्द्रः । इति ।
+
+अथापि जानन्तं संप्रेष्यति ।
+अग्नये समिध्यमानायानुब्रूहि । इति ।
+
+अथाप्याहादितिः सर्वमिति ।
+अदितिर्द्यौरदितिरन्तरिक्षम् । इति ।
+तदुपरिष्टाद् व्याख्यास्यामः ।
+
+अथाप्यविस्पष्टार्था भवन्ति ।
+अम्यक् । यादृश्मिन् । जारयायि । काणुका । इति ॥ १५ ॥`
+  },
+  "1.16": {
+    section: "1.16",
+    pada: 1,
+    bookPages: "३९",
+    sarupTransPage: "16–17",
+    title: {
+      kn: "ಯಾಸ್ಕನ ಪ್ರತಿವಾದ — ವೇದಮಂತ್ರಗಳು ಸಾರ್ಥಕವೆಂಬ ಸಿದ್ಧಾಂತ",
+      dev: "मन्त्राणामर्थवत्वसिद्धान्तः",
+      en: "Yāska's Rejoinder to Kautsa: Vedic Mantras Are Meaningful"
+    },
+    dev: `अर्थवन्तः शब्दसामान्यात् ।
+एतद् वै यज्ञस्य समृद्धं यद् रूपसमृद्धं यत्कर्म क्रियमाणमृग्यजुर्वाभिवदति ।
+इति च ब्राह्मणम् ।
+क्रीळन्तौ पुत्रैर्नप्तृभिः । इति ।
+
+यथो एतन्नियतवाचो युक्तयो नियतानुपूर्व्या भवन्तीति लौकिकेष्वप्येतत् । यथा । इन्द्राग्नी । पितापुत्रौ । इति ।
+
+यथो एतद् ब्राह्मणेन रूपसंपन्ना विधीयन्त इत्युदितानुवादः स भवति ।
+
+यथो एतदनुपपन्नार्था भवन्तीत्याम्नायवचनादहिंसां प्रतीयेत ।
+
+यथो एतद् विप्रतिषिद्धार्था भवन्तीति लौकिकेष्वप्येतत् । यथा । असपत्नोऽयं ब्राह्मणः । अनमित्रो राजा । इति ।
+
+यथो एतज्जानन्तं संप्रेष्यतीति जानन्तमभिवादयते । जानते मधुपर्कं प्राह [इति] ।
+
+यथो एतददितिः सर्वमिति लौकिकेष्वप्येतत् । यथा । सर्वरसा अनुप्राप्ताः पानीयम् । इति ।
+
+यथो एतदविस्पष्टार्था भवन्तीति नैष स्थाणोरपराधो यदेनमन्धो न पश्यति । पुरुषापराधः स भवति । यथा जानपदीषु विद्यातः पुरुषविशेषो भवति पारोवर्यवित्सु तु खलु वेदितृषु भूयोविद्यः प्रशस्यो भवति ॥ १६ ॥`
+  },
+  "1.17": {
+    section: "1.17",
+    pada: 1,
+    bookPages: "३९–४०",
+    sarupTransPage: "17–18",
+    title: {
+      kn: "ಪದವಿಭಾಗ, ಸಂಹಿತಾ ಮತ್ತು ದೇವತಾಲಿಂಗ ಜ್ಞಾನದಲ್ಲಿ ನಿರುಕ್ತದ ಮಹತ್ವ",
+      dev: "पदविभागाय दैवते च निरुक्तस्य प्रयोजनम्",
+      en: "Importance of Etymology: Padapāṭha & Deity Marks"
+    },
+    dev: `अथापीदमन्तरेण पदविभागो न विद्यते ।
+अवसाय पद्वते रुद्र मृळ । इति ।
+पद्वदवसं गावः पथेदनम् । अवतेर्गत्यर्थस्यासो नामकरणः । तस्मान्नावगृह्णन्ति ।
+
+अव सायाश्वान् । इति ।
+स्यतिरुपसृष्टो विमोचने । तस्मादवगृह्णन्ति ।
+
+दूतो निर्ऋत्या इदमा जगाम । इति ।
+पञ्चम्यर्थप्रेक्षा वा । षष्ठ्यर्थप्रेक्षा वा । आःकारान्तम् ।
+
+परो निर्ऋत्या आ चक्ष्व । इति ।
+चतुर्थ्यर्थप्रेक्षा । ऐकारान्तम् ।
+
+परः सन्निकर्षः संहिता । पदप्रकृतिः संहिता । पदप्रकृतीनि सर्वचरणानां पार्षदानि ।
+
+अथापि याज्ञे दैवतेन बहवः प्रदेशा भवन्ति । तदेतेनोपेक्षितव्यम् । ते चेद् ब्रूयुर्लिङ्गज्ञा अत्र स्म इति ।
+इन्द्रं न त्वा शवसा देवता वायुं पृणन्ति । इति ।
+वायुलिङ्गं चेन्द्रलिङ्गं चाग्नेये मन्त्रे ।
+अग्निरिव मन्यो त्विषितः सहस्व । इति ।
+तथाग्निर्मान्यवे मन्त्रे । त्विषितो ज्वलितः । त्विषिरित्यस्य दीप्तिनाम भवति ।
+
+अथापि ज्ञानप्रशंसा भवति । अज्ञाननिन्दा च ॥ १७ ॥`
+  },
+  "1.18": {
+    section: "1.18",
+    pada: 1,
+    bookPages: "४०–४१",
+    sarupTransPage: "18–19",
+    title: {
+      kn: "ಜ್ಞಾನಪ್ರಶಂಸೆ ಮತ್ತು ಅಜ್ಞಾನನಿಂದೆ — ಸ್ಥಾಣುರ್ಭಾರಹಾರಃ",
+      dev: "ज्ञानप्रशंसा अज्ञाननिन्दा च (स्थाणुरयं भारहारः)",
+      en: "Praise of Knowledge & Censure of Ignorance"
+    },
+    dev: `स्थाणुरयं भारहारः किलाभूदधीत्य वेदं न विजानाति योऽर्थम् ।
+योऽर्थज्ञ इत्सकलं भद्रमश्नुते नाकमेति ज्ञानविधूतपाप्मा ॥
+
+यद् गृहीतमविज्ञातं निगदेनैव शब्द्यते ।
+अनग्नाविव शुष्कैधो न तज्ज्वलति कर्हिचित् ॥
+
+स्थाणुस्तिष्ठतेः । अर्थोऽर्तेः । अरणस्थो वा ॥ १८ ॥`
+  },
+  "1.19": {
+    section: "1.19",
+    pada: 1,
+    bookPages: "४१",
+    sarupTransPage: "19",
+    title: {
+      kn: "ಅರ್ಥಜ್ಞನ ಪ್ರಶಂಸೆ — ವಾಕ್‌ದೇವಿಯ ಉಪಮೆ (ಋ. ೧೦.೭೧.೪)",
+      dev: "अर्थज्ञप्रशंसा (उत त्वः पश्यन् — ऋ. १०.७१.४)",
+      en: "Praise of One Who Understands Meaning (RV 10.71.4)"
+    },
+    dev: `उत त्वः पश्यन्न ददर्श वाचमुत त्वः शृण्वन्न शृणोत्येनाम् ।
+उतो त्वस्मै तन्वं वि सस्रे जायेव पत्य उशती सुवासाः ॥
+
+अप्येकः पश्यन्न पश्यति वाचम् । अपि च शृण्वन्न शृणोत्येनाम् । इत्यविद्वांसमाहार्धम् । अप्येकस्मै तन्वं विसस्र इति स्वात्मानं विवृणुते । ज्ञानं प्रकाशनमर्थस्याह । अनया वाचा । उपमोत्तमया वाचा । जायेव पत्ये कामयमाना सुवासाः [ऋतुकालेषु सुवासाः कल्याणवासाः कामयमाना] । ऋतुकालेषु यथा स एनां पश्यति स शृणोति । इत्यर्थज्ञप्रशंसा । तस्योत्तरा भूयसे निर्वचनाय ॥ १९ ॥`
+  },
+  "1.20": {
+    section: "1.20",
+    pada: 1,
+    bookPages: "४१–४३",
+    sarupTransPage: "19–20",
+    title: {
+      kn: "ವಾಕ್‌ಸಖ್ಯ, ನಿಘಂಟು ಸಂಕಲನ ಮತ್ತು ದೈವತ-ನೈಘಂಟುಕ ವಿಭಾಗ",
+      dev: "निघण्टुसंक्लनं दैवतलक्षणं च (ऋ. १०.७१.५)",
+      en: "Compilation of the Nighaṇṭu & Daivata Distinction"
+    },
+    dev: `उत त्वं सख्ये स्थिरपीतमाहुर्नैनं हिन्वन्त्यपि वाजिनेषु ।
+अधेन्वा चरति माययैष वाचं शुश्रुवाँ अफलामपुष्पाम् ॥
+
+अप्येकं वाक्सख्ये । स्थिरपीतमाहू रममाणं विपीतार्थम् । देवसख्ये । रमणीये स्थान इति वा । विज्ञातार्थम् । यं नाप्नुवन्ति वाग्ज्ञेयेषु बलवत्स्वपि । अधेन्वा ह्येष चरति मायया । वाक्प्रतिरूपया । नास्मै कामान्दुग्धे वाग्दोह्यान् देवमनुष्यस्थानेषु यो वाचं श्रुतवान् भवत्यफलामपुष्पामिति । अफलास्मा अपुष्पा वाग्भवतीति वा । किंचित्पुष्पफलेति वा । अर्थं वाचः पुष्पफलमाह । याज्ञदैवते पुष्पफले । देवताध्यात्मे वा ।
+
+साक्षात्कृतधर्माण ऋषयो बभूवुः । तेऽवरेभ्योऽसाक्षात्कृतधर्मभ्य उपदेशेन मन्त्रान्संप्रादुः । उपदेशाय ग्लायन्तोऽवरे बिल्मग्रहणायेमं ग्रन्थं समाम्नासिषुः । वेदं च वेदाङ्गानि च । बिल्मं भिल्मं भासनमिति वा ।
+
+एतावन्तः समानकर्माणो धातवः । धातुर्दधातेः । एतावन्त्यस्य सत्त्वस्य नामधेयानि । एतावतामर्थानामिदमभिधानम् । नैघण्टुकमिदं देवतानाम् । प्राधान्येनेदमिति । तद् यदन्यदैवते मन्त्रे निपतति नैघण्टुकं तत् ।
+
+अश्वं न त्वा वारवन्तम् ।
+अश्वमिव त्वा बालवन्तम् । बाला दंशवारणार्था भवन्ति । दंशो दशतेः ।
+
+मृगो न भीमः कुचरो गिरिष्ठाः ।
+मृग इव भीमः कुचरो गिरिष्ठाः । मृगो मार्ष्टेर्गतिकर्मणः । भीमो बिभ्यत्यस्मात् । भीष्मोऽप्येतस्मादेव । कुचर इति चरतिकर्म कुत्सितम् । अथ चेद् देवताभिधानम् । क्वायं न चरतीति । गिरिष्ठा गिरिस्थायी । गिरिः पर्वतः । समुद्गीर्णो भवति । पर्ववान् पर्वतः । पर्व पुनः पृणातेः प्रीणातेर्वा । अर्धमासपर्व । देवानस्मिन्प्रीणन्तीति । तत् प्रकृतीतरत्सन्धिसामान्यात् । मेघस्थायी । मेघोऽपि गिरिरेतस्मादेव ।
+
+तद् यानि नामानि प्राधान्यस्तुतीनां देवतानां तद् दैवतमित्याचक्षते । तदुपरिष्टाद् व्याख्यास्यामः । नैघण्टुकानि नैगमानीहेह ॥ २० ॥
+
+इति प्रथमोऽध्यायः ।
+
+[समाम्नायस्तत्रचतुष्ट्वमतोऽन्येऽथ निपाता वायुर्वात्वा न नूनं नूनं सा त ऋचां त्वो अक्षण्वन्तो निष्ट्वक्कासो हविर्भिरेतीमान्यथापि यो यथो हि न्वथापीदमर्थवन्तोऽथापीदं स्थाणुरयमुत त्वः पश्यन्नुत त्वं सख्ये विंशतिः ॥]
+
+॥ इति निरुक्ते पूर्वषट्के प्रथमोऽध्यायः समाप्तः ॥`
+  }
+};
+
+if (typeof window !== 'undefined') {
+  window.NIRUKTA_MULA = NIRUKTA_MULA;
+}
+</script>
+<script>
+/* === inlined from nirukta_kn.js === */
+/* nirukta_kn.js — Kannada Preface & Chapter 1 translation/commentary for Yāska's Nirukta.
+ *
+ * Grounded strictly in Lakshman Sarup's critical edition & English translation:
+ *   - Vol. II Preface (Oxford, July 1920), printed pp. 1–3
+ *   - Vol. I Preface (Oriental College, Lahore, 12-11-1926), printed pp. 1–34
+ *   - Vol. II Chapter I Translation & Exegetical Notes, printed pp. 5–20, 200–222
+ */
+
+const NIRUKTA_PREFACE_KN = [
+  {
+    id: "preface_1920",
+    badge: "ಪ್ರಸ್ತಾವನೆ · ಭಾಗ ೧",
+    title: "ಇಂಗ್ಲಿಷ್ ಅನುವಾದ ಮತ್ತು ಪರಿಚಯದ ಪ್ರಸ್ತಾವನೆ (ಆಕ್ಸ್‌ಫರ್ಡ್, ಜುಲೈ ೧೯೨೦)",
+    sourceRef: "ಲಕ್ಷ್ಮಣ ಸರೂಪ್, ಸಂಪುಟ II, ಪುಟಗಳು ೧–೩",
+    meta: "ಲಕ್ಷ್ಮಣ ಸರೂಪ್ · ಬ್ಯಾಲಿಯಲ್ ಕಾಲೇಜು, ಆಕ್ಸ್‌ಫರ್ಡ್ · ಜುಲೈ ೧೯೨೦",
+    body: `ನಾನು ೧೯೧೬ರ ಶರತ್ಕಾಲದಲ್ಲಿ ಮೊದಲ ಬಾರಿಗೆ ಆಕ್ಸ್‌ಫರ್ಡ್‌ಗೆ ಬಂದಾಗ, ಪ್ರೊಫೆಸರ್ ಎ. ಎ. ಮ್ಯಾಕ್ಡೋನೆಲ್ (A. A. Macdonell) ಅವರ ಸಲಹೆಯಂತೆ, ಮ್ಯಾಕ್ಸ್ ಮುಲ್ಲರ್ ಸ್ಮಾರಕ ಸಂಗ್ರಹ (Max Müller Memorial Collection) ಮತ್ತು ಚಂದ್ರ ಶಮ್‌ಶೇರ್ ಸಂಗ್ರಹಗಳಲ್ಲಿ (Chandra Shum Shere Collection) ಇದುವರೆಗೆ ಬಳಕೆಯಾಗದಿದ್ದ ನಿರುಕ್ತದ ಹಸ್ತಪ್ರತಿಗಳನ್ನು ಪರಾಮರ್ಶಿಸುವ (collate ಮಾಡುವ) ಕೆಲಸವನ್ನು ಕೈಗೆತ್ತಿಕೊಂಡೆ. ನಿರುಕ್ತದ ಪಠ್ಯದ ಮೇಲೆ ಹೊಸ ಬೆಳಕು ಚೆಲ್ಲಲು ಸಾಧ್ಯವೇ ಎಂಬುದನ್ನು ನೋಡುವುದೇ ಇದರ ಉದ್ದೇಶವಾಗಿತ್ತು. ನನಗೆ ಲಭ್ಯವಾದ ಸಾಮಗ್ರಿಗಳ ಸೂಕ್ಷ್ಮ ಅಧ್ಯಯನವು ನನ್ನನ್ನು ಒಂದು ಮಹತ್ವದ ತೀರ್ಮಾನಕ್ಕೆ ಕೊಂಡೊಯ್ದಿತು: ನಿರುಕ್ತದ ಪಠ್ಯವು ಕ್ರಮೇಣ ಸಣ್ಣಪುಟ್ಟ ವಾಕ್ಯಗಳ ಸೇರ್ಪಡೆಯಿಂದ ವಿಸ್ತಾರಗೊಂಡಿದೆ; ವಿಶೇಷವಾಗಿ ಇಂತಹ ಪ್ರಕ್ಷೇಪಣಗಳಿಗೆ (interpolations) ಸುಲಭವಾಗಿ ಅವಕಾಶ ನೀಡುವ ವ್ಯುತ್ಪತ್ತಿ ವಿವರಣೆಗಳ ಭಾಗಗಳಲ್ಲಿ ಈ ವಿಸ್ತರಣೆ ನಡೆದಿದೆ.
+
+ಪ್ರಸ್ತುತ ಈ ಕ್ರಮೇಣ ವಿಸ್ತರಣೆಯ ಇತಿಹಾಸವನ್ನು ಕ್ರಿ.ಶ. ೧೩ನೆಯ ಶತಮಾನದವರೆಗೆ ಮಾತ್ರ ಪತ್ತೆಹಚ್ಚಲು ಸಾಧ್ಯವಾಗಿದೆ. ಅದಕ್ಕೂ ಹಿಂದಿನ ಕಾಲಕ್ಕೆ ಹೋಗಲು ವಿಶ್ವಾಸಾರ್ಹ ಆಧಾರಗಳ ಕೊರತೆಯಿದೆ. ಆದರೆ ೧೩ನೆಯ ಶತಮಾನದ ಹಿಂದೆಯೂ ನಿರುಕ್ತದ ಪಠ್ಯವು ಏಕರೂಪದ, ಅವಿಚ್ಛಿನ್ನ ಪರಂಪರೆಯಲ್ಲಿ ನಡೆದುಬಂದಿರಲಿಲ್ಲ ಎಂಬುದಕ್ಕೆ ನನಗೆ ಕಾರಣಗಳಿವೆ. ದುರ್ಗಾಚಾರ್ಯರ ಭಾಷ್ಯದಲ್ಲಿ ಅಲ್ಲಲ್ಲಿ ಹರಡಿರುವ ಕೆಲವು ಟಿಪ್ಪಣಿಗಳು, ಪ್ರಕ್ಷೇಪಣಕಾರರು ಆಗಲೇ ತಮ್ಮ ಕೆಲಸದಲ್ಲಿ ತೊಡಗಿದ್ದರು ಎಂಬ ಸಾಧ್ಯತೆಯನ್ನು ತೆರೆದಿಡುತ್ತವೆ. ಪಠ್ಯದಲ್ಲಿ ಆಗಲೇ ಬದಲಾವಣೆಗಳಾಗಿದ್ದವು ಎಂಬುದರಲ್ಲಿ ಸಂಶಯವಿಲ್ಲ. ಆದ್ದರಿಂದ ಇಂದು ಸಾಮಾನ್ಯವಾಗಿ ಯಾಸ್ಕರಿಗೆ ಆರೋಪಿಸಲಾಗುವ ಹಲವಾರು ಭಾಗಗಳು ಮತ್ತು ಅವುಗಳಲ್ಲಿರುವ ಅನೇಕ ಅಸಂಬದ್ಧ ವ್ಯುತ್ಪತ್ತಿಗಳಿಗೆ ಯಾಸ್ಕರನ್ನೇ ಜವಾಬ್ದಾರರನ್ನಾಗಿ ಮಾಡುವಾಗ ಎಚ್ಚರಿಕೆ ವಹಿಸಬೇಕು. ಇಂತಹ ಎಲ್ಲಾ ಭಾಗಗಳನ್ನು ನನ್ನ ಪಠ್ಯ ಆವೃತ್ತಿಯಲ್ಲಿ ಚೌಕಾಕಾರದ ಆವರಣಗಳು ([...]) ಮತ್ತು ಅಡಿಟಿಪ್ಪಣಿಗಳ ಮೂಲಕ ಸ್ಪಷ್ಟವಾಗಿ ಗುರುತಿಸಿದ್ದೇನೆ.
+
+ಇಡೀ ನಿರುಕ್ತದ ಸಂಪೂರ್ಣ ಇಂಗ್ಲಿಷ್ ಅನುವಾದವನ್ನು ನಾನು ಮೊದಲ ಬಾರಿಗೆ ಸಿದ್ಧಪಡಿಸಿದ್ದೇನೆ. ಯಾಸ್ಕರಿಂದ ಸಾಧ್ಯವಾದಷ್ಟು ಹೆಚ್ಚಿನ ಮಾಹಿತಿಯನ್ನು ಹೊರತೆಗೆಯುವ ಉದ್ದೇಶದಿಂದ ಹಲವಾರು ಅರ್ಥವಿವರಣಾತ್ಮಕ ಹಾಗೂ ವಿಮರ್ಶಾತ್ಮಕ ಟಿಪ್ಪಣಿಗಳನ್ನು (exegetical and critical notes) ಸೇರಿಸಿದ್ದೇನೆ. ನನ್ನ ಕಾರ್ಯವನ್ನು ಇನ್ನಷ್ಟು ಉಪಯುಕ್ತಗೊಳಿಸಲು ಈ ಕೆಳಗಿನ ೧೧ ಅನುಕ್ರಮಣಿಕೆಗಳು ಹಾಗೂ ಅನುಬಂಧಗಳನ್ನು (Indexes and Appendices) ಸಹ ಸಿದ್ಧಪಡಿಸಿದ್ದೇನೆ:
+
+(೧) ನಿಘಂಟುವಿನ ಪದಗಳ ಅರ್ಥಸಹಿತ ಅನುಕ್ರಮಣಿಕೆ;
+(೨) ನಿರುಕ್ತದಲ್ಲಿ ಉಲ್ಲೇಖಿತವಾದ ವಾಕ್ಯಗಳಲ್ಲಿ ಬರುವ ಪದಗಳ ಅರ್ಥಸಹಿತ ಅನುಕ್ರಮಣಿಕೆ;
+(೩) ಉಲ್ಲೇಖಿತ ವಾಕ್ಯಗಳನ್ನು ಹೊರತುಪಡಿಸಿ ನಿರುಕ್ತದ ಪದಕೋಶ (Index Verborum) ಮತ್ತು ಅರ್ಥಗಳು;
+(೪) ನಿರುಕ್ತದಲ್ಲಿರುವ ಉಲ್ಲೇಖಗಳ ಅಕಾರಾದಿ ಪಟ್ಟಿ;
+(೫) ಮೂಲ ಪತ್ತೆಯಾಗದ (untraced) ಉಲ್ಲೇಖಗಳ ಅಕಾರಾದಿ ಪಟ್ಟಿ;
+(೬) ಸಂಹಿತೆಗಳ ಕ್ರಮದಲ್ಲಿ ಜೋಡಿಸಿದ ವೇದೋಲ್ಲೇಖಗಳ ಪಟ್ಟಿ;
+(೭) ಯಾಸ್ಕರು ಉಲ್ಲೇಖಿಸಿದ ಪ್ರಾಮಾಣಿಕ ಆಚಾರ್ಯರ ಪಟ್ಟಿ;
+(೮) ಯಾಸ್ಕರು ಹೇಳಿದ ಕಥೆಗಳ ಪಟ್ಟಿ;
+(೯) ಇತರ ಗ್ರಂಥಗಳೊಂದಿಗೆ ನಿರುಕ್ತದ ಸಂಬಂಧ — ಬ್ರಾಹ್ಮಣಗಳು, ಪ್ರಾತಿಶಾಖ್ಯಗಳು, ಮಹಾಭಾಷ್ಯ ಮುಂತಾದವುಗಳ ಸಮಾನಾಂತರ ವಾಕ್ಯಗಳ ಸಂಗ್ರಹ;
+(೧೦) ನಿರುಕ್ತದಲ್ಲಿರುವ ವ್ಯುತ್ಪತ್ತಿಗಳ ಅಕಾರಾದಿ ಪಟ್ಟಿ;
+(೧೧) ಸಾಯಣಾಚಾರ್ಯರು ಉಲ್ಲೇಖಿಸಿದ ನಿರುಕ್ತದ ವಾಕ್ಯಗಳ ಪಟ್ಟಿ.
+
+ಈ ಸಮಗ್ರ ಕಾರ್ಯವನ್ನು ಪ್ರಬಂಧರೂಪದಲ್ಲಿ (dissertation) ಆಕ್ಸ್‌ಫರ್ಡ್ ವಿಶ್ವವಿದ್ಯಾಲಯಕ್ಕೆ ಸಲ್ಲಿಸಲಾಯಿತು ಮತ್ತು ಡಾಕ್ಟರ್ ಆಫ್ ಫಿಲಾಸಫಿ (D.Phil.) ಪದವಿಗಾಗಿ ಅದು ಸ್ವೀಕೃತವಾಯಿತು. ಪದವಿ ಕೋರುವ ಮುನ್ನ ಪೂರ್ಣ ಪ್ರಬಂಧವನ್ನು ಪ್ರಕಟಿಸಬೇಕೆಂಬ ನಿಯಮವಿದ್ದರೂ (Statt. Tit. VI, Sec. v, § 5. (8)), ಆ ಕಾಲದ ಅತ್ಯಧಿಕ ಮುದ್ರಣ ವೆಚ್ಚವನ್ನು ಗಮನಿಸಿ, ಪ್ರೌಢ ಅಧ್ಯಯನ ಸಮಿತಿಯು (Committee for Advanced Studies) ಸದ್ಯಕ್ಕೆ ಪೀಠಿಕಾ ಭಾಗವನ್ನು (Introduction) ಮಾತ್ರ ಪ್ರಕಟಿಸಲು ದಯೆಯಿಂದ ಅನುಮತಿ ನೀಡಿತು.
+
+ನನ್ನ ಶ್ರಮದಲ್ಲಿ ಯಾವುದೇ ಫಲ ಕಂಡಿದ್ದರೆ, ಅದು ನನ್ನ ಅಧ್ಯಯನದಲ್ಲಿ ದೊರೆತ ಮಾರ್ಗದರ್ಶನದಿಂದಲೇ. ಪ್ರೊಫೆಸರ್ ಎ. ಎ. ಮ್ಯಾಕ್ಡೋನೆಲ್ ಅವರಿಗೆ ನಾನು ಅಪಾರ ಋಣಿಯಾಗಿದ್ದೇನೆ; ಈ ಅಧ್ಯಯನದ ಆರಂಭವೇ ಅವರ ಸಲಹೆಯಿಂದ ಆಯಿತು, ಮತ್ತು ಇಡೀ ಕಾರ್ಯವು ಅವರ ಮೇಲ್ವಿಚಾರಣೆಯಲ್ಲಿಯೇ ನಡೆಯಿತು. ಅವರ ಶಿಫಾರಸಿನ ಮೇರೆಗೆ ಮ್ಯಾಕ್ಸ್ ಮುಲ್ಲರ್ ಸ್ಮಾರಕ ನಿಧಿಯ ಆಡಳಿತಗಾರರು ಪ್ರಕಟಣೆಗಾಗಿ £50 ನೆರವು ನೀಡಿದರು. ಇಂಡಿಯಾ ಆಫೀಸ್ ಗ್ರಂಥಪಾಲಕ ಡಾ. ಎಫ್. ಡಬ್ಲ್ಯೂ. ಥಾಮಸ್, ಆಕ್ಸ್‌ಫರ್ಡ್ ಇಂಡಿಯನ್ ಇನ್‌ಸ್ಟಿಟ್ಯೂಟ್ ಗ್ರಂಥಪಾಲಕ ಡಾ. ಜೆ. ಮಾರಿಸನ್, ವಾಯುದಾಳಿಯ ಕತ್ತಲ ದಿನಗಳಲ್ಲಿ ಅಮೂಲ್ಯ ಹಸ್ತಪ್ರತಿಗಳನ್ನು ಬಳಸಲು ಅವಕಾಶ ನೀಡಿದ ಬಾಡ್ಲಿಯನ್ ಗ್ರಂಥಾಲಯದ ಮಾಜಿ ಗ್ರಂಥಪಾಲಕ ಶ್ರೀ ಮ್ಯಾಡನ್, ಅನೇಕ ಕಠಿಣ ವಿಷಯಗಳಲ್ಲಿ ಅಮೂಲ್ಯ ಅಭಿಪ್ರಾಯ ನೀಡಿದ ಪ್ರೊಫೆಸರ್ ಎ. ಬಿ. ಕೀತ್, ಹಾಗೂ ನನ್ನ ಅಧ್ಯಯನದ ಪ್ರತಿ ಅಡಚಣೆಯಲ್ಲಿಯೂ ಬೆಂಬಲವಾಗಿ ನಿಂತ ಡಾ. ಟಿ. ಡಬ್ಲ್ಯೂ. ಆರ್ನಾಲ್ಡ್ ಅವರಿಗೆ ನನ್ನ ಹೃತ್ಪೂರ್ವಕ ಕೃತಜ್ಞತೆಗಳು.
+
+ವ್ಯುತ್ಪತ್ತಿಶಾಸ್ತ್ರ (Etymology) ಮತ್ತು ಅರ್ಥಶಾಸ್ತ್ರಕ್ಕೆ (Semantics) ಸಂಬಂಧಿಸಿದಂತೆ, ಪ್ಲೇಟೋ ಮತ್ತು ಅರಿಸ್ಟಾಟಲ್ ಅವರಂತಹ ಶ್ರೇಷ್ಠ ಪ್ರಾಚೀನ ಗ್ರೀಕ್ ಲೇಖಕರಿಗಿಂತ ಬಹಳ ಮುಂದಿರುವ ಪ್ರಾಚೀನ ಭಾರತೀಯ ಆಚಾರ್ಯರನ್ನು (ಯಾಸ್ಕರನ್ನು) ವ್ಯಾಖ್ಯಾನಿಸುವ ಸೌಭಾಗ್ಯ ನನಗೆ ದೊರೆಯಿತು. ಈ ಗ್ರಂಥದಿಂದ ಯಾಸ್ಕರು ಇನ್ನಷ್ಟು ಉತ್ತಮವಾಗಿ ಗುರುತಿಸಲ್ಪಡುತ್ತಾರೆ ಎಂದರೆ ನನ್ನ ಶ್ರಮಕ್ಕೆ ಸಾರ್ಥಕ್ಯ ದೊರೆತಂತೆಯೇ.`
+  },
+  {
+    id: "preface_1926",
+    badge: "ಪ್ರಸ್ತಾವನೆ · ಭಾಗ ೨",
+    title: "ಸಂಸ್ಕೃತ ಮೂಲಪಠ್ಯ ಆವೃತ್ತಿಯ ಪ್ರಸ್ತಾವನೆ — ಹಸ್ತಪ್ರತಿ ಶೋಧನೆ (ಲಾಹೋರ್, ೧೯೨೬)",
+    sourceRef: "ಲಕ್ಷ್ಮಣ ಸರೂಪ್, ಸಂಪುಟ I, ಪುಟಗಳು ೧–೩೪ (ದಿನಾಂಕ: ೧೨-೧೧-೧೯೨೬)",
+    meta: "ಓರಿಯೆಂಟಲ್ ಕಾಲೇಜು, ಲಾಹೋರ್ · ೧೨ ನವೆಂಬರ್ ೧೯೨೬",
+    body: `ಭಾರತಕ್ಕೆ ಮರಳಿದ ಬಳಿಕ ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರು ಇದುವರೆಗೆ ಬಳಕೆಯಾಗದ ನಿರುಕ್ತ ಹಸ್ತಪ್ರತಿಗಳಿಗಾಗಿ ವ್ಯಾಪಕ ಸಂಶೋಧನೆ ನಡೆಸಿದರು. ಅವರು ರಾಜಪುಟಾಣ (ಬಿಕಾನೇರ್), ಬರೋಡಾ, ತೆಹ್ರಿ-ಗಢ್ವಾಲ್, ಕಾಶ್ಮೀರ, ಬನಾರಸ್, ಪಾಟ್ನಾ, ಮದ್ರಾಸ್, ಮಧುರೈ ಮತ್ತು ತಂಜಾವೂರು ಪ್ರದೇಶಗಳಿಗೆ ಖುದ್ದಾಗಿ ಭೇಟಿ ನೀಡಿ, ಒಟ್ಟು ೩೭ ಹಸ್ತಪ್ರತಿಗಳನ್ನು ಪದ-ಪದವಾಗಿ ಪರಾಮರ್ಶಿಸಿದರು. ಇದಲ್ಲದೆ ರಾಥ್ (Roth) ಬಳಸಿದ ೧೪, ಬಿಬ್ಲಿಯೊಥೆಕಾ ಇಂಡಿಕಾ (Bib. Ind.) ಸಂಪಾದಕರು ಬಳಸಿದ ೮, ಮತ್ತು ಪ್ರಿನ್ಸಿಪಾಲ್ ರಘುಬರ್ ದಯಾಳ್ ಬಳಸಿದ ೬ ಹಸ್ತಪ್ರತಿಗಳ ಸಾಕ್ಷ್ಯವನ್ನೂ ಗಣನೆಗೆ ತೆಗೆದುಕೊಂಡು, ಪ್ರತ್ಯಕ್ಷ ಹಾಗೂ ಪರೋಕ್ಷವಾಗಿ ಒಟ್ಟು ೬೫ ಹಸ್ತಪ್ರತಿಗಳ ಆಧಾರದ ಮೇಲೆ ಈ ಸಂಸ್ಕೃತ ಪಠ್ಯವನ್ನು ನಿರ್ಣಯಿಸಿದರು.
+
+ಈ ಆವೃತ್ತಿಯ ವಿಶೇಷ ಆಕರ್ಷಣೆಗಳಲ್ಲಿ ಒಂದು ಕನ್ನಡ ಲಿಪಿಯ ಪ್ರಾಚೀನ ಹಸ್ತಪ್ರತಿ:
+• ‘Kn’ ಹಸ್ತಪ್ರತಿ (ಹಳೆಯ ಕನ್ನಡ ಲಿಪಿಯ ತಾಳೆಗರಿ): ಲಾಹೋರ್‌ನ ಪಂಜಾಬ್ ವಿಶ್ವವಿದ್ಯಾಲಯದ ಗ್ರಂಥಾಲಯಕ್ಕೆ ದಾನವಾಗಿ ನೀಡಲಾದ ಈ ತಾಳೆಗರಿ ಹಸ್ತಪ್ರತಿಯು (ಗಾತ್ರ: 11½" × 1½", ೯೪+೧ ಖಾಲಿ ಪತ್ರಗಳು, ಪ್ರತಿ ಪುಟಕ್ಕೆ ೭ ಸಾಲುಗಳು) ಹಳೆಯ ಕನ್ನಡ ಅಕ್ಷರಗಳಲ್ಲಿ ಬರೆಯಲ್ಪಟ್ಟಿದೆ. ದಿನಾಂಕ ಉಲ್ಲೇಖವಿಲ್ಲದಿದ್ದರೂ, ಅದರ ಲಿಪಿಯ ಆಧಾರದ ಮೇಲೆ ಅದು ಕನಿಷ್ಠ ೩೦೦ ವರ್ಷಗಳಷ್ಟು ಹಳೆಯದಿರಬಹುದು (ಅಥವಾ ಇನ್ನೂ ಪ್ರಾಚೀನವಾಗಿರಬಹುದು) ಎಂದು ಸರೂಪ್ ದಾಖಲಿಸಿದ್ದಾರೆ. ಇದು ಸಂಕ್ಷಿಪ್ತ ಪಾಠಪರಂಪರೆಗೆ (shorter recension) ಸೇರಿದ್ದು, ಹಲವೆಡೆ ಅತ್ಯಂತ ಮಹತ್ವದ ಪಾಠಗಳನ್ನು (ಉದಾಹರಣೆಗೆ ನಿರುಕ್ತ ೧.೯ರಲ್ಲಿ) ನೀಡುತ್ತದೆ.
+
+ಸಂಕ್ಷಿಪ್ತ ಮತ್ತು ವಿಸ್ತೃತ ಪಾಠಗಳು:
+ಸರೂಪ್ ಅವರು ನಿರುಕ್ತದಲ್ಲಿ ಎರಡು ಪ್ರಮುಖ ಪಾಠಪರಂಪರೆಗಳನ್ನು ಗುರುತಿಸುತ್ತಾರೆ — ಸಂಕ್ಷಿಪ್ತ ಪಾಠ (shorter recension) ಮತ್ತು ವಿಸ್ತೃತ ಪಾಠ (longer recension). ವಿಸ್ತೃತ ಪಾಠದಲ್ಲಿ ಮಾತ್ರ ಕಂಡುಬರುವ ಸೇರ್ಪಡೆಗಳನ್ನು ಈ ಆವೃತ್ತಿಯಲ್ಲಿ ಚೌಕಾಕಾರದ ಆವರಣಗಳಲ್ಲಿ ([...]) ಸೂಚಿಸಲಾಗಿದೆ.
+
+ಯಾಸ್ಕರ ಪ್ರಾಚೀನ ವ್ಯಾಖ್ಯಾನಕಾರರು:
+ಪ್ರಸ್ತಾವನೆಯಲ್ಲಿ ಸ್ಕಂದಸ್ವಾಮಿ, ದೇವರಾಜಯಜ್ವನ್, ದುರ್ಗಾಚಾರ್ಯ ಮತ್ತು ಮಹೇಶ್ವರ ಮುಂತಾದ ವ್ಯಾಖ್ಯಾನಕಾರರ ವಿವರವಾದ ಚರ್ಚೆಯಿದೆ. ಇವರಲ್ಲಿ ಅತ್ಯಂತ ಪ್ರಮುಖರಾದ ದುರ್ಗಾಚಾರ್ಯರು (ದುರ್ಗಸಿಂಹ) ಜಮ್ಮುವಿನ ಸಮೀಪದ ಆಶ್ರಮದಲ್ಲಿ ಸುಮಾರು ೧೪ನೆಯ ಶತಮಾನದ ಆರಂಭದಲ್ಲಿ (ಬಾಡ್ಲಿಯನ್ ಹಸ್ತಪ್ರತಿ ದಿನಾಂಕ ಕ್ರಿ.ಶ. ೧೩೮೭ಕ್ಕಿಂತ ಹಿಂದೆ) ಭಾಷ್ಯ ರಚಿಸಿದರು; ಅವರ ಭಾಷ್ಯವು ಯಾಸ್ಕರ ಪ್ರತಿ ಪದವನ್ನೂ ಪುನರುಚ್ಚರಿಸುವುದರಿಂದ ಪಠ್ಯನಿರ್ಣಯಕ್ಕೆ ಅತ್ಯಮೂಲ್ಯವಾಗಿದೆ. ದುರ್ಗಾಚಾರ್ಯರ ಕಾಲಕ್ಕೆ ೧೩ನೆಯ ಅಧ್ಯಾಯವು (ಪರಿಶಿಷ್ಟ) ನಿರುಕ್ತಕ್ಕೆ ಇನ್ನೂ ಸೇರಿರಲಿಲ್ಲ ಎಂದೂ ಸರೂಪ್ ತೋರಿಸುತ್ತಾರೆ.
+
+ಹತ್ತು ವರ್ಷಗಳ ಶ್ರಮ ಮತ್ತು ವಿರಾಮಚಿಹ್ನೆಗಳ ಮಹತ್ವ:
+೩೭ ಹಸ್ತಪ್ರತಿಗಳ ಪದ-ಪದ ಪರಾಮರ್ಶನದಷ್ಟೇ ಕಠಿಣವಾದ ಕೆಲಸವೆಂದರೆ ಪಠ್ಯಕ್ಕೆ ಸರಿಯಾದ ವಿರಾಮಚಿಹ್ನೆಗಳನ್ನು (punctuation) ನೀಡುವುದು. ಅನೇಕ ವಾಕ್ಯಗಳು ವಿರಾಮಚಿಹ್ನೆಯ ಕೊರತೆಯಿಂದ ಅರ್ಥವಾಗುವುದಿಲ್ಲ; ಉದಾಹರಣೆಗೆ ಪುಟ ೨೮ರ ೧–೨ನೆಯ ಸಾಲುಗಳ ವಿಭಜನೆಯೇ (ಅಧ್ಯಾಯ ೧.೧ರ ನಾಮ–ಆಖ್ಯಾತ ಲಕ್ಷಣ) ಗಂಟೆಗಟ್ಟಲೆ ಗಾಢ ಚಿಂತನೆಯನ್ನು ಬೇಡಿತು ಎಂದು ಸರೂಪ್ ಹೇಳುತ್ತಾರೆ. ಹತ್ತು ವರ್ಷಗಳ ನಿರಂತರ ಶ್ರಮದ ಫಲವಾದ ಈ ಕೃತಿಯನ್ನು ವಿನಯದಿಂದ ಸಮರ್ಪಿಸುತ್ತಾ, ಕೇವಲ ದೋಷವನ್ನೇ ಹುಡುಕುವ ವಿಮರ್ಶಕರ ಕುರಿತು ಅವರು ಒಂದು ಸಂಸ್ಕೃತ ಶ್ಲೋಕವನ್ನು ಉಲ್ಲೇಖಿಸುತ್ತಾರೆ:
+
+“ಅತಿರಮಣೀಯೇ ಕಾವ್ಯೇ ಪಿಶುನೋಽನ್ವೇಷಯತಿ ದೂಷಣಾನ್ಯೇವ |
+ಅತಿಸುಂದರೇಽಪಿ ವಪುಷಿ ವ್ರಣಮೇವ ಹಿ ಮಕ್ಷಿಕಾನಿಕರಃ ||”
+(ಅತಿ ರಮಣೀಯವಾದ ಕಾವ್ಯದಲ್ಲಿಯೂ ಚಾಡಿಖೋರನು ದೋಷಗಳನ್ನೇ ಹುಡುಕುತ್ತಾನೆ; ಅತಿ ಸುಂದರವಾದ ಶರೀರದಲ್ಲಿಯೂ ನೊಣಗಳ ಗುಂಪು ಗಾಯವನ್ನೇ ಹುಡುಕುವಂತೆ.)`
+  },
+  {
+    id: "editorial_note",
+    badge: "ಸೂಚನೆ",
+    title: "ಈ ಡಿಜಿಟಲ್ ಅಧ್ಯಯನ ಪುಟದ ಬಗ್ಗೆ",
+    sourceRef: "ಮೂಲ: nighantuniruktao00yaskuoft_copy.pdf",
+    meta: "ಭಗವದ್ಗೀತಾ (ತತ್ತ್ವ-ಜಾಲ) ವಿನ್ಯಾಸದಲ್ಲಿ · ಕನ್ನಡದಲ್ಲಿ ಆರಂಭ",
+    body: `• ಏಕೈಕ ಮೂಲ ಆಧಾರ: ಈ ಪುಟದಲ್ಲಿರುವ ಸಂಸ್ಕೃತ ಮೂಲಪಠ್ಯ, ಪ್ರಸ್ತಾವನೆ ಮತ್ತು ಅಧ್ಯಾಯ ೧ರ (ಖಂಡ ೧.೧–೧.೨೦) ಕನ್ನಡ ಅನುವಾದ-ಟಿಪ್ಪಣಿಗಳು ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರ “The Nighaṇṭu and the Nirukta” ಆವೃತ್ತಿಯನ್ನೇ (PDF ಪುಟಗಳು ೧–೩೮, ೭೧–೮೭, ೩೪೯–೩೫೧, ೪೨೯–೪೪೪, ೬೨೪–೬೪೬) ಆಧರಿಸಿವೆ.
+• ಮೂಲಪಠ್ಯ ಪರಿಶೀಲನೆ: ಸಂಸ್ಕೃತ ದೇವನಾಗರಿ ಮೂಲವನ್ನು PDFನ ಅಸ್ಪಷ್ಟ OCR ನಿಂದ ಪಡೆಯದೆ, ಮುದ್ರಿತ ಪುಟಗಳ ಚಿತ್ರಗಳನ್ನು (ಪುಟ ೨೭–೪೩) ಪ್ರತ್ಯಕ್ಷವಾಗಿ ಓದಿ ಲಿಪ್ಯಂತರಿಸಲಾಗಿದೆ. ವೈದಿಕ ಸ್ವರಚಿಹ್ನೆಗಳನ್ನು ಸರಳ ಓದುವಿಕೆಗಾಗಿ ಇಲ್ಲಿ ಬಿಡಲಾಗಿದೆ; ಸರೂಪ್ ಗುರುತಿಸಿದ ವಿಸ್ತೃತ ಪಾಠದ ಭಾಗಗಳನ್ನು […] ಆವರಣದಲ್ಲಿ ಹಾಗೆಯೇ ಉಳಿಸಲಾಗಿದೆ.
+• ಲಿಪಿ ಬದಲಾವಣೆ: ಮೇಲ್ಭಾಗದ ‘ಕನ್ನಡ / देवनागरी’ ಬಟನ್ ಮೂಲಕ ಸಂಸ್ಕೃತ ಮೂಲವನ್ನು ಕನ್ನಡ ಲಿಪಿ ಮತ್ತು ದೇವನಾಗರಿ ಲಿಪಿಗಳ ನಡುವೆ ತಕ್ಷಣ ಬದಲಿಸಬಹುದು.
+• ಅನುವಾದದ ಸ್ವರೂಪ: ಈ ಕನ್ನಡ ಅನುವಾದವು ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರ ಇಂಗ್ಲಿಷ್ ಅನುವಾದ ಮತ್ತು ವಿಮರ್ಶಾತ್ಮಕ ಟಿಪ್ಪಣಿಗಳನ್ನು ಆಧರಿಸಿ ಅಧ್ಯಯನಕ್ಕಾಗಿ ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ. ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಅಧ್ಯಾಯ ೨–೧೨ ಮತ್ತು ಇಂಗ್ಲಿಷ್/ಹಿಂದಿ/ಸಂಸ್ಕೃತ ಆವೃತ್ತಿಗಳನ್ನು ಸೇರಿಸಲು ಡೇಟಾ ವಿನ್ಯಾಸವನ್ನು ಸಿದ್ಧಪಡಿಸಲಾಗಿದೆ.`
+  }
+];
+
+const NIRUKTA_KN = {
+  "1.1": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧ — ಸರೂಪ್, ಪು. ೫–೬):
+
+ಪರಂಪರೆಯಿಂದ ಬಂದಿರುವ (ವೇದಪದಗಳ) ಒಂದು ಪಟ್ಟಿಯು (ಸಮಾಮ್ನಾಯವು) ನಮಗೆ ದೊರೆತಿದೆ. ಅದನ್ನು ಇಲ್ಲಿ ವಿವರಿಸಬೇಕಾಗಿದೆ. ಈ ಪಟ್ಟಿಯನ್ನೇ ‘ನಿಘಂಟವಃ’ (ನಿಘಂಟುಗಳು) ಎಂದು ಕರೆಯುತ್ತಾರೆ.
+
+‘ನಿಘಂಟು’ ಎಂಬ ಶಬ್ದವು ಯಾವ ಧಾತುವಿನಿಂದ ಬಂದಿದೆ? ಇವು ವೇದಮಂತ್ರಗಳಿಂದ ಉಲ್ಲೇಖಿಸಲ್ಪಟ್ಟ (ಆರಿಸಲ್ಪಟ್ಟ) ಪದಗಳು (ನಿಗಮಗಳು). ವೇದದ ಛಂದಸ್ಸುಗಳಿಂದ (ಮಂತ್ರಗಳಿಂದ) ಮತ್ತೆ ಮತ್ತೆ ಸಂಗ್ರಹಿಸಲ್ಪಟ್ಟು ಪರಂಪರೆಯಲ್ಲಿ ಹಸ್ತಾಂತರಗೊಂಡಿವೆ. ಔಪಮನ್ಯವನ ಅಭಿಪ್ರಾಯದಂತೆ, ಇವು ವೇದದಿಂದ ಉಲ್ಲೇಖಿಸಲ್ಪಟ್ಟ (‘ನಿಗಮಿತ’) ಪದಗಳಾದ್ದರಿಂದ ‘ನಿಗಮನ’ದಿಂದ ‘ನಿಘಂಟವಃ’ ಎನಿಸಿಕೊಂಡಿವೆ. ಅಥವಾ ಇವು ‘ಹನ್’ ಧಾತುವಿನಿಂದ (ಒಟ್ಟಿಗೆ ಜೋಡಿಸಲ್ಪಟ್ಟ/ನಿಶ್ಚಿತಗೊಳಿಸಲ್ಪಟ್ಟವು) ಅಥವಾ ‘ಹೃ’ ಧಾತುವಿನಿಂದ (ಸಂಗ್ರಹಿಸಲ್ಪಟ್ಟವು) ಬಂದಿರಬಹುದು.
+
+ನಾಲ್ಕು ಪದಜಾತಗಳು (Four classes of words):
+ನಾಮ (ನಾಮಪದ), ಆಖ್ಯಾತ (ಕ್ರಿಯಾಪದ), ಉಪಸರ್ಗ ಮತ್ತು ನಿಪಾತ — ಇವೇ ನಾಲ್ಕು ಬಗೆಯ ಪದಗಳು. ಅವುಗಳಲ್ಲಿ ನಾಮ ಮತ್ತು ಆಖ್ಯಾತಗಳ ಲಕ್ಷಣವನ್ನು ಆಚಾರ್ಯರು ಹೀಗೆ ಹೇಳುತ್ತಾರೆ:
+• ಕ್ರಿಯೆ/ಭಾವವನ್ನು ಪ್ರಧಾನವಾಗಿ ಹೊಂದಿರುವುದು ‘ಆಖ್ಯಾತ’ (ಕ್ರಿಯಾಪದ).
+• ದ್ರವ್ಯ/ಸತ್ತ್ವವನ್ನು ಪ್ರಧಾನವಾಗಿ ಹೊಂದಿರುವುದು ‘ನಾಮ’ (ನಾಮಪದ).
+
+ಎರಡೂ ಭಾವಪ್ರಧಾನವಾಗಿರುವಾಗ (ಉದಾ: ‘ಹೋಗುತ್ತಾನೆ’ vs ‘ಹೋಗುವಿಕೆ’), ಮೊದಲಿನ ಅವಸ್ಥೆಯಿಂದ ಮುಂದಿನ ಅವಸ್ಥೆಗೆ ಕ್ರಮವಾಗಿ ಸಾಗುವ ‘ಭಾವ’ವನ್ನು (ಪ್ರಕ್ರಿಯೆಯನ್ನು) ಆಖ್ಯಾತದಿಂದ ಹೇಳಲಾಗುತ್ತದೆ — ಉದಾ: ‘ವ್ರಜತಿ’ (ಹೋಗುತ್ತಾನೆ), ‘ಪಚತಿ’ (ಅಡುಗೆ ಮಾಡುತ್ತಾನೆ). ಅದೇ ಆರಂಭದಿಂದ ಅಂತ್ಯದವರೆಗಿನ ಇಡೀ ಕ್ರಿಯೆಯನ್ನು ಮೂರ್ತವಾದ, ಸತ್ತ್ವರೂಪವಾದ (ಸ್ಥಿರವಾದ) ವಸ್ತುವಿನಂತೆ ಗ್ರಹಿಸಿದಾಗ ನಾಮಪದದಿಂದ ಹೇಳಲಾಗುತ್ತದೆ — ಉದಾ: ‘ವ್ರಜ್ಯಾ’ (ನಡೆ/ಗಮನ), ‘ಪಕ್ತಿಃ’ (ಪಾಕ/ಅಡುಗೆ).
+
+ಇನ್ನು ಸರ್ವನಾಮ ಪ್ರಯೋಗದ ವ್ಯತ್ಯಾಸ: ‘ಅದು’ ಎಂಬ ನಿರ್ದೇಶಕ ಸರ್ವನಾಮವು ಸತ್ತ್ವಗಳನ್ನು (ವಸ್ತುಗಳನ್ನು) ಸೂಚಿಸುತ್ತದೆ — ಉದಾ: ‘ಗೌಃ’ (ಹಸು), ‘ಅಶ್ವಃ’ (ಕುದುರೆ), ‘ಪುರುಷಃ’ (ಮನುಷ್ಯ), ‘ಹಸ್ತೀ’ (ಆನೆ). ‘ಭವತಿ’ (ಆಗುತ್ತದೆ/ಇರುತ್ತದೆ) ಎಂಬುದು ಭಾವವನ್ನು (ಕ್ರಿಯೆಯನ್ನು) ಸೂಚಿಸುತ್ತದೆ — ಉದಾ: ‘ಆಸ್ತೆ’ (ಕುಳಿತಿದ್ದಾನೆ), ‘ಶೇತೆ’ (ಮಲಗಿದ್ದಾನೆ), ‘ವ್ರಜತಿ’ (ಹೋಗುತ್ತಾನೆ), ‘ತಿಷ್ಠತಿ’ (ನಿಂತಿದ್ದಾನೆ).
+
+ಔದುಂಬರಾಯಣನ ಮತ:
+“ಮಾತು (ಶಬ್ದ) ಕೇವಲ ಇಂದ್ರಿಯಗಳಲ್ಲಿಯೇ (ಉಚ್ಚಾರಣಾಂಗ ಮತ್ತು ಶ್ರವಣೇಂದ್ರಿಯದಲ್ಲಿ) ಮಾತ್ರ ಸ್ಥಿರವಾಗಿರುತ್ತದೆ” ಎಂದು ಔದುಂಬರಾಯಣನು ಹೇಳುತ್ತಾನೆ.
+
+ಟಿಪ್ಪಣಿ (ಸರೂಪ್, ಪು. ೨೦೦–೨೦೪): ‘ಸಮಾಮ್ನಾಯ’ ಎಂದರೆ ಪರಂಪರಾಗತವಾದ ಪಟ್ಟಿ (ಗೌಃ ಪದದಿಂದ ದೇವಪತ್ನಿಯವರೆಗಿನ ೫ ಅಧ್ಯಾಯಗಳ ಪಟ್ಟಿ). ಈ ನಾಮ–ಆಖ್ಯಾತಗಳ ವಿಭಜನೆಯ ವಾಕ್ಯವು ದುರ್ಗಾಚಾರ್ಯರ ಮತ್ತು ರಾಥ್ ಅವರ ವಿರಾಮಚಿಹ್ನೆಯಿಂದ ಅಸ್ಪಷ್ಟವಾಗಿತ್ತು; ಸರೂಪ್ ಅವರು ಇದನ್ನು ಸ್ಪಷ್ಟಪಡಿಸಿದ್ದಾರೆ.`,
+
+  "1.2": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೨ — ಸರೂಪ್, ಪು. ೬–೭):
+
+ಔದುಂಬರಾಯಣನ ಮತಕ್ಕೆ ಆಕ್ಷೇಪ (ಶಬ್ದನಿತ್ಯತ್ವ):
+ಮಾತು ಕೇವಲ ಉಚ್ಚಾರಣೆಯ ಕ್ಷಣದಲ್ಲಿ ಇಂದ್ರಿಯಗಳಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತದೆ ಎಂದಾದರೆ, ಪದಗಳ ಚತುರ್ವಿಧ ವಿಭಜನೆಯಾಗಲಿ, ವ್ಯಾಕರಣ ಸಂಬಂಧವಾಗಲಿ, ಏಕಕಾಲದಲ್ಲಿ ಉತ್ಪನ್ನವಾಗದ ಧ್ವನಿಗಳ ಪರಸ್ಪರ ಅನ್ವಯವಾಗಲಿ ಸಾಧ್ಯವಾಗುವುದಿಲ್ಲ. (ಏಕೆಂದರೆ ಪದದ ಮೊದಲ ಅಕ್ಷರ ಉಚ್ಚರಿಸುವಾಗ ಕೊನೆಯ ಅಕ್ಷರ ಇರುವುದಿಲ್ಲ; ಒಂದು ಕ್ಷಣದಲ್ಲಿ ನಶಿಸಿಹೋಗುವ ಧ್ವನಿಗಳು ಪರಸ್ಪರ ಜೋಡಣೆಗೊಳ್ಳಲಾರವು.)
+
+ಶಬ್ದಗಳ ವ್ಯಾಪಕತೆ (ಎಲ್ಲಾ ಒಂದೇ ಜಾತಿಯ ವಸ್ತುಗಳನ್ನು ಒಳಗೊಳ್ಳುವ ಗುಣ) ಮತ್ತು ಸೂಕ್ಷ್ಮತೆ (ಸಣ್ಣದಾಗಿದ್ದು ನೆನಪಿಡಲು ಸುಲಭವಾದದ್ದು) ಎಂಬ ಕಾರಣಗಳಿಂದ, ಲೋಕದ ನಿತ್ಯ ವ್ಯವಹಾರಕ್ಕಾಗಿ ವಸ್ತುಗಳಿಗೆ ಶಬ್ದಗಳಿಂದ ಸಂಜ್ಞೆ (ಹೆಸರು) ನೀಡಲಾಗುತ್ತದೆ. ಮನುಷ್ಯರಂತೆಯೇ ದೇವತೆಗಳಿಗೂ ಶಬ್ದಗಳೇ ಹೆಸರುಗಳಾಗಿವೆ. ಮನುಷ್ಯನ ಜ್ಞಾನವು ಅಸ್ಥಿರವಾದ್ದರಿಂದ, ಕರ್ಮಸಂಪತ್ತಿಗಾಗಿ ವೇದದಲ್ಲಿ ಶಾಶ್ವತವಾದ ಮಂತ್ರವಿಧಿಯಿದೆ.
+
+ವಾರ್ಷ್ಯಾಯಣಿಯ ಷಡ್ಭಾವವಿಕಾರಗಳು (Six Modifications of Becoming):
+ವಾರ್ಷ್ಯಾಯಣಿ ಆಚಾರ್ಯರ ಪ್ರಕಾರ ಭಾವಕ್ಕೆ (ಅಸ್ತಿತ್ವ/ಕ್ರಿಯೆಗೆ) ಆರು ವಿಕಾರಗಳಿವೆ:
+೧. ಜಾಯತೇ (ಜನನ / ಹುಟ್ಟು): ಮೊದಲ ಅವಸ್ಥೆಯ ಆರಂಭವನ್ನು ಮಾತ್ರ ಹೇಳುತ್ತದೆ; ನಂತರದ ಅವಸ್ಥೆಯನ್ನು ಹೇಳುವುದೂ ಇಲ್ಲ, ನಿಷೇಧಿಸುವುದೂ ಇಲ್ಲ.
+೨. ಅಸ್ತಿ (ಅಸ್ತಿತ್ವ / ಇರುವಿಕೆ): ಹುಟ್ಟಿದ ಸತ್ತ್ವವು (ವಸ್ತುವು) ಇದೆ ಎಂಬುದನ್ನು ದೃಢಪಡಿಸುತ್ತದೆ.
+೩. ವಿಪರಿಣಮತೇ (ಪರಿಣಾಮ / ಬದಲಾವಣೆ): ತನ್ನ ಮೂಲತತ್ತ್ವದಿಂದ ಚ್ಯುತವಾಗದೆಯೇ (ನಾಶವಾಗದೆಯೇ) ಅವಯವಗಳಲ್ಲಿ ಆಗುವ ಮಾರ್ಪಾಡನ್ನು ಸೂಚಿಸುತ್ತದೆ.
+೪. ವರ್ಧತೇ (ವೃದ್ಧಿ / ಬೆಳವಣಿಗೆ): ತನ್ನ ಸ್ವಂತ ಅಂಗಗಳ ಅಥವಾ ತನ್ನೊಡನೆ ಸಂಬಂಧಿಸಿದ ವಸ್ತುಗಳ ಹೆಚ್ಚಳವನ್ನು ಸೂಚಿಸುತ್ತದೆ — ಉದಾ: ‘ವಿಜಯದಿಂದ ಬೆಳೆಯುತ್ತಾನೆ’ ಅಥವಾ ‘ಶರೀರದಿಂದ ಬೆಳೆಯುತ್ತಾನೆ’.
+೫. ಅಪಕ್ಷೀಯತೇ (ಅಪಕ್ಷಯ / ಸವೆತ): ಇದು ವೃದ್ಧಿಗೆ ವಿರುದ್ಧವಾದದ್ದು (ಕ್ಷೀಣವಾಗುವಿಕೆ); ಮೇಲಿನಂತೆಯೇ ವಿರುದ್ಧ ಕ್ರಮದಲ್ಲಿ ತಿಳಿಯಬೇಕು.
+೬. ವಿನಶ್ಯತಿ (ವಿನಾಶ / ನಾಶ): ಮುಂದಿನ ಅವಸ್ಥೆಯ (ಅಭಾವದ) ಆರಂಭವನ್ನು ಮಾತ್ರ ಹೇಳುತ್ತದೆ; ಹಿಂದಿನ ಅವಸ್ಥೆಯನ್ನು ಹೇಳುವುದೂ ಇಲ್ಲ, ನಿಷೇಧಿಸುವುದೂ ಇಲ್ಲ.`,
+
+  "1.3": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೩ — ಸರೂಪ್, ಪು. ೭):
+
+ಆರು ಭಾವವಿಕಾರಗಳಿಗಿಂತ ಭಿನ್ನವಾದ ಇತರ ಭಾವವಿಕಾರಗಳೆಲ್ಲವೂ ಈ ಆರು ವಿಕಾರಗಳ ಉಪವಿಕಾರಗಳೇ ಆಗಿವೆ; ಅವುಗಳನ್ನು ಸಂದರ್ಭಕ್ಕೆ ತಕ್ಕಂತೆ ಊಹಿಸಿ ತಿಳಿಯಬೇಕು.
+
+ಉಪಸರ್ಗಗಳ ಕುರಿತು ಶಾಕಟಾಯನ ಮತ್ತು ಗಾರ್ಗ್ಯರ ವಾದ:
+• ಶಾಕಟಾಯನನ ಮತ: ಸ್ವತಂತ್ರವಾಗಿ (ನಾಮ ಅಥವಾ ಕ್ರಿಯಾಪದದೊಂದಿಗೆ ಸೇರದೆ) ಇರುವ ಉಪಸರ್ಗಗಳಿಗೆ ತಮ್ಮದೇ ಆದ ನಿರ್ದಿಷ್ಟ ಅರ್ಥವಿರುವುದಿಲ್ಲ; ಅವು ಕೇವಲ ನಾಮಪದ ಮತ್ತು ಕ್ರಿಯಾಪದಗಳಲ್ಲಿರುವ ಅರ್ಥಸಂಬಂಧವನ್ನು (ವಿಶೇಷತೆಯನ್ನು) ಪ್ರಕಾಶಪಡಿಸುತ್ತವೆ (ದ್ಯೋತಕಗಳು).
+• ಗಾರ್ಗ್ಯನ ಮತ: ಉಪಸರ್ಗಗಳಿಗೆ ನಾನಾ ವಿಧವಾದ ಸ್ವತಂತ್ರ ಅರ್ಥಗಳಿವೆ (ವಾಚಕಗಳು). ಆದ್ದರಿಂದ ಅವುಗಳಲ್ಲಿರುವ ಅರ್ಥವೇ ನಾಮ-ಆಖ್ಯಾತಗಳ ಅರ್ಥದಲ್ಲಿ ಮಾರ್ಪಾಡನ್ನು (ವಿಕರಣವನ್ನು) ಉಂಟುಮಾಡುತ್ತದೆ.
+
+ಪ್ರಮುಖ ಉಪಸರ್ಗಗಳ ಅರ್ಥಗಳು:
+• ಆ — ಈ ಕಡೆಗೆ / ಹತ್ತಿರಕ್ಕೆ (ಅರ್ವಾಕ್)
+• ಪ್ರ, ಪರಾ — ‘ಆ’ ಎಂಬುದಕ್ಕೆ ವಿರುದ್ಧ (ಹೊರಗೆ/ದೂರಕ್ಕೆ)
+• ಅಭಿ — ಎದುರಿಗೆ / ಕಡೆಗೆ (ಆಭಿಮುಖ್ಯ)
+• ಪ್ರತಿ — ‘ಅಭಿ’ಗೆ ವಿರುದ್ಧ
+• ಅತಿ, ಸು — ಶ್ರೇಷ್ಠತೆ / ಪ್ರಶಂಸೆ (ಅಭಿಪೂಜಿತಾರ್ಥ)
+• ನಿರ್, ದುರ್ — ‘ಅತಿ, ಸು’ಗಳಿಗೆ ವಿರುದ್ಧ
+• ನಿ, ಅವ — ಕೆಳಗೆ / ನಿಗ್ರಹ (ವಿನಿಗ್ರಹಾರ್ಥ)
+• ಉದ್ — ‘ನಿ, ಅವ’ಗಳಿಗೆ ವಿರುದ್ಧ (ಮೇಲೆ)
+• ಸಮ್ — ಒಟ್ಟುಗೂಡುವಿಕೆ (ಏಕೀಭಾವ)
+• ವಿ, ಅಪ — ‘ಸಮ್’ಗೆ ವಿರುದ್ಧ (ಬೇರ್ಪಡುವಿಕೆ)
+• ಅನು — ಸಾದೃಶ್ಯ ಮತ್ತು ಹಿಂಬಾಲಿಸುವಿಕೆ (ಅಪರಭಾವ)
+• ಅಪಿ — ಸಂಪರ್ಕ / ಸಂಸರ್ಗ
+• ಉಪ — ಸಮೀಪತೆ / ಸೇರ್ಪಡೆ (ಉಪಜನ)
+• ಪರಿ — ಎಲ್ಲಾ ಕಡೆಯಿಂದ / ಸುತ್ತಲೂ (ಸರ್ವತೋಭಾವ)
+• ಅಧಿ — ಮೇಲಿರುವಿಕೆ ಅಥವಾ ಪ್ರಭುತ್ವ (ಐಶ್ವರ್ಯ)
+
+ಹೀಗೆ ಉಪಸರ್ಗಗಳು ನಾನಾ ವಿಧದ ಅರ್ಥಗಳನ್ನು ಹೇಳುತ್ತವೆ; ಅವುಗಳನ್ನು ಎಚ್ಚರಿಕೆಯಿಂದ ಗಮನಿಸಬೇಕು.`,
+
+  "1.4": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೪ — ಸರೂಪ್, ಪು. ೭–೮):
+
+ನಿಪಾತಗಳ (Particles) ಮೂರು ಪ್ರಕಾರಗಳು:
+ನಿಪಾತಗಳು ನಾನಾ ಬಗೆಯ ಅರ್ಥಗಳಲ್ಲಿ ಬರುತ್ತವೆ:
+(೧) ಉಪಮಾರ್ಥದಲ್ಲಿ (ಹೋಲಿಕೆ — comparative),
+(೨) ಕರ್ಮೋಪಸಂಗ್ರಹಾರ್ಥದಲ್ಲಿ (ಜೋಡಣೆ/ಸಮುಚ್ಚಯ — conjunctive),
+(೩) ಪದಪೂರಣಗಳಾಗಿ (ವಾಕ್ಯ/ಛಂದಸ್ಸನ್ನು ಪೂರೈಸಲು — expletives).
+
+ಉಪಮಾರ್ಥದಲ್ಲಿರುವ ನಾಲ್ಕು ನಿಪಾತಗಳು (ಇವ, ನ, ಚಿದ್, ನು):
+• ಇವ — ಲೌಕಿಕ ಭಾಷೆ ಮತ್ತು ವೇದಗಳೆರಡರಲ್ಲಿಯೂ ‘ಹಾಗೆ/ಂತೆ’ ಎಂಬ ಹೋಲಿಕೆಯ ಅರ್ಥದಲ್ಲಿ ಬರುತ್ತದೆ: ‘ಅಗ್ನಿಯಂತೆ’ (ಅಗ್ನಿರಿವ), ‘ಇಂದ್ರನಂತೆ’ (ಇಂದ್ರ ಇವ).
+• ನ — ಲೌಕಿಕ ಭಾಷೆಯಲ್ಲಿ ಕೇವಲ ನಿಷೇಧಾರ್ಥದಲ್ಲಿ; ವೇದದಲ್ಲಿ ನಿಷೇಧ ಮತ್ತು ಉಪಮೆ ಎರಡರಲ್ಲಿಯೂ ಬರುತ್ತದೆ.
+  – ನಿಷೇಧ: “ನೇಂದ್ರಂ ದೇವಮಮಂಸತ” (ಇಂದ್ರನನ್ನು ದೇವನೆಂದು ಅವರು ಭಾವಿಸಲಿಲ್ಲ) — ನಿಷೇಧಿಸುವ ಪದದ ಹಿಂದೆ ಬರುತ್ತದೆ.
+  – ಉಪಮೆ: “ದುರ್ಮದಾಸೋ ನ ಸುರಾಯಾಮ್” (ಸುರೆಯಲ್ಲಿ ಅತಿಮತ್ತರಾದವರಂತೆ) — ಯಾವುದರೊಂದಿಗೆ ಹೋಲಿಸಲಾಗುತ್ತದೋ ಆ ಪದದ ನಂತರ ಬರುತ್ತದೆ.
+• ಚಿದ್ — ಬಹುಅರ್ಥಕ ನಿಪಾತ:
+  – ಪೂಜೆ/ಗೌರವ: “ಆಚಾರ್ಯಶ್ಚಿದಿದಂ ಬ್ರೂಯಾತ್” (ಆಚಾರ್ಯರೇ ಇದನ್ನು ದಯಮಾಡಿ ವಿವರಿಸಲಿ). [ಇಲ್ಲಿ ಸರೂಪ್ ಚೌಕಾಕಾರದ ಆವರಣದಲ್ಲಿ ‘ಆಚಾರ್ಯಃ ಕಸ್ಮಾತ್’ ಎಂದು ಗುರುತಿಸಿದ್ದಾರೆ: ಆಚಾರ್ಯನು ಆಚಾರವನ್ನು ಗ್ರಹಿಸಿಕೊಡುತ್ತಾನೆ; ಅಥವಾ ಅರ್ಥಗಳನ್ನು ಜೋಡಿಸುತ್ತಾನೆ; ಅಥವಾ ಬುದ್ಧಿಯನ್ನು ಬೆಳೆಸುತ್ತಾನೆ.]
+  – ಉಪಮೆ: “ದಧಿಚಿತ್” (ಮೊಸರಿನಂತೆ).
+  – ನಿಂದೆ/ಹೀನತೆ: “ಕುಲ್ಮಾಷಾಂಶ್ಚಿದಾಹರ” (ಹುಳಿಗಂಜಿಯನ್ನಾದರೂ ತಾ). ‘ಕುಲ್ಮಾಷ’ ಎಂದರೆ ಕುಲಗಳಲ್ಲಿ (ಮನೆಗಳಲ್ಲಿ) ಉಳಿದು ಸವೆಯುವ/ಹಾಳಾಗುವ ಧಾನ್ಯಗಂಜಿ.
+• ನು — ಬಹುಅರ್ಥಕ ನಿಪಾತ:
+  – ಹೇತು: “ಇದಂ ನು ಕರಿಷ್ಯತಿ” (ಆದ್ದರಿಂದ ಅವನು ಇದನ್ನು ಮಾಡುವನು).
+  – ಪ್ರಶ್ನೆ: “ಕಥಂ ನು ಕರಿಷ್ಯತಿ” (ಅವನು ಹೇಗೆ ಮಾಡುವನು?), “ನನ್ವೇತದಕಾರ್ಷೀತ್” (ಅವನು ನಿಜವಾಗಿಯೂ ಇದನ್ನು ಮಾಡಿದನಲ್ಲವೇ?).
+  – ಉಪಮೆ (ವೇದ): “ವೃಕ್ಷಸ್ಯ ನು ತೇ ಪುರುಹೂತ ವಯಾಃ” (ಎಲ್ಲರಿಂದ ಕರೆಯಲ್ಪಡುವ ದೇವನೇ, ಮರದ ರೆಂಬೆಗಳಂತೆ ನಿನ್ನವು...) — ಇಲ್ಲಿ ‘ನು’ ಎಂದರೆ ‘ಇವ’. ‘ವಯಾಃ’ (ರೆಂಬೆಗಳು) ‘ವೀ’ ಧಾತುವಿನಿಂದ (ಗಾಳಿಯಲ್ಲಿ ಚಲಿಸುವವು); ‘ಶಾಖಾ’ ಎಂದರೆ ಆಕಾಶದಲ್ಲಿ ಮಲಗುವವು (ಖ-ಶಯಾಃ) ಅಥವಾ ‘ಶಕ್’ ಧಾತುವಿನಿಂದ.
+
+ಕರ್ಮೋಪಸಂಗ್ರಹ (ಸಮುಚ್ಚಯ) ನಿಪಾತಗಳು:
+ಯಾವುದರ ಆಗಮನದಿಂದ ಅರ್ಥಗಳ ಪ್ರತ್ಯೇಕತೆಯು ತಿಳಿದುಬರುತ್ತದೆಯೋ — ಆದರೆ ಕೇವಲ ಬಿಡಿ ಪಟ್ಟಿಯಂತೆ ಅಲ್ಲದೆ ಒಂದಕ್ಕೊಂದು ಸೇರಿದ ಪ್ರತ್ಯೇಕತೆಯಾಗಿ ತೋರುತ್ತದೆಯೋ — ಅದು ‘ಕರ್ಮೋಪಸಂಗ್ರಹ’ (ಜೋಡಣಾ ನಿಪಾತ):
+• ಚ — ಸಮುಚ್ಚಯಾರ್ಥದಲ್ಲಿ ಎರಡಕ್ಕೂ ಸೇರುತ್ತದೆ: “ಅಹಂ ಚ ತ್ವಂ ಚ ವೃತ್ರಹನ್” (ಹೇ ವೃತ್ರಹನನೇ, ನಾನು ಮತ್ತು ನೀನು).
+• ಆ — ಅದೇ ಸಮುಚ್ಚಯಾರ್ಥದಲ್ಲಿ: “ದೇವೇಭ್ಯಶ್ಚ ಪಿತೃಭ್ಯ ಆ” (ದೇವತೆಗಳಿಗೂ ಮತ್ತು ಪಿತೃಗಳಿಗೂ).
+• ವಾ — ವಿಚಾರಣ/ವಿಕಲ್ಪಾರ್ಥದಲ್ಲಿ: “ಹಂತಾಹಂ ಪೃಥಿವೀಮಿಮಾಂ ನಿ ದಧಾನೀಹ ವೇಹ ವಾ” (ಈ ಭೂಮಿಯನ್ನು ಇಲ್ಲಿ ಇಡಲೇ ಅಥವಾ ಅಲ್ಲಿ ಇಡಲೇ?). ಇದು ಮುಂದೆ ಸಮುಚ್ಚಯಾರ್ಥದಲ್ಲಿಯೂ ಬರುತ್ತದೆ.`,
+
+  "1.5": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೫ — ಸರೂಪ್, ಪು. ೯):
+
+• ವಾ (ಸಮುಚ್ಚಯದಲ್ಲಿ): “ವಾಯುರ್ವಾ ತ್ವಾ ಮನುರ್ವಾ ತ್ವಾ” (ವಾಯುವೂ ನಿನ್ನನ್ನು, ಮನುವೂ ನಿನ್ನನ್ನು — ತೈತ್ತಿರೀಯ ಸಂಹಿತೆ ೧.೭.೭.೨).
+• ಅಹ ಮತ್ತು ಹ — ಪರಸ್ಪರ ವಿರೋಧ/ವಿನಿಗ್ರಹಾರ್ಥದಲ್ಲಿ ಮೊದಲನೆಯ ಭಾಗಕ್ಕೆ ಸೇರುತ್ತವೆ: “ಅಯಮಹೇದಂ ಕರೋತ್ವಯಮಿದಮ್” (ಇವನು ಇದನ್ನು ಮಾಡಲಿ, ಅವನು ಅದನ್ನು), “ಇದಂ ಹ ಕರಿಷ್ಯತೀದಂ ನ ಕರಿಷ್ಯತಿ” (ಇವನು ಇದನ್ನು ಮಾಡುವನು, ಅದನ್ನು ಮಾಡನು).
+• ಉ — ಅದೇ ವಿನಿಗ್ರಹಾರ್ಥದಲ್ಲಿ ಎರಡನೆಯ ಭಾಗಕ್ಕೆ ಸೇರುತ್ತದೆ: “ಮೃಷೇಮೇ ವದಂತಿ ಸತ್ಯಮು ತೇ ವದಂತಿ” (ಇವರು ಸುಳ್ಳು ಹೇಳುತ್ತಾರೆ, ಆದರೆ ಅವರು ಸತ್ಯ ಹೇಳುತ್ತಾರೆ). ಇದು ಪದಪೂರಣವಾಗಿಯೂ ಬರುತ್ತದೆ: ‘ಇದಮು’, ‘ತದು’.
+• ಹಿ — ಬಹುಅರ್ಥಕ: ಹೇತು (“ಇದಂ ಹಿ ಕರಿಷ್ಯತಿ” — ಆದ್ದರಿಂದ ಮಾಡುವನು), ಪ್ರಶ್ನೆ (“ಕಥಂ ಹಿ ಕರಿಷ್ಯತಿ” — ಹೇಗೆ ಮಾಡುವನು?), ಮತ್ತು ಅಸೂಯೆ/ಅಸಮಾಧಾನ (“ಕಥಂ ಹಿ ವ್ಯಾಕರಿಷ್ಯತಿ” — ಹೇಗೆ ವ್ಯಾಕರಿಸುವನು?).
+• ಕಿಲ — ವಿದ್ಯೆಯ ಪ್ರಕರ್ಷ (ತಿಳಿವಳಿಕೆಯ ದೃಢತೆ): “ಏವಂ ಕಿಲ” (ಹೀಗೇ ನಿಜವಾಗಿಯೂ ಆಯಿತು). ಪ್ರಶ್ನೆಯಲ್ಲಿ ‘ನು’ ಮತ್ತು ‘ನನು’ಗಳೊಡನೆ ಸೇರುತ್ತದೆ: “ನ ಕಿಲೈವಮ್” (ಹೀಗಲ್ಲವೇ?), “ನನು ಕಿಲೈವಮ್” (ನಿಜವಾಗಿಯೂ ಹೀಗಲ್ಲವೇ?).
+• ಮಾ — ನಿಷೇಧಾರ್ಥದಲ್ಲಿ: “ಮಾ ಕಾರ್ಷೀಃ” (ಮಾಡಬೇಡ), “ಮಾ ಹಾರ್ಷೀಃ” (ತೆಗೆದುಕೊಳ್ಳಬೇಡ).
+• ಖಲು — ನಿಷೇಧಾರ್ಥದಲ್ಲಿ (“ಖಲು ಕೃತ್ವಾ” — ಮಾಡಿದ್ದು ಸಾಕು, “ಖಲು ಕೃತಮ್” — ಇಷ್ಟು ಸಾಕು); ಮತ್ತು ಪದಪೂರಣವಾಗಿ (“ಏವಂ ಖಲು ತದ್ ಬಭೂವ” — ಅದು ಹೀಗೆಯೇ ಆಯಿತು).
+• ಶಶ್ವತ್ — ಲೌಕಿಕ ಭಾಷೆಯಲ್ಲಿ ಸಂಶಯ/ವಿಚಿಕಿತ್ಸಾರ್ಥ: ಪ್ರಶ್ನೆಯಲ್ಲಿ (“ಶಶ್ವದೇವಮ್” — ಎಂದಾದರೂ ಹೀಗಿತ್ತೇ?), ತಾನೇ ಅಲ್ಲದೆ ಇತರರನ್ನು ಕೇಳುವಾಗ (“ಏವಂ ಶಶ್ವತ್” — ನಿಜವಾಗಿಯೂ ಹೀಗಿತ್ತೇ?).
+• ನೂನಮ್ — ಲೌಕಿಕದಲ್ಲಿ ಸಂಶಯಾರ್ಥದಲ್ಲಿ; ವೇದದಲ್ಲಿ ಸಂಶಯಾರ್ಥ ಮತ್ತು ಪದಪೂರಣ ಎರಡರಲ್ಲಿಯೂ ಬರುತ್ತದೆ.
+
+ಅಗಸ್ತ್ಯ-ಇಂದ್ರ ಕಥಾಪ್ರಸಂಗ (ಋ. ೧.೧೭೦.೧ ಪೀಠಿಕೆ):
+ಅಗಸ್ತ್ಯ ಮುನಿಯು ಇಂದ್ರನಿಗಾಗಿ ಹವಿಸ್ಸನ್ನು ನಿರೂಪಿಸಿ (ಮೀಸಲಿಟ್ಟು), ಅದನ್ನು ಮರುತ್ತುಗಳಿಗೆ ಕೊಡಲು ಬಯಸಿದನು. ಆಗ ಇಂದ್ರನು ಪ್ರತ್ಯಕ್ಷನಾಗಿ ಹೀಗೆ ಪರಿತಪಿಸಿದನು (ಮುಂದಿನ ಖಂಡ ನೋಡಿ).`,
+
+  "1.6": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೬ — ಸರೂಪ್, ಪು. ೯–೧೦):
+
+ಮಂತ್ರ (ಋಗ್ವೇದ ೧.೧೭೦.೧):
+“ನ ನೂನಮಸ್ತಿ ನೋ ಶ್ವಃ ಕಸ್ತದ್ವೇದ ಯದದ್ಭುತಮ್ |
+ಅನ್ಯಸ್ಯ ಚಿತ್ತಮಭಿ ಸಂಚರೇಣ್ಯಮುತಾಧೀತಂ ವಿನಶ್ಯತಿ ||”
+
+ಅರ್ಥ: “ಅದು ಈಗ (ಇಂದು) ಇಲ್ಲವೆಂದು ತೋರುತ್ತದೆ; ನಾಳೆಯೂ ಇಲ್ಲ. ಇನ್ನೂ ನಡೆಯದಿರುವ (ಅದ್ಭುತವಾದ/ಭವಿಷ್ಯದ) ಸಂಗತಿಯನ್ನು ಬಲ್ಲವರು ಯಾರು? ಅನ್ಯನ ಮನಸ್ಸು ಚಂಚಲವಾದದ್ದು; ಆಹಾ, ನಿರೀಕ್ಷಿಸಿದ್ದೂ (ಮನಸ್ಸಿನಲ್ಲಿ ಇಟ್ಟುಕೊಂಡಿದ್ದೂ) ನಾಶವಾಗುತ್ತದೆ!”
+
+ಯಾಸ್ಕರ ವಿವರಣೆ ಮತ್ತು ವ್ಯುತ್ಪತ್ತಿ:
+• ‘ನ ನೂನಮ್ ಅಸ್ತಿ’ — ಇಂದಿನದು (ಅದ್ಯತನ) ಇಲ್ಲ; ‘ನೋ ಏವ ಶ್ವಸ್ತನಮ್’ — ನಾಳೆಯದೂ ಇಲ್ಲ. (‘ನೋ’ ಎಂಬುದು ಇಲ್ಲಿ ನ+ಉ ಎಂಬ ನಿಷೇಧ; ದುರ್ಗಾಚಾರ್ಯರು ಇದನ್ನು ‘ನಃ’ = ನಮಗೆ ಎಂದು ಅರ್ಥೈಸಿದ್ದನ್ನು ಸರೂಪ್ ಸ್ವರದ ಆಧಾರದ ಮೇಲೆ ತಿದ್ದುಪಡಿ ಮಾಡುತ್ತಾರೆ.)
+• ‘ಅದ್ಯ’ = ಈ ದಿನದಲ್ಲಿ. ‘ದ್ಯು’ = ಹಗಲು/ದಿನ (ದ್ಯೋತತೇ — ಪ್ರಕಾಶಿಸುವುದರಿಂದ).
+• ‘ಶ್ವಃ’ = ನಿರೀಕ್ಷಿಸಲಾಗುವ ಮುಂದಿನ ಕಾಲ (ನಾಳೆ). ‘ಹ್ಯಃ’ = ಕಳೆದುಹೋದ ಕಾಲ (ನಿನ್ನೆ).
+• ‘ಅದ್ಭುತಮ್’ = ಹಿಂದೆಂದೂ ಆಗಿರದಂತಹದ್ದು (‘ಅಭೂತಮಿವ’), ಅಂದರೆ ಮುಂದೆ ಬರುವ ಭವಿಷ್ಯ.
+• ‘ಅನ್ಯಸ್ಯ ಚಿತ್ತಮ್’ — ಬೇರೊಬ್ಬನ (ಒಳ್ಳೆಯವರ ಸಭೆಗೆ ತರಲು ಯೋಗ್ಯನಲ್ಲದವನ) ಮನಸ್ಸು ಚಂಚಲವಾದದ್ದು (‘ಅಭಿಸಂಚಾರಿ’). ‘ಚಿತ್ತ’ ಶಬ್ದವು ‘ಚಿತ್’ (ತಿಳಿಯುವುದು) ಧಾತುವಿನಿಂದ ಬಂದಿದೆ.
+• ‘ಉತಾಧೀತಂ ವಿನಶ್ಯತಿ’ — ಮನಸ್ಸಿನಲ್ಲಿ ಆಲೋಚಿಸಿದ/ಸಂಕಲ್ಪಿಸಿದ (‘ಆಧ್ಯಾತ’, ಅಭಿಪ್ರೇತ) ವಸ್ತುವೂ ಕಳೆದುಹೋಗುತ್ತದೆ.
+
+(ಮುಂದಿನ ಖಂಡದಲ್ಲಿ ‘ನೂನಮ್’ ಪದಪೂರಣವಾಗಿ ಬರುವುದನ್ನು ಯಾಸ್ಕರು ತೋರಿಸುತ್ತಾರೆ.)`,
+
+  "1.7": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೭ — ಸರೂಪ್, ಪು. ೧೦–೧೧):
+
+ಮಂತ್ರ (ಋಗ್ವೇದ ೨.೧೧.೨೧):
+“ನೂನಂ ಸಾ ತೇ ಪ್ರತಿ ವರಂ ಜರಿತ್ರೇ ದುಹೀಯದಿಂದ್ರ ದಕ್ಷಿಣಾ ಮಘೋನೀ |
+ಶಿಕ್ಷಾ ಸ್ತೋತೃಭ್ಯೋ ಮಾತಿ ಧಗ್ಭಗೋ ನೋ ಬೃಹದ್ವದೇಮ ವಿದಥೇ ಸುವೀರಾಃ ||”
+
+ಅರ್ಥ: “ಹೇ ಇಂದ್ರನೇ, ನಿನ್ನ ಆ ಸಂಪದ್ಭರಿತ ದಕ್ಷಿಣೆಯು (ಪ್ರತಿಫಲವು) ಸ್ತುತಿಕಾರನಿಗೆ ಪ್ರತಿ ವರವನ್ನೂ ಕರೆಯಲಿ (ನೀಡಲಿ). ಸ್ತೋತೃಗಳಿಗೆ ಇಷ್ಟಾರ್ಥಗಳನ್ನು ನೀಡು; ನಮ್ಮನ್ನು ದಾಟಿಸಿ ಬಿಟ್ಟುಬಿಡಬೇಡ. ನಮಗೆ ಸೌಭಾಗ್ಯ ದೊರೆಯಲಿ; ಉತ್ತಮ ವೀರರೊಡನೆ ನಾವು ಯಜ್ಞಸಭೆಯಲ್ಲಿ ಉಚ್ಚಸ್ವರದಲ್ಲಿ (ಶ್ರೇಷ್ಠವಾಗಿ) ಮಾತನಾಡುವಂತಾಗಲಿ.”
+
+ಪ್ರಮುಖ ವ್ಯುತ್ಪತ್ತಿಗಳು:
+• ವರ: ಆರಿಸಿಕೊಳ್ಳಲ್ಪಡುವಂಥದ್ದು (ವರಯಿತವ್ಯ). ಜರಿತಾ: ಸ್ತುತಿಸುವವನು (ಗರಿತಾ).
+• ಮಘ: ಧನದ ಹೆಸರು — ‘ಮಂಹ್’ (ದಾನ ಮಾಡುವುದು) ಧಾತುವಿನಿಂದ.
+• ದಕ್ಷಿಣಾ: ‘ದಕ್ಷ್’ (ಸಮರ್ಥಗೊಳಿಸುವುದು) ಧಾತುವಿನಿಂದ — ಅಪೂರ್ಣವನ್ನು ಪೂರ್ಣಗೊಳಿಸುತ್ತದೆ; ಅಥವಾ ಪ್ರದಕ್ಷಿಣೆ ಹಾಕುವುದರಿಂದ. ದಿಕ್ಕಿನ ಅರ್ಥದಲ್ಲಿ, ಬಲಗೈಗೆ ಸಹಜವಾದ ದಿಕ್ಕು (‘ದಕ್ಷಿಣ’). ‘ದಕ್ಷಿಣ’ ಕೈ = ‘ದಕ್ಷ್’ (ಉತ್ಸಾಹದಿಂದ ಕೆಲಸ ಮಾಡುವುದು) ಅಥವಾ ‘ದಾಶ್’ (ದಾನ) ಧಾತುವಿನಿಂದ.
+• ಹಸ್ತ (ಕೈ): ‘ಹನ್’ (ಹೊಡೆಯುವುದು) ಧಾತುವಿನಿಂದ — ಹೊಡೆಯುವುದರಲ್ಲಿ ವೇಗವುಳ್ಳದ್ದು.
+• ಭಗ (ಸೌಭಾಗ್ಯ): ‘ಭಜ್’ (ಹಂಚುವುದು) ಧಾತುವಿನಿಂದ.
+• ಬೃಹತ್: ಮಹತ್ (ದೊಡ್ಡದು) — ಎಲ್ಲಾ ಕಡೆಗೂ ಬೆಳೆದದ್ದು (‘ಪರಿವೃಢ’).
+• ವೀರ: ಶತ್ರುಗಳನ್ನು ಓಡಿಸುವವನು (ವಿ+ಈರ್), ಅಥವಾ ‘ವೀ’ (ಚಲಿಸುವುದು), ಅಥವಾ ‘ವೀರ್ಯತೇ’ (ಶಕ್ತಿಯುತನಾಗಿರುವುದು) ಧಾತುವಿನಿಂದ.
+
+‘ಸೀಮ್’ ನಿಪಾತ:
+‘ಸೀಮ್’ ಎಂಬುದು ಸಮಗ್ರತೆ (ಪರಿಗ್ರಹಾರ್ಥ — ಎಲ್ಲಾ ಕಡೆ) ಅಥವಾ ಪದಪೂರಣಾರ್ಥದಲ್ಲಿ ಬರುತ್ತದೆ:
+• “ಪ್ರ ಸೀಮಾದಿತ್ಯೋ ಅಸೃಜತ್” (ಆದಿತ್ಯನು ಎಲ್ಲಾ ಕಡೆಗೆ ಸೃಷ್ಟಿಸಿ ಕಳುಹಿಸಿದನು).
+• “ವಿ ಸೀಮತಃ ಸುರುಚೋ ವೇನ ಆವಃ” (ಸೂರ್ಯನು ಎಲ್ಲಾ ದಿಕ್ಕುಗಳಿಂದ ಪ್ರಕಾಶಮಾನ ಕಿರಣಗಳನ್ನು ತೆರೆದನು). ‘ಸುರುಚಃ’ = ಸು-ರೋಚನಾತ್ (ಅತ್ಯಂತ ಪ್ರಕಾಶಿಸುವುದರಿಂದ). ಅಥವಾ ‘ಸೀಮ’ ಎಂಬುದು ಅರ್ಥರಹಿತವಾಗಿ ಪಂಚಮೀ ವಿಭಕ್ತಿ ಪ್ರತ್ಯಯ (-ತಸ್) ಪಡೆದು ‘ಸೀಮತಃ’ (= ಸೀಮೆಯಿಂದ, ಗಡಿಯಿಂದ) ಎಂದಾಗಬಹುದು; ‘ಸೀಮಾ’ ಎಂದರೆ ಎರಡು ದೇಶಗಳನ್ನು ಜೋಡಿಸಿ ಬೇರ್ಪಡಿಸುವ ಗಡಿ.
+
+‘ತ್ವ’ ಪದದ ಪರಿಚಯ:
+‘ತ್ವ’ ಎಂಬುದು ವಿನಿಗ್ರಹಾರ್ಥೀಯ (ಬೇರ್ಪಡಿಸಿ ತೋರಿಸುವ — ‘ಒಬ್ಬನು... ಇನ್ನೊಬ್ಬನು...’), ಅನುದಾತ್ತವಾದ ಸರ್ವನಾಮ. ಕೆಲವರು ಇದನ್ನು ‘ಅರ್ಧ’ದ ಪರ್ಯಾಯವಾಚಿ ಎಂದು ಭಾವಿಸುತ್ತಾರೆ.`,
+
+  "1.8": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೮ — ಸರೂಪ್, ಪು. ೧೧–೧೨):
+
+ಮಂತ್ರ (ಋಗ್ವೇದ ೧೦.೭೧.೧೧ — ಋತ್ವಿಜರ ಕರ್ಮವಿಭಾಗ):
+“ಋಚಾಂ ತ್ವಃ ಪೋಷಮಾಸ್ತೇ ಪುಪುಷ್ವಾನ್ಗಾಯತ್ರಂ ತ್ವೋ ಗಾಯತಿ ಶಕ್ವರೀಷು |
+ಬ್ರಹ್ಮಾ ತ್ವೋ ವದತಿ ಜಾತವಿದ್ಯಾಂ ಯಜ್ಞಸ್ಯ ಮಾತ್ರಾಂ ವಿ ಮಿಮೀತ ಉ ತ್ವಃ ||”
+
+ಅರ್ಥ: “ಒಬ್ಬನು (ಹೋತೃ) ಋಕ್ಕುಗಳ ಸಂಗ್ರಹವನ್ನು ವೃದ್ಧಿಸುತ್ತಾ ಕೂರುತ್ತಾನೆ; ಇನ್ನೊಬ್ಬನು (ಉದ್ಗಾತೃ) ಶಕ್ವರೀ ಛಂದಸ್ಸುಗಳಲ್ಲಿ ಗಾಯತ್ರ ಸಾಮವನ್ನು ಹಾಡುತ್ತಾನೆ. ಒಬ್ಬನು (ಬ್ರಹ್ಮ) ಪ್ರತಿಯೊಂದು ಹುಟ್ಟಿದ/ಸಂಭವಿಸಿದ ವಿದ್ಯೆಯನ್ನೂ ವಿವರಿಸುತ್ತಾನೆ; ಮತ್ತೊಬ್ಬನು (ಅಧ್ವರ್ಯು) ಯಜ್ಞದ ಅಳತೆಯನ್ನು (ವಿಧಾನವನ್ನು) ನಿರ್ಣಯಿಸುತ್ತಾನೆ.”
+
+ಪ್ರಮುಖ ವ್ಯುತ್ಪತ್ತಿಗಳು:
+• ಋಕ್: ಅರ್ಚನೆಗೆ (ಪೂಜೆಗೆ) ಸಾಧನವಾದದ್ದು (‘ಋಗರ್ಚನೀ’).
+• ಗಾಯತ್ರ: ‘ಗೈ’ (ಸ್ತುತಿಸುವುದು/ಹಾಡುವುದು) ಧಾತುವಿನಿಂದ.
+• ಶಕ್ವರೀ: ‘ಶಕ್’ (ಶಕ್ತನಾಗುವುದು) ಧಾತುವಿನಿಂದ — ಇವುಗಳಿಂದಲೇ ಇಂದ್ರನು ವೃತ್ರನನ್ನು ಕೊಲ್ಲಲು ಶಕ್ತನಾದನೆಂಬುದು ಶ್ರುತಿ (ಕೌಷೀತಕಿ ಬ್ರಾಹ್ಮಣ ೨೩.೨).
+• ಬ್ರಹ್ಮಾ: ಸರ್ವವಿದ್ಯನು; ಜ್ಞಾನದಿಂದ ಮತ್ತು ಎಲ್ಲಾ ದಿಕ್ಕುಗಳಿಂದ ಪರಿವೃಢನು (ಶ್ರೇಷ್ಠನು).
+• ಅಧ್ವರ್ಯು: ‘ಅಧ್ವರ’ವನ್ನು (ಯಜ್ಞವನ್ನು) ನಡೆಸುವವನು, ನಾಯಕನು, ಅಥವಾ ಬಯಸುವವನು; ಅಥವಾ ಅಧ್ಯಯನದಲ್ಲಿ (‘ಅಧಿ’) ‘ಯು’ ಪ್ರತ್ಯಯ ಸೇರಿದ ರೂಪ. ‘ಅಧ್ವರ’ ಎಂದರೆ ಯಜ್ಞ — ‘ಧ್ವರ್’ ಎಂದರೆ ಹಿಂಸೆ; ಅದರ ನಿಷೇಧವೇ ‘ಅ-ಧ್ವರ’ (ಹಿಂಸಾರಹಿತವಾದ ಯಜ್ಞ).
+
+‘ತ್ವ’ ನಿಪಾತವಲ್ಲ, ವಿಭಕ್ತಿಪಡೆಯುವ ಸರ್ವನಾಮ:
+ಕೆಲವರು ‘ತ್ವ’ ಎಂಬುದು ನಿಪಾತ ಎನ್ನುತ್ತಾರೆ; ಆದರೆ ಹಾಗಿದ್ದರೆ ಅನುದಾತ್ತ ಪ್ರಕೃತಿಯ ನಾಮಪದವಾಗುವುದು ಹೇಗೆ? ಅದು ಸ್ಪಷ್ಟವಾಗಿ ವಿಭಕ್ತಿರೂಪಗಳನ್ನು ಪಡೆಯುತ್ತದೆ:
+• ದ್ವಿತೀಯಾ: “ಉತ ತ್ವಂ ಸಖ್ಯೇ ಸ್ಥಿರಪೀತಮಾಹುಃ” (ಋ. ೧೦.೭೧.೫)
+• ಚತುರ್ಥೀ: “ಉತೋ ತ್ವಸ್ಮೈ ತನ್ವಂ ವಿ ಸಸ್ರೇ” (ಋ. ೧೦.೭೧.೪)
+• ಪ್ರಥಮಾ ಬಹುವಚನ: ಮುಂದಿನ ಖಂಡದಲ್ಲಿದೆ.`,
+
+  "1.9": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೯ — ಸರೂಪ್, ಪು. ೧೨):
+
+ಮಂತ್ರ (ಋಗ್ವೇದ ೧೦.೭೧.೭):
+“ಅಕ್ಷಣ್ವಂತಃ ಕರ್ಣವಂತಃ ಸಖಾಯೋ ಮನೋಜವೇಷ್ವಸಮಾ ಬಭೂವುಃ |
+ಆದಘ್ನಾಸ ಉಪಕಕ್ಷಾಸ ಉ ತ್ವೇ ಹೃದಾ ಇವ ಸ್ನಾತ್ವಾ ಉ ತ್ವೇ ದದೃಶ್ರೇ ||”
+
+ಅರ್ಥ: “ಒಂದೇ ಬಗೆಯ ಕಣ್ಣುಗಳನ್ನೂ ಕಿವಿಗಳನ್ನೂ ಉಳ್ಳ ಮಿತ್ರರು ತಮ್ಮ ಮನೋವೇಗದಲ್ಲಿ (ತಿಳಿವಳಿಕೆಯಲ್ಲಿ) ಅಸಮಾನರಾದರು. ಕೆಲವರು ಬಾಯಿಯವರೆಗೆ ಆಳವಾದ, ಸ್ನಾನಕ್ಕೆ ಯೋಗ್ಯವಾದ ಕೊಳಗಳಂತೆ; ಇನ್ನು ಕೆಲವರು ಕಂಕುಳಿನ/ಎದೆಯವರೆಗೆ ಮಾತ್ರ ಆಳವಾದ, ಕೇವಲ ನೋಡಲು ಮಾತ್ರ ಯೋಗ್ಯವಾದ ಕೊಳಗಳಂತೆ ಕಂಡರು.”
+
+ಪ್ರಮುಖ ವ್ಯುತ್ಪತ್ತಿಗಳು (ಆಗ್ರಾಯಣ ಆಚಾರ್ಯರ ಉಲ್ಲೇಖ):
+• ಅಕ್ಷಿ (ಕಣ್ಣು): ‘ಚಕ್ಷ್’ (ನೋಡುವುದು) ಧಾತುವಿನಿಂದ. ಆಗ್ರಾಯಣನ ಮತ: ‘ಅಞ್ಜ್’ (ಸುಂದರವಾಗಿರುವುದು/ವ್ಯಕ್ತವಾಗುವುದು) ಧಾತುವಿನಿಂದ — ಆದ್ದರಿಂದ ಕಣ್ಣುಗಳು ಹೆಚ್ಚು ವ್ಯಕ್ತವಾಗಿ (ಸುಂದರವಾಗಿ) ತೋರುತ್ತವೆ.
+• ಕರ್ಣ (ಕಿವಿ): ‘ಕೃತ್’ (ಕತ್ತರಿಸುವುದು) ಧಾತುವಿನಿಂದ — ಅದರ ದ್ವಾರವು ಕತ್ತರಿಸಲ್ಪಟ್ಟಿದೆ. ಆಗ್ರಾಯಣನ ಮತ: ‘ಋಚ್ಛ್’ (ಚಲಿಸುವುದು) ಧಾತುವಿನಿಂದ — ಅವು ಆಕಾಶದಲ್ಲಿ ಮೇಲಕ್ಕೆ ಚಾಚಿದಂತೆ ಕಾಣುತ್ತವೆ.
+• ಆಸ್ಯ (ಬಾಯಿ): ‘ಅಸ್’ (ಎಸೆಯುವುದು — ಆಹಾರವನ್ನು ಹಾಕುವುದು) ಅಥವಾ ‘ಆ-ಸ್ಯಂದ್’ (ಹರಿಯುವುದು — ಆಹಾರವನ್ನು ಕಂಡು ನೀರು ಸುರಿಯುವುದು) ಧಾತುವಿನಿಂದ.
+• ದಘ್ನ: ‘ದಘ್’ (ಹರಿಯುವುದು) ಅಥವಾ ‘ದಸ್’ (ಸವೆಯುವುದು) ಧಾತುವಿನಿಂದ.
+• ಹ್ರದ (ಕೊಳ): ‘ಹ್ರಾದ್’ (ಶಬ್ದ ಮಾಡುವುದು) ಅಥವಾ ‘ಹ್ಲಾದ್’ (ತಂಪಾಗಿಸುವುದು) ಧಾತುವಿನಿಂದ.
+
+(ಸರೂಪ್ ಟಿಪ್ಪಣಿ: ಈ ಖಂಡದಲ್ಲಿ ‘ಪ್ರಸ್ನೇಯಾ ಹೃದಾ ಇವೈಕೇ ದದೃಶಿರೇ | ಪ್ರಸ್ನೇಯಾಃ ಸ್ನಾನಾರ್ಹಾಃ’ ಎಂಬ ಸ್ಪಷ್ಟ ಪಾಠವನ್ನು ಹಳೆಯ ಕನ್ನಡ ತಾಳೆಗರಿ ಹಸ್ತಪ್ರತಿ ‘Kn’ ಆಧರಿಸಿಯೇ ಸ್ವೀಕರಿಸಿದ್ದೇನೆ ಎಂದು ಸರೂಪ್ ಪುಟ ೩೫ರ ಅಡಿಟಿಪ್ಪಣಿಯಲ್ಲಿ ದಾಖಲಿಸಿದ್ದಾರೆ!)
+
+‘ತ್ವ’ ಸಮುಚ್ಚಯಾರ್ಥದಲ್ಲಿಯೂ ಬರುತ್ತದೆ: “ಪರ್ಯಾಯಾ ಇವ ತ್ವದಾಶ್ವಿನಮ್” = ಆಶ್ವಿನವು ಮತ್ತು ಪರ್ಯಾಯಗಳು.
+
+ಪದಪೂರಣ ನಿಪಾತಗಳ ಲಕ್ಷಣ:
+ಅರ್ಥವು ಈಗಾಗಲೇ ಪೂರ್ಣವಾಗಿದ್ದರೂ, ಗದ್ಯಗ್ರಂಥಗಳಲ್ಲಿ ವಾಕ್ಯವನ್ನು ಮತ್ತು ಪದ್ಯಗಳಲ್ಲಿ ಛಂದಸ್ಸನ್ನು (ಪಾದವನ್ನು) ತುಂಬಲು ಬರುವ ಶಬ್ದಗಳು ‘ಪದಪೂರಣಗಳು’ (expletives) — ಇವು ಛಂದೋಬದ್ಧ ಪದ್ಯಗಳಲ್ಲಿ ಅರ್ಥರಹಿತವಾಗಿರುತ್ತವೆ; ಉದಾ: ‘ಕಮ್’, ‘ಈಮ್’, ‘ಇದ್’, ‘ಉ’.`,
+
+  "1.10": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೦ — ಸರೂಪ್, ಪು. ೧೨–೧೩):
+
+ಪದಪೂರಣಗಳಾದ ಕಮ್, ಈಮ್, ಇದ್, ಉ ಗಳ ಉದಾಹರಣೆಗಳು:
+
+೧. ‘ಕಮ್’ ಪದಪೂರಣ (ಮೂಲ ಪತ್ತೆಯಾಗದ ವೇದಮಂತ್ರ — ಸರೂಪ್, ಪು. ೧೨, ೩೫):
+“ನಿಷ್ಟ್ವಕ್ಕಾಸಶ್ಚಿದನ್ನರೋ ಭೂರಿತೋಕಾ ವೃಕಾದಿವ |
+ಬಿಭ್ಯಸ್ಯಂತೋ ವವಾಶಿರೇ ಶಿಶಿರಂ ಜೀವನಾಯ ಕಮ್ ||”
+(ಅರ್ಥ: ವಸ್ತ್ರರಹಿತರೂ, ಬಹುಸಂತಾನವುಳ್ಳವರೂ ಆದ ಮನುಷ್ಯರು ತೋಳಕ್ಕೆ ಹೆದರುವವರಂತೆ, ಬದುಕುವುದಕ್ಕಾಗಿ ಚಳಿಗಾಲ/ಶಿಶಿರವನ್ನು ಹಾರೈಸಿದರು.) ‘ಶಿಶಿರ’ = ‘ಶೃ’ (ಪುಡಿಮಾಡುವುದು) ಅಥವಾ ‘ಶಮ್’ (ಶಾಂತಗೊಳಿಸುವುದು) ಧಾತುವಿನಿಂದ.
+[ಸೂಚನೆ: ಈ ಮಂತ್ರದ ಮೊದಲ ಪದ ‘ನಿಷ್ಟ್ವಕ್ಕಾಸಃ’ ಸಂಸ್ಕೃತ ಮುದ್ರಿತ ಪುಟ ೩೫ರಲ್ಲಿ ಅಪೂರ್ವ ಸಂಯುಕ್ತಾಕ್ಷರದಲ್ಲಿದೆ ಮತ್ತು ಇದರ ವೇದಮೂಲ ಸರೂಪ್ ಅವರ ಕಾಲಕ್ಕೆ ಪತ್ತೆಯಾಗಿಲ್ಲ (untraced).]
+
+೨. ‘ಈಮ್’ ಪದಪೂರಣ (ಋ. ೧.೯.೨):
+“ಏಮೇನಂ ಸೃಜತಾ ಸುತೇ” = ಆಸೃಜತ ಏನಂ ಸುತೇ (ಸೋಮರಸ ಹಿಂಡುವಿಕೆಗಾಗಿ ಇವನನ್ನು ಸೃಷ್ಟಿಸಿದನು / ಬಿಟ್ಟನು).
+
+೩. ‘ಇದ್’ ಪದಪೂರಣ (ಋ. ೮.೯೨.೨೧ / ೯.೬೧.೧೪):
+“ತಮಿದ್ವರ್ಧಂತು ನೋ ಗಿರಃ” = ನಮ್ಮ ಸ್ತುತಿಗಳು ಅವನನ್ನು ಬೆಳೆಸಲಿ. ‘ಗಿರಃ’ (ಸ್ತುತಿಗಳು) ‘ಗೃ’ (ಮಾತನಾಡುವುದು/ಸ್ತುತಿಸುವುದು) ಧಾತುವಿನಿಂದ.
+
+೪. ‘ಉ’ ಪದಪೂರಣ (ಋ. ೧.೫೦.೪):
+“ಅಯಮು ತೇ ಸಮತಸಿ” = ಇವನು ನಿನ್ನವನು, ಯಾರ ಬಳಿಗೆ ನೀನು ಸೇರುವೆಯೋ.
+
+೫. ‘ಇವ’ ಸಹ ಪದಪೂರಣವಾಗಿ ಕಾಣಿಸುತ್ತದೆ: “ಸು ವಿದುರಿವ” = ಚೆನ್ನಾಗಿ ತಿಳಿಯಲಾಗುತ್ತದೆ.
+
+ಅಲ್ಲದೆ ‘ನ’ ಎಂಬುದು ‘ಇದ್’ನೊಂದಿಗೆ ಸೇರಿ (‘ನೇದ್’) ಭಯ/ಆತಂಕ (ಪರಿಭಯ) ಅರ್ಥದಲ್ಲಿ ಬರುತ್ತದೆ (ಮುಂದಿನ ಖಂಡ ನೋಡಿ).`,
+
+  "1.11": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೧ — ಸರೂಪ್, ಪು. ೧೩):
+
+‘ನೇದ್’ (= ನ + ಇದ್) ಆತಂಕ/ಪರಿಭಯಾರ್ಥದಲ್ಲಿ (ಋಗ್ವೇದ ಖಿಲ ೧೦.೧೦೬.೧):
+“ಹವಿರ್ಭಿರೇಕೇ ಸ್ವರಿತಃ ಸಚಂತೇ ಸುನ್ವಂತ ಏಕೇ ಸವನೇಷು ಸೋಮಾನ್ |
+ಶಚೀರ್ಮದಂತ ಉತ ದಕ್ಷಿಣಾಭಿ ನೇಜ್ಜಿಹ್ಮಾಯಂತೋ ನರಕಂ ಪತಾಮ ||”
+
+ಅರ್ಥ: “ಕೆಲವರು ಹವಿಸ್ಸುಗಳ ಮೂಲಕ ಈ ಲೋಕದಿಂದ ಸ್ವರ್ಗವನ್ನು ಬಯಸುತ್ತಾರೆ; ಇನ್ನು ಕೆಲವರು ಯಜ್ಞಗಳಲ್ಲಿ ಸೋಮರಸವನ್ನು ಹಿಂಡುತ್ತಾರೆ. ಶುದ್ಧರು ತಮ್ಮ ಪ್ರತಿಫಲಗಳಿಂದ ಆನಂದಿಸುತ್ತಾರೆ — ವಕ್ರ ಮಾರ್ಗವನ್ನು ಹಿಡಿದು ನಾವು ನರಕಕ್ಕೆ ಬೀಳದಿರೋಣ!”
+
+ವ್ಯುತ್ಪತ್ತಿ:
+• ನರಕ: ‘ನ್ಯರ್ಕ’ — ಕೆಳಗೆ-ಕೆಳಗೆ ಹೋಗುವಿಕೆ (ನೀಚೈರ್ಗಮನ); ಅಥವಾ ಇದರಲ್ಲಿ ಸ್ವಲ್ಪವೂ ಸಂತೋಷಕ್ಕೆ (‘ರಮಣ’ಕ್ಕೆ) ಸ್ಥಳವಿಲ್ಲದಿರುವುದರಿಂದ ನರಕ.
+
+‘ನ ಚೇದ್’ ಪ್ರಶ್ನಾರ್ಥದಲ್ಲಿ:
+‘ನ ಚ’ ಎಂಬುದು ‘ಇದ್’ನೊಂದಿಗೆ ಸೇರಿ ಪ್ರಶ್ನೆಯಲ್ಲಿ ಬರುತ್ತದೆ: “ನ ಚೇತ್ ಸುರಾಂ ಪಿಬಂತಿ?” (ಅವರು ಸುರೆ ಕುಡಿಯುವುದಿಲ್ಲವೇ?). ‘ಸುರಾ’ (ಮದ್ಯ) ‘ಸು’ (ಹಿಂಡುವುದು/ಒತ್ತುವುದು) ಧಾತುವಿನಿಂದ.
+
+ಹೀಗೆ ನಿಪಾತಗಳು ನಾನಾ ವಿಧದ ಅರ್ಥಗಳಲ್ಲಿ ಬರುತ್ತವೆ; ಅವುಗಳನ್ನು ಜಾಗರೂಕತೆಯಿಂದ ಗಮನಿಸಬೇಕು. (ಇಲ್ಲಿ ನಿಪಾತ ಪ್ರಕರಣವು ಮುಕ್ತಾಯವಾಗುತ್ತದೆ.)`,
+
+  "1.12": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೨ — ಸರೂಪ್, ಪು. ೧೩–೧೪):
+
+ನಾಮ, ಆಖ್ಯಾತ, ಉಪಸರ್ಗ ಮತ್ತು ನಿಪಾತ ಎಂಬ ನಾಲ್ಕು ಪದಜಾತಗಳನ್ನು ಕ್ರಮವಾಗಿ ವಿವರಿಸಿದ ನಂತರ, ಯಾಸ್ಕರು ಪ್ರಾಚೀನ ಭಾರತೀಯ ಭಾಷಾಶಾಸ್ತ್ರದ ಅತ್ಯಂತ ಪ್ರಸಿದ್ಧ ವಾದವನ್ನು ಆರಂಭಿಸುತ್ತಾರೆ: “ಎಲ್ಲಾ ನಾಮಪದಗಳೂ ಧಾತುಗಳಿಂದ (ಕ್ರಿಯಾಪದಗಳಿಂದ) ಹುಟ್ಟಿವೆಯೇ?”
+
+ಪಕ್ಷಗಳು:
+• ಶಾಕಟಾಯನ ಮತ್ತು ನಿರುಕ್ತಕಾರರ ಸಿದ್ಧಾಂತ: ಎಲ್ಲಾ ನಾಮಪದಗಳೂ ಆಖ್ಯಾತಜನ್ಯವೇ (ಕ್ರಿಯಾಪದ/ಧಾತುವಿನಿಂದ ಹುಟ್ಟಿದವು).
+• ಗಾರ್ಗ್ಯ ಮತ್ತು ಕೆಲವು ವ್ಯಾಕರಣಕಾರರ ಪೂರ್ವಪಕ್ಷ (ವಿರೋಧ): “ಎಲ್ಲಾ ನಾಮಗಳೂ ಅಲ್ಲ. ಸ್ವರ ಮತ್ತು ವ್ಯಾಕರಣ ಸಂಸ್ಕಾರವು ಸ್ಪಷ್ಟವೂ, ನಿಯಮಬದ್ಧವೂ ಆಗಿದ್ದು, ಧಾತುರೂಪದ ವಿಕಾರವು ಅರ್ಥದೊಡನೆ ಹೊಂದಿಕೆಯಾಗುವ ಪದಗಳು ಮಾತ್ರ ಕ್ರಿಯಾಜನ್ಯ. ‘ಗೌಃ’ (ಹಸು), ‘ಅಶ್ವಃ’ (ಕುದುರೆ), ‘ಪುರುಷಃ’ (ಮನುಷ್ಯ), ‘ಹಸ್ತೀ’ (ಆನೆ) ಮುಂತಾದವು ರೂಢ/ಸಂವಿಜ್ಞಾತ ಪದಗಳು (conventional terms) — ಅವುಗಳನ್ನು ಧಾತುವಿನಿಂದ ವ್ಯುತ್ಪನ್ನಗೊಳಿಸಲಾಗದು.”
+
+ಗಾರ್ಗ್ಯನ ೧ನೆಯ ಆಕ್ಷೇಪ:
+ಎಲ್ಲಾ ನಾಮಗಳೂ ಕ್ರಿಯೆಯಿಂದಲೇ ಹುಟ್ಟಿದ್ದರೆ, ಯಾವನು ಆ ಕ್ರಿಯೆಯನ್ನು ಮಾಡುತ್ತಾನೋ ಅವನನ್ನೆಲ್ಲಾ ಅದೇ ಹೆಸರಿನಿಂದ ಕರೆಯಬೇಕಾಗಿತ್ತು! ಉದಾ: ರಸ್ತೆಯಲ್ಲಿ ಓಡುವವರೆಲ್ಲರನ್ನೂ ‘ಅಶ್ವ’ (ಕುದುರೆ = ಓಡುವವನು) ಎನ್ನಬೇಕಾಗಿತ್ತು; ಚುಚ್ಚುವ ಪ್ರತಿಯೊಂದನ್ನೂ (ಸೂಜಿಯನ್ನೂ ಸಹ) ‘ತೃಣ’ (ಹುಲ್ಲು = ಚುಚ್ಚುವಂಥದ್ದು) ಎನ್ನಬೇಕಾಗಿತ್ತು.
+
+ಗಾರ್ಗ್ಯನ ೨ನೆಯ ಆಕ್ಷೇಪ:
+ಒಂದು ವಸ್ತುವು ಎಷ್ಟು ಕ್ರಿಯೆಗಳೊಡನೆ ಸಂಬಂಧ ಹೊಂದಿದೆಯೋ ಅಷ್ಟೂ ಹೆಸರುಗಳನ್ನು ಅದು ಪಡೆಯಬೇಕಾಗಿತ್ತು! ಆಗ ಒಂದು ಕಂಬವನ್ನು (‘ಸ್ಥೂಣಾ’) ‘ಬಿಲದಲ್ಲಿರುವುದು’ (‘ದರಶಯಾ’) ಎಂದೂ, ‘ತೊಲೆಗಳನ್ನು ಜೋಡಿಸಿ ಹಿಡಿಯುವುದು’ (‘ಸಂಜನೀ’) ಎಂದೂ ಕರೆಯಬೇಕಾಗಿತ್ತು.`,
+
+  "1.13": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೩ — ಸರೂಪ್, ಪು. ೧೪):
+
+ಗಾರ್ಗ್ಯನ ಉಳಿದ ನಾಲ್ಕು ಆಕ್ಷೇಪಗಳು:
+
+೩ನೆಯ ಆಕ್ಷೇಪ (ನಿಯಮಬದ್ಧ ಸ್ಪಷ್ಟ ರೂಪ):
+ಕ್ರಿಯೆಯಿಂದಲೇ ಹೆಸರು ಬಂದಿದ್ದರೆ, ಅರ್ಥದಲ್ಲಿ ಸಂಶಯವಿಲ್ಲದಂತೆ ವ್ಯಾಕರಣಕ್ಕೆ ಸರಿಹೊಂದುವ ಸ್ಪಷ್ಟ ರೂಪದಲ್ಲಿಯೇ ಅವನ್ನು ಕರೆಯಬೇಕಾಗಿತ್ತು — ಉದಾ: ‘ಪುರುಷ’ನನ್ನು ‘ಪುರಿಶಯ’ (ನಗರದಲ್ಲಿ/ದೇಹದಲ್ಲಿ ಮಲಗುವವನು) ಎನ್ನಬೇಕಿತ್ತು; ‘ಅಶ್ವ’ವನ್ನು ‘ಅಷ್ಟಾ’ (ಓಡುವವನು) ಎನ್ನಬೇಕಿತ್ತು; ‘ತೃಣ’ವನ್ನು ‘ತರ್ದನ’ (ಚುಚ್ಚುವವನು) ಎನ್ನಬೇಕಿತ್ತು.
+
+೪ನೆಯ ಆಕ್ಷೇಪ (ಸಿದ್ಧ ಪದಗಳ ಬಗ್ಗೆ ಅತಿಯಾದ ತರ್ಕ):
+ಜನರು ರೂಢಿಯಾಗಿರುವ ಪದಗಳ ಬಗ್ಗೆ ಅಸಂಬದ್ಧ ತರ್ಕ ಮಾಡುತ್ತಾರೆ — ಉದಾ: “ಹರಡಲ್ಪಟ್ಟಿರುವುದರಿಂದ (‘ಪ್ರಥನಾತ್’) ಪೃಥಿವಿ (ಭೂಮಿ)” ಎನ್ನುತ್ತಾರೆ; ಆದರೆ ಇದನ್ನು ಹರಡಿದವರು ಯಾರು? ಮತ್ತು ಯಾವ ಆಧಾರದ ಮೇಲೆ ಹರಡಿದರು?
+
+೫ನೆಯ ಆಕ್ಷೇಪ (ಕೃತಕ/ಅಸಂಬದ್ಧ ವ್ಯುತ್ಪತ್ತಿ):
+ಅರ್ಥದೊಡನೆ ಸಂಬಂಧವಿಲ್ಲದೆಯೇ, ಶಾಕಟಾಯನನು ಒಂದು ಪದದ ವಿಭಾಗಗಳನ್ನು ಬೇರೆ-ಬೇರೆ ಧಾತುಗಳಿಂದ ಬಲವಂತವಾಗಿ ಸಿದ್ಧಪಡಿಸಿದನು — ಉದಾ: ‘ಸತ್ಯ’ ಎಂಬ ಪದದ ಉತ್ತರ ಭಾಗ ‘ಯ’ವನ್ನು ‘ಇ’ (ಹೋಗು) ಧಾತುವಿನ ಪ್ರೇರಣಾರ್ಥ ರೂಪದಿಂದಲೂ, ಪೂರ್ವ ಭಾಗ ‘ಸತ್’ನ್ನು ‘ಅಸ್’ (ಇರು) ಧಾತುವಿನ ಶುದ್ಧ ರೂಪದಿಂದಲೂ ವ್ಯುತ್ಪನ್ನಗೊಳಿಸಿದನು!
+
+೬ನೆಯ ಆಕ್ಷೇಪ (ಪೂರ್ವ-ಅಪರ ಭಾವ):
+“ಭಾವಕ್ಕೆ (ಕ್ರಿಯೆಗೆ) ಸತ್ತ್ವವು (ವಸ್ತುವು) ಪೂರ್ವದಲ್ಲಿ ಇರುತ್ತದೆ” ಎಂದು ಹೇಳುತ್ತಾರೆ. ಆದ್ದರಿಂದ ಮುಂದೆ ನಡೆಯುವ ಕ್ರಿಯೆಯಿಂದ (ಅಪರಭಾವದಿಂದ) ಮೊದಲೇ ಇರುವ ವಸ್ತುವಿಗೆ ಹೆಸರಿಡುವುದು ತರ್ಕಸಮ್ಮತವಲ್ಲ.
+
+(ಮುಂದಿನ ಖಂಡದಲ್ಲಿ ಯಾಸ್ಕರು ಇವೆಲ್ಲಾ ಆಕ್ಷೇಪಗಳಿಗೂ ಸಮರ್ಥವಾಗಿ ಉತ್ತರಿಸುತ್ತಾರೆ.)`,
+
+  "1.14": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೪ — ಸರೂಪ್, ಪು. ೧೫):
+
+ಯಾಸ್ಕರ ಸಿದ್ಧಾಂತ — ಗಾರ್ಗ್ಯನ ೬ ಆಕ್ಷೇಪಗಳಿಗೆ ಒಂದೊಂದಾಗಿ ಉತ್ತರ:
+
+• ಗಾರ್ಗ್ಯನ ಮೂಲಸೂತ್ರಕ್ಕೆ: “ಸ್ವರ-ಸಂಸ್ಕಾರಗಳೂ ಧಾತುವಿಕಾರವೂ ಸ್ಪಷ್ಟವಾಗಿರುವ ಪದಗಳು ವ್ಯುತ್ಪನ್ನ” ಎಂಬುದನ್ನು ನಾವು ಒಪ್ಪುತ್ತೇವೆ — ಅದು ಪ್ರತ್ಯಕ್ಷವೇ ಇದೆ; ಅದರಲ್ಲಿ ಯಾವುದೇ ಆಕ್ಷೇಪಕ್ಕೆ ಅವಕಾಶವೇ ಇಲ್ಲ.
+• ೧ನೆಯ ಮತ್ತು ೨ನೆಯ ಆಕ್ಷೇಪಗಳಿಗೆ ಉತ್ತರ: ಒಂದೇ ಕ್ರಿಯೆ ಮಾಡುವವರೆಲ್ಲರಿಗೂ ಒಂದೇ ಹೆಸರು ಕೆಲವೊಮ್ಮೆ ಬರುತ್ತದೆ, ಕೆಲವೊಮ್ಮೆ ಬರುವುದಿಲ್ಲ ಎಂಬುದನ್ನು ನಾವು ಲೋಕದಲ್ಲಿ ಕಾಣುತ್ತೇವೆ! ಉದಾ: ‘ತಕ್ಷಾ’ (ಬಡಗಿ — ಮರ ಕೆತ್ತುವವರೆಲ್ಲರೂ), ‘ಪರಿವ್ರಾಜಕ’ (ಸನ್ಯಾಸಿ — ತಿರುಗಾಡುವವರು) ಇವು ಸಮಾನಕರ್ಮದ ಸಾಮಾನ್ಯ ನಾಮಗಳು; ಆದರೆ ‘ಜೀವನ’ (ಬದುಕು ನೀಡುವಂಥದ್ದು = ಕಬ್ಬಿನ ರಸ) ಮತ್ತು ‘ಭೂಮಿಜ’ (ಭೂಮಿಯಿಂದ ಹುಟ್ಟಿದ್ದು = ಮಂಗಳ ಗ್ರಹ) ಇವು ಎಲ್ಲಾ ಬದುಕು ನೀಡುವವರಿಗೂ ಅಥವಾ ಭೂಮಿಯಲ್ಲಿ ಹುಟ್ಟುವವರಿಗೂ ಅನ್ವಯಿಸುವುದಿಲ್ಲ! ಇದೇ ತರ್ಕದಿಂದ ‘ಸ್ಥೂಣಾ’ ಆಕ್ಷೇಪಕ್ಕೂ ಉತ್ತರ ಸಿಗುತ್ತದೆ.
+• ೩ನೆಯ ಆಕ್ಷೇಪಕ್ಕೆ ಉತ್ತರ: ಸ್ಪಷ್ಟ ವ್ಯುತ್ಪತ್ತಿಯುಳ್ಳ ಆದರೆ ಅಪರೂಪವಾಗಿ ಬಳಸಲ್ಪಡುವ ಏಕಪದ ಕೃದಂತ ಶಬ್ದಗಳೂ ಇವೆ — ಉದಾ: ‘ವ್ರತತಿ’ (ಬಳ್ಳಿ), ‘ದಮೂನಾಃ’ (ಅತಿಥಿ/ಗೃಹಸ್ಥ), ‘ಜಾಟ್ಯ’ (ಜಟಾಧಾರಿ), ‘ಆಟ್ನಾರ’ (ಅಲೆಯುವವನು), ‘ಜಾಗರೂಕ’ (ಎಚ್ಚರದಿಂದಿರುವವನು), ‘ದರ್ವಿಹೋಮೀ’ (ಸೌಟಿನಿಂದ ಹೋಮ ಮಾಡುವವನು).
+• ೪ನೆಯ ಆಕ್ಷೇಪಕ್ಕೆ ಉತ್ತರ: ಸಿದ್ಧವಾದ, ರೂಢಿಯಲ್ಲಿರುವ ಪದಗಳ ಕುರಿತು ವ್ಯುತ್ಪತ್ತಿ ಪರೀಕ್ಷೆ ಮಾಡುವುದು ತಪ್ಪಲ್ಲ — ಅಲ್ಲಿಯೇ ಅದು ಅತ್ಯಂತ ಅಗತ್ಯವಾದದ್ದು! ‘ಪೃಥಿವಿ’ಯನ್ನು ಬೇರೆಯವರು ಹರಡದೇ ಇದ್ದರೂ, ಅದು ನೋಡಲು ವಿಶಾಲವಾಗಿದೆ (‘ಪೃಥು’). ಈ ರೀತಿಯ ತರ್ಕ ಮಾಡುತ್ತಾ ಹೋದರೆ ಲೋಕದಲ್ಲಿ ಕಂಡುಬರುವ ಎಲ್ಲಾ ಪ್ರಸಿದ್ಧ ಪದಗಳಲ್ಲೂ ತಪ್ಪು ಹುಡುಕಬಹುದು!
+• ೫ನೆಯ ಆಕ್ಷೇಪಕ್ಕೆ ಉತ್ತರ: ಅಸಂಬದ್ಧ ಅರ್ಥದಲ್ಲಿ ಯಾರೋ ಒಬ್ಬ ವ್ಯಕ್ತಿಯು (ಶಾಕಟಾಯನನಂತೆ) ಪದವನ್ನು ತುಂಡರಿಸಿ ವ್ಯುತ್ಪತ್ತಿ ಮಾಡಿದರೆ, ಅದು ಆ ವ್ಯಕ್ತಿಯ ದೋಷ — ಶಾಸ್ತ್ರದ ದೋಷವಲ್ಲ! (“ಸೈಷಾ ಪುರುಷಗರ್ಹಾ ನ ಶಾಸ್ತ್ರಗರ್ಹಾ.”)
+• ೬ನೆಯ ಆಕ್ಷೇಪಕ್ಕೆ ಉತ್ತರ: ಮೊದಲೇ ಹುಟ್ಟಿದ ವಸ್ತುಗಳಿಗೆ ಅವುಗಳ ಮುಂದಿನ ಕ್ರಿಯೆಯಿಂದಲೇ ಹೆಸರು ಬಂದಿರುವುದನ್ನು ಲೋಕದಲ್ಲಿ ಕಾಣುತ್ತೇವೆ — ಉದಾ: ‘ಬಿಲ್ವಾದ’ (ಬಿಲ್ವಫಲ ತಿನ್ನುವ ಹಕ್ಕಿ / ಮರಕುಟಿಕದಂತಹ ಉದಾಹರಣೆ), ‘ಲಂಬಚೂಡಕ’ (ಉದ್ದನೆ ಜುಟ್ಟುಳ್ಳವನು). ‘ಬಿಲ್ವ’ ಶಬ್ದವು ‘ಭರಣ’ (ಪೋಷಿಸುವುದು) ಅಥವಾ ‘ಭೇದನ’ (ಸೀಳುವುದು) ಧಾತುವಿನಿಂದ.`,
+
+  "1.15": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೫ — ಸರೂಪ್, ಪು. ೧೫–೧೬):
+
+ನಿರುಕ್ತದ ಮಹತ್ವ — “ವ್ಯಾಕರಣದ ಪೂರ್ಣತೆ”:
+ಈ ನಿರುಕ್ತಶಾಸ್ತ್ರವಿಲ್ಲದೆ ವೇದಮಂತ್ರಗಳ ನಿಖರ ಅರ್ಥವನ್ನು ತಿಳಿಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅರ್ಥ ತಿಳಿಯದವನಿಗೆ ಸ್ವರ ಮತ್ತು ವ್ಯಾಕರಣ ಸಂಸ್ಕಾರಗಳ ಸಂಪೂರ್ಣ ಪರಿಶೀಲನೆ ಅಸಾಧ್ಯ. ಆದ್ದರಿಂದ ಈ ವಿದ್ಯೆಯು ವ್ಯಾಕರಣದ ಪರಿಪೂರ್ಣತೆಯಾಗಿದೆ (“ವ್ಯಾಕರಣಸ್ಯ ಕಾರ್ತ್ಸ್ನ್ಯಮ್”) ಮತ್ತು ಸ್ವಂತ ಗುರಿಯನ್ನು ಸಾಧಿಸುವ ಸಾಧನವಾಗಿದೆ.
+
+ಕೌತ್ಸನ ವೇದಮಂತ್ರ-ಅನರ್ಥಕತ್ವ ವಾದ (ಪೂರ್ವಪಕ್ಷ — ೭ ಆಕ್ಷೇಪಗಳು):
+“ಮಂತ್ರಾರ್ಥ ತಿಳಿಯಲು ನಿರುಕ್ತವಿದ್ದರೆ ಅದು ನಿರರ್ಥಕ; ಏಕೆಂದರೆ ವೇದಮಂತ್ರಗಳಿಗೆ ಅರ್ಥವೇ ಇಲ್ಲ!” ಎಂದು ಕೌತ್ಸನು ವಾದಿಸಿ ಏಳು ಆಕ್ಷೇಪಗಳನ್ನು ಮುಂದಿಡುತ್ತಾನೆ:
+೧. ನಿಯತ ಪದಾನುಕ್ರಮ: ಮಂತ್ರಗಳಲ್ಲಿ ಪದಗಳೂ, ಅವುಗಳ ಕ್ರಮವೂ ಶಾಶ್ವತವಾಗಿ ನಿಗದಿತವಾಗಿರುತ್ತವೆ (ಅರ್ಥ ಮುಖ್ಯವಾಗಿದ್ದರೆ ಬೇರೆ ಪದ/ಕ್ರಮ ಬಳಸಬಹುದಿತ್ತು).
+೨. ಬ್ರಾಹ್ಮಣ ವಿಧಿಗಳ ಪುನರುಕ್ತಿ: ಯಜ್ಞಕ್ರಿಯೆಯ ವಿಧಾನವನ್ನು ಬ್ರಾಹ್ಮಣವೇ ಹೇಳುತ್ತದೆ — “ಉರು ಪ್ರಥಸ್ವ” (ಅಗಲವಾಗಿ ಹರಡು) ಎಂದಾಗ ಹರಡುತ್ತಾನೆ; “ಪ್ರೋಹಾಣಿ” (ಸುರಿಯುತ್ತೇನೆ) ಎಂದಾಗ ಸುರಿಯುತ್ತಾನೆ.
+೩. ಅಸಂಭವ ಅರ್ಥ: “ಓಷಧೇ ತ್ರಾಯಸ್ವೈನಮ್” (ಓ ಸಸ್ಯವೇ, ಇವನನ್ನು ರಕ್ಷಿಸು!), ಕೊಡಲಿಯಿಂದ ಕಡಿಯುತ್ತಲೇ “ಸ್ವಧಿತೇ ಮೈನಂ ಹಿಂಸೀಃ” (ಓ ಕೊಡಲಿಯೇ, ಇವನನ್ನು ಹಿಂಸಿಸಬೇಡ!) — ಇವು ಅಸಾಧ್ಯವಾದ ಮಾತುಗಳು.
+೪. ಪರಸ್ಪರ ವಿರುದ್ಧ ಅರ್ಥ: “ರುದ್ರನು ಒಬ್ಬನೇ, ಎರಡನೆಯವನಿಲ್ಲ” ಮತ್ತು “ಭೂಮಿಯ ಮೇಲೆ ಅಸಂಖ್ಯ ಸಾವಿರಾರು ರುದ್ರರಿದ್ದಾರೆ”; “ಹೇ ಇಂದ್ರ, ಶತ್ರುವೇ ಇಲ್ಲದವನಾಗಿ ಹುಟ್ಟಿದೆ” ಮತ್ತು “ಇಂದ್ರನು ನೂರು ಸೇನೆಗಳನ್ನು ಒಟ್ಟಿಗೇ ಜಯಿಸಿದನು”.
+೫. ತಿಳಿದವನಿಗೇ ಉಪದೇಶ: “ಉರಿಯುತ್ತಿರುವ ಅಗ್ನಿಗೆ ಸ್ತುತಿ ಹೇಳು” ಎಂದು ಈಗಾಗಲೇ ತಿಳಿದವನಿಗೆ ಮತ್ತೆ ಹೇಳಲಾಗುತ್ತದೆ.
+೬. ‘ಅದಿತಿ’ಯೇ ಎಲ್ಲವೂ: “ಅದಿತಿಯೇ ಸ್ವರ್ಗ, ಅದಿತಿಯೇ ಅಂತರಿಕ್ಷ…” ಎಂಬ ಅಸ್ಪಷ್ಟ ವ್ಯಾಪಕತೆ (ಇದನ್ನು ೪.೨೩ರಲ್ಲಿ ವಿವರಿಸಲಾಗುವುದು).
+೭. ಅಸ್ಪಷ್ಟ/ಅಪರಿಚಿತ ಪದಗಳು: ‘ಅಮ್ಯಕ್’, ‘ಯಾದೃಶ್ಮಿನ್’, ‘ಜಾರಯಾಯಿ’, ‘ಕಾಣುಕಾ’ ಮುಂತಾದವುಗಳ ಅರ್ಥವೇ ತಿಳಿಯುವುದಿಲ್ಲ.`,
+
+  "1.16": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೬ — ಸರೂಪ್, ಪು. ೧೬–೧೭):
+
+ಯಾಸ್ಕರ ಪ್ರತಿವಾದ — ವೇದಮಂತ್ರಗಳು ಸಾರ್ಥಕವೆಂಬ ಸಿದ್ಧಾಂತ:
+ಲೌಕಿಕ ಭಾಷೆಯ ಪದಗಳಂತೆಯೇ ವೇದಪದಗಳೂ ಇರುವುದರಿಂದ (“ಶಬ್ದಸಾಮಾನ್ಯಾತ್”) ಮಂತ್ರಗಳು ಅರ್ಥವತ್ತಾಗಿವೆ! ಇದಕ್ಕೆ ಬ್ರಾಹ್ಮಣಪ್ರಮಾಣವಿದೆ: “ಮಾಡುತ್ತಿರುವ ಕರ್ಮವನ್ನು ಋಕ್ಕು ಅಥವಾ ಯಜುಸ್ಸು ವರ್ಣಿಸಿದಾಗಲೇ ಆ ಯಜ್ಞವು ರೂಪಸಮೃದ್ಧವೂ ಯಶಸ್ವಿಯೂ ಆಗುತ್ತದೆ.” ಉದಾ: “ಕ್ರೀಳಂತೌ ಪುತ್ರೈರ್ನಪ್ತೃಭಿಃ” (ಮಕ್ಕಳು ಮೊಮ್ಮಕ್ಕಳೊಡನೆ ಆಡುತ್ತಾ — ಋ. ೧೦.೮೫.೪೨) — ಈ ಪದಗಳು ಲೌಕಿಕ ಸಂಸ್ಕೃತಕ್ಕೆ ಸಮಾನವಾಗಿವೆ.
+
+ಕೌತ್ಸನ ೭ ಆಕ್ಷೇಪಗಳಿಗೆ ಯಾಸ್ಕರ ೭ ಉತ್ತರಗಳು:
+೧. ನಿಯತ ಪದಾನುಕ್ರಮಕ್ಕೆ: ಲೌಕಿಕದಲ್ಲಿಯೂ ಇಂಥ ನಿಗದಿತ ಕ್ರಮವಿದೆ — ಉದಾ: ‘ಇಂದ್ರಾಗ್ನೀ’ (ಅಗ್ನೀಂದ್ರ ಎಂದು ಹೇಳುವುದಿಲ್ಲ), ‘ಪಿತಾಪುತ್ರೌ’ (ಪುತ್ರಪಿತರೌ ಎಂದು ಹೇಳುವುದಿಲ್ಲ).
+೨. ಬ್ರಾಹ್ಮಣ ವಿಧಿಗೆ: ಅದು ಈಗಾಗಲೇ ಹೇಳಿದ್ದರ ಪುನರುಕ್ತಿ (ಉದಿತಾನುವಾದ) ಮಾತ್ರ.
+೩. ಅಸಂಭವ ಅರ್ಥಕ್ಕೆ: ವೇದವಚನದ ಪ್ರಾಮಾಣ್ಯದಿಂದ ‘ಹಿಂಸಿಸಬಾರದು’ ಎಂಬ ಭಾವವನ್ನು ಅರಿತುಕೊಳ್ಳಬೇಕು (ಆಶಯವನ್ನು ತಿಳಿಯಬೇಕು).
+೪. ವಿರುದ್ಧ ಅರ್ಥಕ್ಕೆ: ಲೌಕಿಕದಲ್ಲಿಯೂ ಹೀಗೆಯೇ ಹೇಳುತ್ತೇವೆ — ಉದಾ: “ಈ ಬ್ರಾಹ್ಮಣನಿಗೆ ಪ್ರತಿಸ್ಪರ್ಧಿಯೇ ಇಲ್ಲ”, “ಈ ರಾಜನಿಗೆ ಶತ್ರುಗಳೇ ಇಲ್ಲ” (ಇವು ಪ್ರಶಂಸೆಯ/ಗೌರವದ ಮಾತುಗಳು).
+೫. ತಿಳಿದವನಿಗೇ ಉಪದೇಶಕ್ಕೆ: ನಮಸ್ಕಾರ ಮಾಡುವಾಗ ತನ್ನ ಹೆಸರನ್ನು ಈಗಾಗಲೇ ತಿಳಿದವನಿಗೆ ಹೇಳುತ್ತೇವೆ; ಅತಿಥಿಗೆ ಮಧುಪರ್ಕವನ್ನು ಘೋಷಿಸುತ್ತೇವೆ.
+೬. ‘ಅದಿತಿ ಸರ್ವಮ್’ಗೆ: ಲೌಕಿಕದಲ್ಲಿಯೂ “ಎಲ್ಲಾ ರಸಗಳೂ ನೀರಿನಲ್ಲಿ ಅಡಗಿವೆ” ಎಂದು ಹೇಳುವಂತೆ!
+೭. ಅಸ್ಪಷ್ಟ ಅರ್ಥಕ್ಕೆ (ಪ್ರಸಿದ್ಧ ಉಕ್ತಿ): “ನೈಷ ಸ್ಥಾಣೋರಪರಾಧೋ ಯದೇನಮಂಧೋ ನ ಪಶ್ಯತಿ | ಪುರುಷಾಪರಾಧಃ ಸ ಭವತಿ ||” — ಕಂಬವನ್ನು ಕುರುಡನು ನೋಡದಿದ್ದರೆ ಅದು ಕಂಬದ ತಪ್ಪಲ್ಲ, ಆ ಮನುಷ್ಯನ ತಪ್ಪು! ಹಳ್ಳಿಯವರಲ್ಲಿ ಸ್ವಲ್ಪ ವಿದ್ಯೆಯಿದ್ದವನೇ ದೊಡ್ಡವನಾದರೆ, ವೇದಪಾರಂಗತರ ನಡುವೆ ಅತಿ ಹೆಚ್ಚು ಜ್ಞಾನವಿರುವವನೇ ಪ್ರಶಂಸನೀಯನು.`,
+
+  "1.17": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೭ — ಸರೂಪ್, ಪು. ೧೭–೧೮):
+
+ಪದವಿಭಾಗ (ಪದಪಾಠ) ಮತ್ತು ಸಂಹಿತೆಯಲ್ಲಿ ನಿರುಕ್ತದ ಅವಶ್ಯಕತೆ:
+ನಿರುಕ್ತವಿಲ್ಲದೆ ಮಂತ್ರಗಳಲ್ಲಿ ಸರಿಯಾದ ಪದವಿಭಾಗ (ಪದಪಾಠ) ಸಾಧ್ಯವಿಲ್ಲ!
+• ಉದಾ ೧: “ಅವಸಾಯ ಪದ್ವತೇ ರುದ್ರ ಮೃಳ” (ಋ. ೧೦.೧೬೯.೧ — ಹೇ ರುದ್ರ, ದನಕರುಗಳಿಗೂ ಪ್ರಯಾಣದ ಬುತ್ತಿಗೂ ಕರುಣೆ ತೋರು). ಇಲ್ಲಿ ‘ಅವಸಾಯ’ ಎಂಬುದು ‘ಅವ್’ (ಚಲಿಸುವುದು) ಧಾತುವಿನಿಂದ ‘ಅಸ’ ಪ್ರತ್ಯಯ ಸೇರಿ ಆದ ನಾಮಪದ (ಅವಸ = ಬುತ್ತಿ/ಆಹಾರ). ಆದ್ದರಿಂದ ಇದನ್ನು ಪದಪಾಠದಲ್ಲಿ ಬೇರ್ಪಡಿಸುವುದಿಲ್ಲ (ಅವ+ಸಾಯ ಎಂದು ಒಡೆಯುವುದಿಲ್ಲ).
+• ಉದಾ ೨: “ಅವ ಸಾಯಾಶ್ವಾನ್” (ಋ. ೧.೧೦೪.೧ — ಕುದುರೆಗಳನ್ನು ಬಿಟ್ಟುಬಿಡು). ಇಲ್ಲಿ ‘ಅವ’ ಉಪಸರ್ಗದೊಡನೆ ‘ಸೋ’ (ಬಿಡುವುದು) ಧಾತುವಿದೆ; ಆದ್ದರಿಂದ ಪದಪಾಠದಲ್ಲಿ ‘ಅವ / ಸಾಯ’ ಎಂದು ಬೇರ್ಪಡಿಸುತ್ತಾರೆ!
+• ಉದಾ ೩: “ದೂತೋ ನಿರ್‌ಋತ್ಯಾ ಇದಮಾ ಜಗಾಮ” (ಋ. ೧೦.೧೬೫.೧) — ಇಲ್ಲಿ ‘ನಿರ್‌ಋತ್ಯಾಃ’ ಎಂಬುದು ಪಂಚಮೀ ಅಥವಾ ಷಷ್ಠೀ ವಿಭಕ್ತಿ (ವಿಸರ್ಗಾಂತ).
+• ಉದಾ ೪: “ಪರೋ ನಿರ್‌ಋತ್ಯಾ ಆ ಚಕ್ಷ್ವ” (ಋ. ೧೦.೧೬೪.೧) — ಇಲ್ಲಿ ‘ನಿರ್‌ಋತ್ಯೈ’ ಎಂಬುದು ಚತುರ್ಥೀ ವಿಭಕ್ತಿ (ಏಕಾರಾಂತ).
+
+ಮಹತ್ವದ ಸೂತ್ರ:
+• “ಪರಃ ಸನ್ನಿಕರ್ಷಃ ಸಂಹಿತಾ” — ವರ್ಣಗಳ ಅತಿ ಸಮೀಪದ ಸಂಧಿ-ಸಂಯೋಗವೇ ಸಂಹಿತಾ.
+• “ಪದಪ್ರಕೃತಿಃ ಸಂಹಿತಾ” — ಪದಗಳೇ (ಪದಪಾಠ) ಸಂಹಿತೆಗೆ ಮೂಲ.
+• “ಪದಪ್ರಕೃತೀನಿ ಸರ್ವಚರಣಾನಾಂ ಪಾರ್ಷದಾನಿ” — ಎಲ್ಲಾ ವೇದಶಾಖೆಗಳ ಪ್ರಾತಿಶಾಖ್ಯಗಳು (ಪಾರ್ಷದಗಳು) ಪದಗಳನ್ನೇ ಮೂಲವಾಗಿ ಹೊಂದಿವೆ.
+
+ದೇವತಾಲಿಂಗ ಜ್ಞಾನದಲ್ಲಿ ನಿರುಕ್ತ:
+ಯಜ್ಞಕಾರ್ಯಗಳಲ್ಲಿ ದೇವತೆಗಳ ಲಕ್ಷಣಗಳ ಬಗ್ಗೆ ಅನೇಕ ವಿಧಿಗಳಿವೆ. “ನಾವು ಕೇವಲ ಲಿಂಗಗಳಿಂದ (ಗುರುತುಗಳಿಂದ) ದೇವತೆಯನ್ನು ಗುರುತಿಸುತ್ತೇವೆ” ಎಂದರೆ ಅದು ಸಾಲದು:
+• ಅಗ್ನಿಗೆ ಸಂಬಂಧಿಸಿದ ಮಂತ್ರದಲ್ಲಿ ಇಂದ್ರ ಮತ್ತು ವಾಯುಗಳ ಲಿಂಗವಿದೆ: “ಇಂದ್ರಂ ನ ತ್ವಾ ಶವಸಾ ದೇವತಾ ವಾಯುಂ ಪೃಣಂತಿ” (ಋ. ೬.೪.೭).
+• ಮನ್ಯುವಿಗೆ ಸಂಬಂಧಿಸಿದ ಮಂತ್ರದಲ್ಲಿ ಅಗ್ನಿಯ ಲಿಂಗವಿದೆ: “ಅಗ್ನಿರಿವ ಮನ್ಯೋ ತ್ವಿಷಿತಃ ಸಹಸ್ವ” (ಋ. ೧೦.೮೪.೨). ‘ತ್ವಿಷಿತಃ’ = ಪ್ರಜ್ವಲಿತ (‘ತ್ವಿಷಿ’ = ಕಾಂತಿ).
+
+ಹಾಗೆಯೇ ಶ್ರುತಿಯಲ್ಲಿ ಜ್ಞಾನಪ್ರಶಂಸೆ ಮತ್ತು ಅಜ್ಞಾನನಿಂದೆಯೂ ಇದೆ (ಮುಂದಿನ ಖಂಡ ನೋಡಿ).`,
+
+  "1.18": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೮ — ಸರೂಪ್, ಪು. ೧೮–೧೯):
+
+ಜ್ಞಾನಪ್ರಶಂಸೆ ಮತ್ತು ಅಜ್ಞಾನನಿಂದೆ (ಸಂಹಿತೋಪನಿಷದ್ ಬ್ರಾಹ್ಮಣ ೩):
+
+ಮಂತ್ರ ೧:
+“ಸ್ಥಾಣುರಯಂ ಭಾರಹಾರಃ ಕಿಲಾಭೂದಧೀತ್ಯ ವೇದಂ ನ ವಿಜಾನಾತಿ ಯೋಽರ್ಥಮ್ |
+ಯೋಽರ್ಥಜ್ಞ ಇತ್ಸಕಲಂ ಭದ್ರಮಶ್ನುತೇ ನಾಕಮೇತಿ ಜ್ಞಾನವಿಧೂತಪಾಪ್ಮಾ ||”
+ಅರ್ಥ: “ವೇದವನ್ನು ಬಾಯಿಪಾಠ/ಅಧ್ಯಯನ ಮಾಡಿಯೂ ಅದರ ಅರ್ಥವನ್ನು ತಿಳಿಯದವನು, ಕೇವಲ ಭಾರ ಹೊರುವ ಮರದ ಕಂಬದಂತಾಗುತ್ತಾನೆ! ಆದರೆ ಅರ್ಥವನ್ನು ಬಲ್ಲವನೇ ಸಕಲ ಮಂಗಳಗಳನ್ನೂ ಪಡೆಯುತ್ತಾನೆ ಮತ್ತು ಜ್ಞಾನದಿಂದ ಪಾಪಗಳನ್ನು ತೊಳೆದುಕೊಂಡು ಸ್ವರ್ಗವನ್ನು (ನಾಕವನ್ನು) ಸೇರುತ್ತಾನೆ.”
+
+ಮಂತ್ರ ೨:
+“ಯದ್ ಗೃಹೀತಮವಿಜ್ಞಾತಂ ನಿಗದೇನೈವ ಶಬ್ದ್ಯತೇ |
+ಅನಗ್ನಾವಿವ ಶುಷ್ಕೈಧೋ ನ ತಜ್ಜ್ವಲತಿ ಕರ್ಹಿಚಿತ್ ||”
+ಅರ್ಥ: “ಅರ್ಥವನ್ನು ತಿಳಿಯದೆ ಕೇವಲ ಬಾಯಿಪಾಠದಿಂದ ಉಚ್ಚರಿಸುವ ವೇದಜ್ಞಾನವು, ಬೆಂಕಿಯಿಲ್ಲದ ಒಣಕಟ್ಟಿಗೆಯಂತೆ ಎಂದಿಗೂ ಪ್ರಜ್ವಲಿಸುವುದಿಲ್ಲ!”
+
+ವ್ಯುತ್ಪತ್ತಿ:
+• ‘ಸ್ಥಾಣು’ (ಕಂಬ/ಮರದ ಬೊಡ್ಡೆ): ‘ಸ್ಥಾ’ (ನಿಲ್ಲುವುದು) ಧಾತುವಿನಿಂದ.
+• ‘ಅರ್ಥ’: ‘ಋ’ (ಚಲಿಸುವುದು/ಹೋಗುವುದು) ಧಾತುವಿನಿಂದ; ಅಥವಾ ಚಲಿಸದಂತೆ ತಡೆಯುವುದರಿಂದ (‘ಅರಣಸ್ಥಃ’ — ಸರೂಪ್ ಟಿಪ್ಪಣಿ: ಇಲ್ಲಿ ದುರ್ಗಾಚಾರ್ಯರು ‘ಅರ್ಥ’ವನ್ನು ಧನವೆಂದೂ, ‘ಸ್ಥಾಣು’ವನ್ನು ಗಂಧದ ಮರ ಹೊರುವ ಕತ್ತೆಯೆಂದೂ ವಿವರಿಸಿದ್ದಾರೆ; ಆದರೆ ಈ ಪ್ರಕರಣದಲ್ಲಿ ‘ಅರ್ಥ’ ಎಂದರೆ ‘ಜ್ಞಾನ/ಮಂತ್ರಾರ್ಥ’ ಎಂಬುದೇ ಹೆಚ್ಚು ಸಮರ್ಪಕ).`,
+
+  "1.19": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೧೯ — ಸರೂಪ್, ಪು. ೧೯):
+
+ಅರ್ಥಜ್ಞನ ಪ್ರಶಂಸೆ (ಋಗ್ವೇದ ೧೦.೭೧.೪):
+“ಉತ ತ್ವಃ ಪಶ್ಯನ್ನ ದದರ್ಶ ವಾಚಮುತ ತ್ವಃ ಶೃಣ್ವನ್ನ ಶೃಣೋತ್ಯೇನಾಮ್ |
+ಉತೋ ತ್ವಸ್ಮೈ ತನ್ವಂ ವಿ ಸಸ್ರೇ ಜಾಯೇವ ಪತ್ಯ ಉಶತೀ ಸುವಾಸಾಃ ||”
+
+ಅರ್ಥ: “ಒಬ್ಬನು ನೋಡುತ್ತಿದ್ದರೂ ವೇದವಾಣಿಯನ್ನು ನೋಡುವುದಿಲ್ಲ; ಕೇಳುತ್ತಿದ್ದರೂ ಅದನ್ನು ಕೇಳುವುದಿಲ್ಲ! ಆದರೆ ಇನ್ನೊಬ್ಬನಿಗೆ, ಸುಂದರ ವಸ್ತ್ರ ತೊಟ್ಟು ಪ್ರೀತಿಯಿಂದ ಪತಿಯ ಬಳಿಗೆ ಬರುವ ಪತ್ನಿಯಂತೆ, ವಾಕ್‌ದೇವಿಯು ತನ್ನ ಶರೀರವನ್ನು (ಸ್ವರೂಪವನ್ನು/ಜ್ಞಾನವನ್ನು) ತಾನೇ ಅನಾವರಣಗೊಳಿಸುತ್ತಾಳೆ.”
+
+ಯಾಸ್ಕರ ವಿವರಣೆ:
+• ಮೊದಲ ಅರ್ಧವು (“ನೋಡುತ್ತಲೂ ನೋಡನು, ಕೇಳುತ್ತಲೂ ಕೇಳನು”) ಅರ್ಥ ತಿಳಿಯದ ಅಜ್ಞಾನಿಯನ್ನು ವರ್ಣಿಸುತ್ತದೆ.
+• ಉತ್ತರಾರ್ಧವು (“ಇನ್ನೊಬ್ಬನಿಗೆ ತನ್ನನ್ನು ತೆರೆದುಕೊಳ್ಳುತ್ತಾಳೆ”) ಅರ್ಥಜ್ಞನನ್ನು ಪ್ರಶಂಸಿಸುತ್ತದೆ. ಅತ್ಯುತ್ತಮ ಉಪಮೆಯ ಮೂಲಕ, ಸೂಕ್ತ ಕಾಲದಲ್ಲಿ ಒಳ್ಳೆಯ ವಸ್ತ್ರ ತೊಟ್ಟು ಪ್ರೀತಿಯಿಂದ ಪತಿಯೆದುರು ಪ್ರಕಟವಾಗುವ ಪತ್ನಿಯಂತೆ, ವೇದವಾಣಿಯು ಅರ್ಥವನ್ನು ತಿಳಿಯುವವನಿಗೆ ತನ್ನ ಅಂತರಂಗವನ್ನು ತೋರಿಸುತ್ತದೆ. [ಸರೂಪ್ ಆವರಣದಲ್ಲಿದ್ದ ‘ಋತುಕಾಲೇಷು ಸುವಾಸಾಃ ಕಲ್ಯಾಣವಾಸಾಃ ಕಾಮಯಮಾನಾ’ ಎಂಬ ವಾಕ್ಯವು ಸಂಕ್ಷಿಪ್ತ ಪಾಠ ಮತ್ತು ದುರ್ಗಭಾಷ್ಯದಲ್ಲಿ ಇಲ್ಲ.]
+
+ಈ ಇಡೀ ಖಂಡವನ್ನು ಪತಂಜಲಿ ಮಹರ್ಷಿಗಳು ಮಹಾಭಾಷ್ಯದಲ್ಲಿ (೧.೧.೧, ಪು. ೪) ಉಲ್ಲೇಖಿಸಿದ್ದಾರೆ.`,
+
+  "1.20": `ಅನುವಾದ ಮತ್ತು ವಿವರಣೆ (ನಿರುಕ್ತ ೧.೨೦ — ಸರೂಪ್, ಪು. ೧೯–೨೦):
+
+ವಾಕ್‌ಸಖ್ಯ (ಋಗ್ವೇದ ೧೦.೭೧.೫):
+“ಉತ ತ್ವಂ ಸಖ್ಯೇ ಸ್ಥಿರಪೀತಮಾಹುರ್ನೈನಂ ಹಿನ್ವಂತ್ಯಪಿ ವಾಜಿನೇಷು |
+ಅಧೇನ್ವಾ ಚರತಿ ಮಾಯಯೈಷ ವಾಚಂ ಶುಶ್ರುವಾಂ ಅಫಲಾಮಪುಷ್ಪಾಮ್ ||”
+ಅರ್ಥ: “ಒಬ್ಬನನ್ನು ವಾಕ್ಯದ (ವೇದದ) ಸ್ನೇಹದಲ್ಲಿ ಸ್ಥಿರವಾಗಿ ನೆಲೆಸಿದವನೆಂದು (ಅರ್ಥವನ್ನು ಚೆನ್ನಾಗಿ ಸೇವಿಸಿ ಆನಂದಿಸುವವನೆಂದು) ಹೇಳುತ್ತಾರೆ; ಅವನನ್ನು ಪ್ರಬಲ ವಾದ-ವಿವಾದಗಳಲ್ಲಿಯೂ ಯಾರೂ ಸೋಲಿಸಲಾರರು. ಆದರೆ ಅರ್ಥ ತಿಳಿಯದವನು ಬಂಜೆಯಾದ/ಹಾಲುಕೊಡದ ಹಸುವಿನ (ಮಾಯೆಯ) ಜೊತೆ ಅಲೆಯುತ್ತಾನೆ; ಅವನು ಕೇಳಿದ ವಾಣಿಯು ಹಣ್ಣೂ ಇಲ್ಲದ, ಹೂವೂ ಇಲ್ಲದ ವಾಣಿಯಾಗಿದೆ.”
+• ವಾಣಿಯ ಹೂವು-ಹಣ್ಣು ಎಂದರೆ ಅದರ ‘ಅರ್ಥ’; ಅಥವಾ ‘ಯಜ್ಞ ಮತ್ತು ದೇವತಾ ಜ್ಞಾನ’; ಅಥವಾ ‘ದೇವತಾ ಮತ್ತು ಅಧ್ಯಾತ್ಮ ಜ್ಞಾನ’.
+
+ಋಷಿಗಳು ಮತ್ತು ನಿಘಂಟು-ವೇದಾಂಗಗಳ ಸಂಕಲನ (ಪ್ರಸಿದ್ಧ ವಾಕ್ಯ):
+“ಸಾಕ್ಷಾತ್ಕೃತಧರ್ಮಾಣ ಋಷಯೋ ಬಭೂವುಃ | ತೇಽವರೇಭ್ಯೋಽಸಾಕ್ಷಾತ್ಕೃತಧರ್ಮಭ್ಯ ಉಪದೇಶೇನ ಮಂತ್ರಾನ್ಸಂಪ್ರಾದುಃ | ಉಪದೇಶಾಯ ಗ್ಲಾಯಂತೋಽವರೇ ಬಿಲ್ಮಗ್ರಹಣಾಯೇಮಂ ಗ್ರಂಥಂ ಸಮಾಮ್ನಾಸಿಷುಃ | ವೇದಂ ಚ ವೇದಾಂಗಾನಿ ಚ ||”
+ಅರ್ಥ: “ಪ್ರಾಚೀನ ಋಷಿಗಳು ಧರ್ಮವನ್ನು ಪ್ರತ್ಯಕ್ಷವಾಗಿ ಸಾಕ್ಷಾತ್ಕರಿಸಿಕೊಂಡವರಾಗಿದ್ದರು. ಅವರು, ಅಂತಹ ಸಾಕ್ಷಾತ್ಕಾರವಿಲ್ಲದ ಮುಂದಿನ ಪೀಳಿಗೆಯವರಿಗೆ ಉಪದೇಶದ ಮೂಲಕ ಮಂತ್ರಗಳನ್ನು ನೀಡಿದರು. ಮೌಖಿಕ ಉಪದೇಶದಿಂದ ಗ್ರಹಿಸುವ ಶಕ್ತಿಯು ಕ್ಷೀಣಿಸಿದ ಮುಂದಿನ ಪೀಳಿಗೆಯವರು, ಅರ್ಥವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ತಿಳಿದುಕೊಳ್ಳುವುದಕ್ಕಾಗಿ (‘ಬಿಲ್ಮಗ್ರಹಣಾಯ’ — ಬಿಲ್ಮ = ವಿಭಾಗ ಅಥವಾ ಪ್ರಕಾಶ) ಈ ನಿಘಂಟು ಗ್ರಂಥವನ್ನೂ, ವೇದವನ್ನೂ, ವೇದಾಂಗಗಳನ್ನೂ ಸಂಕಲಿಸಿದರು.”
+
+ನಿಘಂಟುವಿನ ರಚನೆ ಮತ್ತು ದೈವತ ವಿಭಾಗ:
+“ಇಷ್ಟು ಧಾತುಗಳು ಸಮಾನ ಅರ್ಥದವು (‘ಧಾತು’ = ‘ಧಾ’ ಧಾತುವಿನಿಂದ). ಇಷ್ಟು ಪದಗಳು ಈ ವಸ್ತುವಿನ ಪರ್ಯಾಯವಾಚಿಗಳು. ಈ ಪದವು ಇಷ್ಟು ಅರ್ಥಗಳಿಗೆ ಸಮಾನರೂಪಿ (homonym). ಇದು ದೇವತೆಗಳ ಪ್ರಾಸಂಗಿಕ (ನೈಘಂಟುಕ) ಹೆಸರು; ಇದು ಪ್ರಧಾನ ಹೆಸರು.” ಬೇರೊಂದು ದೇವತೆಗೆ ಸಲ್ಲುವ ಮಂತ್ರದಲ್ಲಿ ಬರುವ ದೇವತಾನಾಮವನ್ನು ‘ನೈಘಂಟುಕ’ (ಪ್ರಾಸಂಗಿಕ) ಎನ್ನುತ್ತಾರೆ:
+• “ಅಶ್ವಂ ನ ತ್ವಾ ವಾರವಂತಮ್” (ಋ. ೧.೨೭.೧ — ಉದ್ದ ಕೂದಲುಳ್ಳ ಕುದುರೆಯಂತೆ) — ‘ಬಾಲ’ (ಕೂದಲು) ನೊಣಗಳನ್ನು (‘ದಂಶ’ — ‘ದಂಶ್’ = ಕಚ್ಚುವುದು) ಓಡಿಸಲು.
+• “ಮೃಗೋ ನ ಭೀಮಃ ಕುಚರೋ ಗಿರಿಷ್ಠಾಃ” (ಋ. ೧.೧೫೪.೨) — ‘ಮೃಗ’ (‘ಮೃಜ್’ = ಚಲಿಸುವುದು), ‘ಭೀಮ’ (ಎಲ್ಲರೂ ಭಯಪಡುವವನು; ‘ಭೀಷ್ಮ’ವೂ ಅದೇ ಧಾತುವಿನಿಂದ), ‘ಕುಚರ’ (ವಕ್ರವಾಗಿ ನಡೆಯುವವನು; ದೇವತೆಯ ವಿಶೇಷಣವಾದರೆ ‘ಎಲ್ಲಿಗೆ ಹೋಗುವುದಿಲ್ಲ?’), ‘ಗಿರಿಷ್ಠಾಃ’ (ಬೆಟ್ಟದಲ್ಲಿ ಅಥವಾ ಮೇಘದಲ್ಲಿ ವಾಸಿಸುವವನು). ‘ಗಿರಿ’ = ಎತ್ತರವಾದದ್ದು; ‘ಪರ್ವತ’ = ಗಂಟುಗಳು (‘ಪರ್ವ’) ಉಳ್ಳದ್ದು; ‘ಪರ್ವ’ = ‘ಪೃ’ (ತುಂಬುವುದು) ಅಥವಾ ‘ಪ್ರೀ’ (ಪ್ರೀಣನ) ಧಾತುವಿನಿಂದ (ಅರ್ಧಮಾಸ ಪರ್ವದಲ್ಲಿ ದೇವರನ್ನು ಪ್ರೀಣನ ಮಾಡುವುದರಿಂದ; ಬೆಟ್ಟದ ಶಿಲಾಸ್ತರಗಳಿಗೂ ಅದೇ ಹೋಲಿಕೆ).
+
+ಪ್ರಧಾನವಾಗಿ ಸ್ತುತಿಸಲ್ಪಡುವ ದೇವತೆಗಳ ನಾಮಗಳಿರುವ ವಿಭಾಗವು ‘ದೈವತ’ — ಇದನ್ನು ಮುಂದೆ (ಅಧ್ಯಾಯ ೭ರಿಂದ) ವಿವರಿಸಲಾಗುವುದು; ಈಗ (ಅಧ್ಯಾಯ ೨ರಿಂದ) ಸಮಾನಾರ್ಥಕ (ನೈಘಂಟುಕ) ಮತ್ತು ಅನೇಕಾರ್ಥಕ (ನೈಗಮ) ಪದಗಳನ್ನು ವಿವರಿಸಲಾಗುವುದು.
+
+[ಮುದ್ರಿತ ಪುಟ ೪೩ರ ಖಂಡಾನುಕ್ರಮಣಿ: ೨೦ ಖಂಡಗಳ ಆದಿಪದಗಳ ಪಟ್ಟಿ — ಸಮಾಮ್ನಾಯಃ, ತತ್ರ ಚತುಷ್ಟ್ವಮ್, ಅತೋಽನ್ಯೇ, ಅಥ ನಿಪಾತಾಃ ... ವಿಂಶತಿಃ.]
+ಇಲ್ಲಿ ನಿರುಕ್ತದ ಪೂರ್ವಷಟ್ಕದ ಪ್ರಥಮ ಅಧ್ಯಾಯವು ಸಮಾಪ್ತವಾಗುತ್ತದೆ.`
+};
+
+if (typeof window !== 'undefined') {
+  window.NIRUKTA_PREFACE_KN = NIRUKTA_PREFACE_KN;
+  window.NIRUKTA_KN = NIRUKTA_KN;
+}
+</script>
+<script>
+const UI_STRINGS = {
+  brandName:        { kn: 'ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ', en: 'Nirukta · Tatva Jalam' },
+  brandCrumb:       { kn: 'ಯಾಸ್ಕಮುನಿ', en: 'Yāska' },
+  navChapters:      { kn: 'ಅಧ್ಯಾಯಗಳು', en: 'Chapters' },
+  navBrowse:        { kn: 'ಸೂಚಿ', en: 'Browse' },
+  navFocus:         { kn: 'ವಿವರಣೆ', en: 'Focus' },
+  navMap:           { kn: 'ನಕ್ಷೆ', en: 'Map' },
+  searchPlaceholder:{ kn: 'ಪ್ರಸ್ತಾವನೆ, ಖಂಡಗಳು, ಪರಿಕಲ್ಪನೆ ಅಥವಾ ಸಂಸ್ಕೃತ ಪದ ಹುಡುಕಿ…', en: 'Search preface, sections, concepts…' },
+  prefaceTab:       { kn: 'ಪ್ರಸ್ತಾವನೆ', en: 'Preface' },
+  allConceptsTab:   { kn: 'ಎಲ್ಲ', en: 'All' },
+  plannedHint:      { kn: 'ಅಧ್ಯಾಯ ೨–೧೨: ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.', en: 'Chapters 2–12 planned next.' },
+  jumpToSection:    { kn: 'ಖಂಡಕ್ಕೆ ಹೋಗಿ:', en: 'Jump to section:' },
+  selectOption:     { kn: '-- ಆರಿಸಿ --', en: '-- Select --' },
+  onlyMula:         { kn: 'ಮೂಲ ಮಾತ್ರ', en: 'Mūla Only' },
+  mulaAndMeaning:   { kn: 'ಮೂಲ + ಕನ್ನಡ ಅರ್ಥ', en: 'Mūla + Meaning' },
+  showMeaning:      { kn: 'ಕನ್ನಡ ಅನುವಾದ ತೋರಿಸಿ ▾', en: 'Show translation ▾' },
+  hideMeaning:      { kn: 'ಕನ್ನಡ ಅನುವಾದ ಮುಚ್ಚಿ ▴', en: 'Hide translation ▴' },
+  outgoing:         { kn: 'ಹೊರಹೋಗುವ ಸಂಬಂಧಗಳು', en: 'Outgoing Relations' },
+  incoming:         { kn: 'ಒಳಬರುವ ಸಂಬಂಧಗಳು', en: 'Incoming Relations' },
+  highlightLabel:   { kn: 'ಮುಖ್ಯಾಂಶ', en: 'Key Point' },
+  relatedSections:  { kn: 'ಸಂಬಂಧಿತ ಖಂಡಗಳು:', en: 'Sections:' },
+  noMatch:          { kn: 'ಯಾವುದೇ ಹೊಂದಾಣಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ.', en: 'No matching items found.' },
+  openFocus:        { kn: 'ಪೂರ್ಣ ವಿವರಣೆ ತೆರೆಯಿರಿ →', en: 'Open Focus →' },
+  mapFilterLabel:   { kn: 'ವರ್ಗ:', en: 'Tier:' },
+  allTiers:         { kn: 'ಎಲ್ಲಾ ವರ್ಗಗಳು', en: 'All Tiers' },
+  mapHint:          { kn: 'ಎಳೆಯಲು ಡ್ರ್ಯಾಗ್ · ಜೂಮ್: ಸ್ಕ್ರೋಲ್ · ವಿವರ: ಕ್ಲಿಕ್', en: 'Drag to pan · Scroll to zoom · Click node' },
+  'is-a':           { kn: 'ಪ್ರಕಾರ', en: 'IS-A' },
+  'includes':       { kn: 'ಒಳಗೊಂಡಿದೆ', en: 'INCLUDES' },
+  'leads-to':       { kn: '→ ಫಲ/ಮೂಲ', en: 'LEADS-TO' },
+  'opposite-of':    { kn: 'ವಿರೋಧೀ', en: 'OPPOSITE-OF' },
+  'antidote-to':    { kn: 'ಪ್ರತಿಕಾರ', en: 'ANTIDOTE-TO' },
+  'arises-from':    { kn: 'ಉದ್ಭವಿಸುತ್ತದೆ', en: 'ARISES-FROM' },
+  'predicates-on':  { kn: 'ವಿಷಯೀಕರಿಸುತ್ತದೆ', en: 'PREDICATES-ON' },
+  'grounded-in':    { kn: 'ಪ್ರತಿಷ್ಠಿತ', en: 'GROUNDED-IN' },
+};
+
+const KN_DIGITS = '೦೧೨೩೪೫೬೭೮೯';
+function knNum(s) { return String(s).replace(/[0-9]/g, d => KN_DIGITS[d]); }
+
+const state = {
+  lang: 'kn',
+  mulaScript: 'kn',      // 'kn' (default) | 'dev'
+  view: 'chapters',      // 'chapters' (default) | 'browse' | 'focus' | 'map'
+  chapterSel: 0,         // 0 = Preface, 1 = Ch 1, -1 = All Concepts
+  focusId: 'nirukta',
+  showAllMeaning: true,
+  query: '',
+  mapTierSel: 'all',
+  mapSelectedId: null,
+};
+
+function UI(key) {
+  const row = UI_STRINGS[key];
+  return row ? (row[state.lang] || row.kn) : key;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function highlightText(s, q) {
+  const str = String(s == null ? '' : s);
+  if (!q) return escapeHtml(str);
+  const idx = str.toLowerCase().indexOf(q.toLowerCase());
+  if (idx < 0) return escapeHtml(str);
+  return escapeHtml(str.slice(0, idx))
+    + '<span class="hl">' + escapeHtml(str.slice(idx, idx + q.length)) + '</span>'
+    + escapeHtml(str.slice(idx + q.length));
+}
+
+/* Devanāgarī → Kannada transliteration (adapted from Bhagavadgita viewer-src.html,
+   with avagraha ऽ → ಽ and Vedic accent mark handling added). */
+function devToKn(str) {
+  const V = {
+    '\u0905':'ಅ','\u0906':'ಆ','\u0907':'ಇ','\u0908':'ಈ',
+    '\u0909':'ಉ','\u090A':'ಊ','\u090B':'ಋ','\u0960':'ೠ',
+    '\u090C':'ಌ','\u0961':'ೡ','\u090F':'ಏ','\u0910':'ಐ',
+    '\u0913':'ಓ','\u0914':'ಔ',
+  };
+  const M = {
+    '\u093E':'ಾ','\u093F':'ಿ','\u0940':'ೀ','\u0941':'ು','\u0942':'ೂ',
+    '\u0943':'ೃ','\u0944':'ೄ','\u0947':'ೇ','\u0948':'ೈ',
+    '\u094B':'ೋ','\u094C':'ೌ','\u094D':'್',
+    '\u0902':'ಂ','\u0903':'ಃ','\u0901':'ಁ','\u0900':'ಀ',
+  };
+  const C = {
+    '\u0915':'ಕ','\u0916':'ಖ','\u0917':'ಗ','\u0918':'ಘ','\u0919':'ಙ',
+    '\u091A':'ಚ','\u091B':'ಛ','\u091C':'ಜ','\u091D':'ಝ','\u091E':'ಞ',
+    '\u091F':'ಟ','\u0920':'ಠ','\u0921':'ಡ','\u0922':'ಢ','\u0923':'ಣ',
+    '\u0924':'ತ','\u0925':'ಥ','\u0926':'ದ','\u0927':'ಧ','\u0928':'ನ',
+    '\u092A':'ಪ','\u092B':'ಫ','\u092C':'ಬ','\u092D':'ಭ','\u092E':'ಮ',
+    '\u092F':'ಯ','\u0930':'ರ','\u0932':'ಲ','\u0935':'ವ',
+    '\u0936':'ಶ','\u0937':'ಷ','\u0938':'ಸ','\u0939':'ಹ',
+    '\u0933':'ಳ','\u0929':'ನ','\u0931':'ರ','\u0934':'ಳ',
+  };
+  const S = {
+    '\u093D':'ಽ', /* अवग्रह → ಽ */
+    '\u0950':'ಓಂ',
+    '\u0964':'।','\u0965':'॥',
+    '\u0966':'೦','\u0967':'೧','\u0968':'೨','\u0969':'೩',
+    '\u096A':'೪','\u096B':'೫','\u096C':'೬','\u096D':'೭',
+    '\u096E':'೮','\u096F':'೯',
+    '\u0951':'','\u0952':'', /* strip stray Vedic udātta/anudātta if present */
+  };
+  const combined = Object.assign({}, V, M, C, S);
+  let res = Array.from(String(str || '')).map(ch => (ch in combined ? combined[ch] : ch)).join('');
+  // Normalize homorganic nasal clusters to anusvāra for idiomatic Kannada reading
+  res = res.replace(/ಙ್(?=[ಕಖಗಘ])/g, 'ಂ');
+  res = res.replace(/ಞ್(?=[ಚಛಜಝ])/g, 'ಂ');
+  res = res.replace(/ಣ್(?=[ಟಠಡಢ])/g, 'ಂ');
+  res = res.replace(/ನ್(?=[ತಥದಧ])/g, 'ಂ');
+  res = res.replace(/ಮ್(?=[ಪಫಬಭ])/g, 'ಂ');
+  return res;
+}
+
+function renderSanskrit(devText) {
+  return state.mulaScript === 'dev' ? devText : devToKn(devText);
+}
+
+const NODE_BY_ID = Object.fromEntries(NODES.map(n => [n.id, n]));
+const TIER_BY_ID = Object.fromEntries(TIERS.map(t => [t.id, t]));
+const ADJ = {};
+NODES.forEach(n => { ADJ[n.id] = { out: [], in: [] }; });
+EDGES.forEach(e => {
+  if (!ADJ[e.source] || !ADJ[e.target]) return;
+  ADJ[e.source].out.push(e);
+  ADJ[e.target].in.push(e);
+});
+
+const NODES_BY_SECTION = {};
+NODES.forEach(n => {
+  (n.sections || []).forEach(sec => {
+    if (!NODES_BY_SECTION[sec]) NODES_BY_SECTION[sec] = [];
+    NODES_BY_SECTION[sec].push(n);
+  });
+});
+
+function setScript(s) {
+  state.mulaScript = s;
+  document.body.classList.toggle('script-kn', s === 'kn');
+  document.body.classList.toggle('script-dev', s === 'dev');
+  document.querySelectorAll('#script-tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.script === s);
+  });
+  render();
+}
+
+function setView(v, id, chSel, sectionToScroll) {
+  state.view = v;
+  if (id) {
+    state.focusId = id;
+    state.mapSelectedId = id;
+  }
+  if (chSel !== undefined && chSel !== null) {
+    state.chapterSel = chSel;
+  }
+  document.querySelectorAll('#view-tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.view === v);
+  });
+  document.getElementById('view-chapters').hidden = v !== 'chapters';
+  document.getElementById('view-browse').hidden   = v !== 'browse';
+  document.getElementById('view-focus').hidden    = v !== 'focus';
+  document.getElementById('view-map').hidden      = v !== 'map';
+  document.getElementById('search-bar').hidden    = (v === 'map' || v === 'focus');
+
+  if (v === 'chapters') {
+    if (sectionToScroll) location.replace('#section:' + sectionToScroll);
+    else location.replace(state.chapterSel === 0 ? '#chapters:preface' : state.chapterSel === 1 ? '#chapters:1' : '#chapters:all');
+  } else if (v === 'focus') {
+    location.replace('#focus:' + state.focusId);
+  } else {
+    location.replace('#' + v);
+  }
+
+  render();
+
+  if (sectionToScroll) {
+    setTimeout(() => {
+      const card = document.getElementById('card-' + sectionToScroll);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'), 1600);
+      }
+    }, 60);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+function jumpToSection(secKey) {
+  state.query = '';
+  const qEl = document.getElementById('q');
+  if (qEl) qEl.value = '';
+  setView('chapters', null, 1, secKey);
+}
+
+/* ============ CHAPTERS & PREFACE ============ */
+function renderChapters() {
+  const root = document.getElementById('view-chapters');
+  const q = state.query.trim().toLowerCase();
+  const sel = state.chapterSel;
+
+  const plannedBtns = CHAPTER_META.filter(m => m.status === 'planned').map(m =>
+    `<button class="ch-btn planned" disabled title="${escapeHtml(m.kn + ' — ಮುಂದಿನ ಹಂತದಲ್ಲಿ')}">${knNum(m.ch)}</button>`
+  ).join('');
+
+  const btnRow = `
+    <button class="ch-btn${sel === 0 ? ' active' : ''}" onclick="setView('chapters', null, 0)">${UI('prefaceTab')}</button>
+    <button class="ch-btn${sel === 1 ? ' active' : ''}" onclick="setView('chapters', null, 1)">${knNum(1)}</button>
+    <button class="ch-btn${sel === -1 ? ' active' : ''}" onclick="setView('chapters', null, -1)">${UI('allConceptsTab')}</button>
+    ${plannedBtns}
+    <div class="ch-planned-note">${UI('plannedHint')}</div>
+  `;
+
+  if (sel === 0) {
+    // Preface view
+    const items = (typeof NIRUKTA_PREFACE_KN !== 'undefined' ? NIRUKTA_PREFACE_KN : []).filter(p => {
+      if (!q) return true;
+      return (p.title + ' ' + p.body + ' ' + p.meta + ' ' + p.sourceRef).toLowerCase().includes(q);
+    });
+    const cardsHtml = items.length ? items.map(p => `
+      <article class="pref-card" id="pref-${p.id}">
+        <span class="pref-badge">${escapeHtml(p.badge)}</span>
+        <h2>${highlightText(p.title, q)}</h2>
+        <div class="pref-meta">${escapeHtml(p.meta)} · ${escapeHtml(p.sourceRef)}</div>
+        <div class="pref-body">${highlightText(p.body, q)}</div>
+      </article>
+    `).join('') : `<div class="empty-msg">${UI('noMatch')}</div>`;
+
+    root.innerHTML = `
+      <div class="ch-grid">${btnRow}</div>
+      <div class="ch-list-wrap">
+        <div class="ch-hd">ಪ್ರಸ್ತಾವನೆ — ನಿಘಂಟು ಮತ್ತು ನಿರುಕ್ತ</div>
+        <div class="ch-sub">ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರ ವಿಮರ್ಶಾತ್ಮಕ ಆವೃತ್ತಿಯ ಪ್ರಸ್ತಾವನೆಗಳು (ಆಕ್ಸ್‌ಫರ್ಡ್ ೧೯೨೦ &amp; ಲಾಹೋರ್ ೧೯೨೬) — ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ಪರಿಚಯ.</div>
+        <div class="ch-nav-row">
+          <span></span>
+          <button class="ch-nav-btn primary" onclick="setView('chapters', null, 1)">ಮುಂದೆ: ಅಧ್ಯಾಯ ೧ (ಪ್ರಥಮೋಽಧ್ಯಾಯಃ) →</button>
+        </div>
+        ${cardsHtml}
+        <div class="ch-nav-row">
+          <button class="ch-nav-btn" onclick="setView('browse')">ಪರಿಕಲ್ಪನೆಗಳ ಸೂಚಿ ನೋಡಿ</button>
+          <button class="ch-nav-btn primary" onclick="setView('chapters', null, 1)">ಮುಂದೆ: ಅಧ್ಯಾಯ ೧ (ಪ್ರಥಮೋಽಧ್ಯಾಯಃ) →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (sel === -1) {
+    // All concepts index
+    const sorted = NODES.slice().sort((a, b) => {
+      return (TIER_INDEX[a.tier] || 0) - (TIER_INDEX[b.tier] || 0) || a.kn.localeCompare(b.kn);
+    }).filter(n => {
+      if (!q) return true;
+      return (n.kn + ' ' + n.dev + ' ' + n.en + ' ' + (n.title.kn || '') + ' ' + (n.note.kn || '')).toLowerCase().includes(q);
+    });
+    const rows = sorted.map(n => `
+      <div class="ch-concept-row">
+        <span class="ch-concept-label" onclick="setView('focus', '${n.id}')">${highlightText(n.kn, q)}</span>
+        <span class="ch-verses">${escapeHtml(n.refs || '')}</span>
+      </div>
+    `).join('');
+    root.innerHTML = `
+      <div class="ch-grid">${btnRow}</div>
+      <div class="ch-list-wrap">
+        <div class="ch-hd">ಎಲ್ಲಾ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(sorted.length)})</div>
+        <div class="ch-sub">ಪ್ರಸ್ತಾವನೆ ಮತ್ತು ಪ್ರಥಮ ಅಧ್ಯಾಯದ ಪರಿಕಲ್ಪನೆಗಳು ಹಾಗೂ ಆಚಾರ್ಯರು.</div>
+        ${rows || `<div class="empty-msg">${UI('noMatch')}</div>`}
+      </div>
+    `;
+    return;
+  }
+
+  // Chapter 1 view
+  const sectionKeys = Object.keys(NIRUKTA_MULA).sort((a, b) => {
+    return parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10);
+  });
+
+  const filteredKeys = sectionKeys.filter(key => {
+    if (!q) return true;
+    const m = NIRUKTA_MULA[key];
+    const kn = (typeof NIRUKTA_KN !== 'undefined' && NIRUKTA_KN[key]) || '';
+    const knMula = devToKn(m.dev);
+    const haystack = [key, knNum(key), m.title.kn, m.title.en, m.dev, knMula, kn].join(' ').toLowerCase();
+    return haystack.includes(q);
+  });
+
+  const showAll = state.showAllMeaning;
+  const dropdownOpts = sectionKeys.map(k =>
+    `<option value="${k}">ಖಂಡ ${knNum(k)} — ${escapeHtml(NIRUKTA_MULA[k].title.kn.slice(0, 32))}</option>`
+  ).join('');
+
+  const sectionCards = filteredKeys.map(key => {
+    const m = NIRUKTA_MULA[key];
+    const meaning = (typeof NIRUKTA_KN !== 'undefined' && NIRUKTA_KN[key]) || '';
+    const mulaText = renderSanskrit(m.dev);
+    const chips = (NODES_BY_SECTION[key] || []).map(n =>
+      `<span class="sl-concept-chip" onclick="setView('focus', '${n.id}')">${escapeHtml(n.kn)}</span>`
+    ).join('');
+
+    return `
+      <article class="sl-card" id="card-${key}">
+        <div class="sl-head">
+          <span class="sl-ref">ನಿರುಕ್ತ ${knNum(key)}</span>
+          <span class="sl-pages">ಮೂಲ ಪು. ${escapeHtml(devToKn(m.bookPages))} · ಸರೂಪ್ ಅನುವಾದ ಪು. ${escapeHtml(knNum(m.sarupTransPage))}</span>
+        </div>
+        <div class="sl-topic">${highlightText(m.title.kn, q)}</div>
+        <div class="sl-verse">${highlightText(mulaText, q)}</div>
+        ${meaning ? `
+          <button class="sl-toggle-btn" id="btn-${key}" onclick="toggleSectionMeaning('${key}')">${showAll ? UI('hideMeaning') : UI('showMeaning')}</button>
+          <div class="sl-meaning${showAll ? '' : ' collapsed'}" id="meaning-${key}">${highlightText(meaning, q)}</div>
+        ` : ''}
+        ${chips ? `<div class="sl-concepts">${chips}</div>` : ''}
+      </article>
+    `;
+  }).join('');
+
+  const chConcepts = NODES.filter(n => (n.sections || []).some(s => s.startsWith('1.')));
+  const conceptListHtml = !q ? `
+    <div class="ch-section-hd">ಪ್ರಥಮ ಅಧ್ಯಾಯದ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(chConcepts.length)})</div>
+    ${chConcepts.map(n => `
+      <div class="ch-concept-row">
+        <span class="ch-concept-label" onclick="setView('focus', '${n.id}')">${escapeHtml(n.kn)}</span>
+        <span class="ch-verses">${escapeHtml(n.refs)}</span>
+      </div>
+    `).join('')}
+  ` : '';
+
+  root.innerHTML = `
+    <div class="ch-grid">${btnRow}</div>
+    <div class="ch-list-wrap">
+      <div class="ch-nav-row" style="margin-top:4px">
+        <button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆ</button>
+        <button class="ch-nav-btn" onclick="setView('map')">ಪರಿಕಲ್ಪನಾ ನಕ್ಷೆ ನೋಡಿ →</button>
+      </div>
+      <div class="ch-hd">ಅಧ್ಯಾಯ ೧ — ಪ್ರಥಮೋಽಧ್ಯಾಯಃ</div>
+      <div class="ch-sub">ಚತುರ್ವಿಧ ಪದಜಾತ, ಷಡ್ಭಾವವಿಕಾರ, ಉಪಸರ್ಗ–ನಿಪಾತಗಳು, ನಾಮಾಖ್ಯಾತಜತ್ವ ವಾದ, ಕೌತ್ಸನ ಆಕ್ಷೇಪ ಮತ್ತು ನಿರುಕ್ತದ ಮಹತ್ವ (ಖಂಡ ೧.೧–೧.೨೦).</div>
+
+      <div class="ch-controls">
+        <div class="ch-select-wrap">
+          <span>${UI('jumpToSection')}</span>
+          <select class="sh-dropdown" onchange="if(this.value){const el=document.getElementById('card-'+this.value); if(el){el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1500);} this.value='';}">
+            <option value="">${UI('selectOption')}</option>
+            ${dropdownOpts}
+          </select>
+        </div>
+        <div class="ch-toggle-group">
+          <button class="ch-toggle-btn${!showAll ? ' active' : ''}" id="global-only-mula" onclick="setGlobalMeaning(false)">${UI('onlyMula')}</button>
+          <button class="ch-toggle-btn${showAll ? ' active' : ''}" id="global-show-all" onclick="setGlobalMeaning(true)">${UI('mulaAndMeaning')}</button>
+        </div>
+      </div>
+
+      <div class="ch-section-hd" style="border-top:0;padding-top:0;margin-top:4px">ಖಂಡಗಳು (${knNum(filteredKeys.length)} / ${knNum(sectionKeys.length)})</div>
+      ${sectionCards || `<div class="empty-msg">${UI('noMatch')}</div>`}
+      ${conceptListHtml}
+      <div class="ch-nav-row" style="margin-top:20px">
+        <button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆಗೆ ಹಿಂತಿರುಗಿ</button>
+        <span style="font-size:12px;color:var(--ink-fade)">ಅಧ್ಯಾಯ ೨ ಮುಂದಿನ ಹಂತದಲ್ಲಿ</span>
+      </div>
+    </div>
+  `;
+}
+
+window.toggleSectionMeaning = function(key) {
+  const el = document.getElementById('meaning-' + key);
+  const btn = document.getElementById('btn-' + key);
+  if (el && btn) {
+    const collapsed = el.classList.toggle('collapsed');
+    btn.textContent = collapsed ? UI('showMeaning') : UI('hideMeaning');
+  }
+};
+
+window.setGlobalMeaning = function(show) {
+  state.showAllMeaning = show;
+  const bOnly = document.getElementById('global-only-mula');
+  const bAll  = document.getElementById('global-show-all');
+  if (bOnly) bOnly.classList.toggle('active', !show);
+  if (bAll)  bAll.classList.toggle('active', show);
+  document.querySelectorAll('.sl-meaning').forEach(el => {
+    el.classList.toggle('collapsed', !show);
+  });
+  document.querySelectorAll('.sl-toggle-btn').forEach(btn => {
+    btn.textContent = show ? UI('hideMeaning') : UI('showMeaning');
+  });
+};
+
+/* ============ BROWSE ============ */
+function renderBrowse() {
+  const root = document.getElementById('view-browse');
+  const q = state.query.trim().toLowerCase();
+  let html = '';
+  let total = 0;
+
+  TIERS.forEach(tier => {
+    const members = NODES.filter(n => n.tier === tier.id).filter(n => {
+      if (!q) return true;
+      const hay = [n.kn, n.dev, n.en, n.title.kn, n.note.kn, n.refs, tier.kn, tier.gloss.kn].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    if (!members.length) return;
+    total += members.length;
+    html += `
+      <section class="tier-section">
+        <div class="tier-head">
+          <span class="tier-dot" style="background:${TIER_COLOR[tier.id]}"></span>
+          <span class="tier-name">${escapeHtml(tier.kn)}</span>
+          <span class="tier-gloss">${escapeHtml(tier.gloss.kn)}</span>
+          <span class="tier-count">${knNum(members.length)}</span>
+        </div>
+      </section>
+      <ul class="entry-list">
+        ${members.map(n => `
+          <li onclick="setView('focus', '${n.id}')">
+            <div>
+              <div class="label">${highlightText(n.kn, q)}</div>
+              <div class="sub">${highlightText(n.title.kn, q)}</div>
+            </div>
+            <span class="ref">${escapeHtml(n.refs)}</span>
+          </li>
+        `).join('')}
+      </ul>
+    `;
+  });
+
+  if (!total) html = `<div class="empty-msg">${UI('noMatch')}</div>`;
+  root.innerHTML = html;
+}
+
+/* ============ FOCUS ============ */
+function renderFocus() {
+  const root = document.getElementById('view-focus');
+  const n = NODE_BY_ID[state.focusId] || NODES[0];
+  const tier = TIER_BY_ID[n.tier];
+  const anchor = ANCHORS[n.id];
+
+  const anchorHtml = anchor ? `
+    <div class="focus-shloka">
+      <div class="shloka-script">${escapeHtml(renderSanskrit(anchor.dev))}</div>
+      <div class="shloka-ref">${escapeHtml(anchor.ref)}</div>
+      <div class="shloka-attr">${escapeHtml(anchor.source)}</div>
+    </div>
+  ` : '';
+
+  const secChips = (n.sections || []).map(sec =>
+    `<span class="sec-jump-chip" onclick="jumpToSection('${sec}')">ನಿರುಕ್ತ ${knNum(sec)} ↗</span>`
+  ).join('');
+
+  let html = `
+    <article class="focus-card">
+      <span class="tier-badge">
+        <span class="tdot" style="background:${TIER_COLOR[tier.id]}"></span>
+        ${escapeHtml(tier.kn)}
+      </span>
+      <h1>${escapeHtml(n.kn)}</h1>
+      <div class="subtitle">${escapeHtml(n.title.kn)} · <em>${escapeHtml(n.en)}</em></div>
+      <p class="note">${escapeHtml(n.note.kn)}</p>
+      ${n.highlight ? `<div class="yaska-box"><span class="yaska-prefix">${UI('highlightLabel')} · </span>${escapeHtml(n.highlight.kn)}</div>` : ''}
+      ${anchorHtml}
+      <div class="focus-sections">
+        <span class="fs-label">${UI('relatedSections')}</span>
+        ${secChips || `<span class="sec-jump-chip" onclick="setView('chapters', null, 0)">ಪ್ರಸ್ತಾವನೆ ↗</span>`}
+      </div>
+    </article>
+  `;
+
+  const out = ADJ[n.id]?.out || [];
+  const inc = ADJ[n.id]?.in || [];
+  if (out.length || inc.length) {
+    html += `<section class="relations">`;
+    if (out.length) {
+      html += `<h2>${UI('outgoing')}</h2><ul>`;
+      out.forEach(e => {
+        const other = NODE_BY_ID[e.target];
+        if (!other) return;
+        html += `
+          <li onclick="setView('focus', '${other.id}')">
+            <span class="edge-type" style="background:var(--e-${e.type})">${escapeHtml(UI(e.type))}</span>
+            <span class="edge-label">${escapeHtml((e.label && e.label.kn) || '')}</span>
+            <span class="other">${escapeHtml(other.kn)} →</span>
+          </li>
+        `;
+      });
+      html += `</ul>`;
+    }
+    if (inc.length) {
+      html += `<h2>${UI('incoming')}</h2><ul>`;
+      inc.forEach(e => {
+        const other = NODE_BY_ID[e.source];
+        if (!other) return;
+        html += `
+          <li onclick="setView('focus', '${other.id}')">
+            <span class="edge-type" style="background:var(--e-${e.type})">${escapeHtml(UI(e.type))}</span>
+            <span class="edge-label">${escapeHtml((e.label && e.label.kn) || '')}</span>
+            <span class="other">← ${escapeHtml(other.kn)}</span>
+          </li>
+        `;
+      });
+      html += `</ul>`;
+    }
+    html += `</section>`;
+  }
+
+  root.innerHTML = html;
+}
+
+/* ============ MAP (Canvas) ============ */
+const MAP_W = 1000, MAP_H = 1260;
+let mapCanvas = null, mapCtx = null, mmCanvas = null, mmCtx = null;
+let mapTransform = { x: 0, y: 0, scale: 1 };
+let mapDragging = false, mapDidDrag = false;
+let mapDragStart = { x: 0, y: 0 }, mapTransformStart = { x: 0, y: 0 };
+let mapPinching = false, mapPinchDist = 0, mapPinchScale = 1, mapPinchT = { x: 0, y: 0 };
+let mapActiveSet = new Set();
+
+function renderMap() {
+  const root = document.getElementById('view-map');
+  if (!document.getElementById('map-canvas-wrap')) {
+    const tierOpts = `<option value="all">${UI('allTiers')}</option>` +
+      TIERS.map(t => `<option value="${t.id}">${escapeHtml(t.kn)}</option>`).join('');
+    const legendHtml = TIERS.map(t =>
+      `<span class="map-legend-item"><span class="map-legend-dot" style="background:${TIER_COLOR[t.id]}"></span>${escapeHtml(t.kn)}</span>`
+    ).join('');
+
+    root.innerHTML = `
+      <div class="map-controls-panel">
+        <div class="map-control-item">
+          <label class="map-control-label" for="map-tier-select">${UI('mapFilterLabel')}</label>
+          <select id="map-tier-select" class="map-dropdown">${tierOpts}</select>
+        </div>
+        <span class="map-hint">${UI('mapHint')}</span>
+      </div>
+      <div class="map-canvas-wrap" id="map-canvas-wrap">
+        <canvas id="map-canvas"></canvas>
+        <div class="map-minimap"><canvas id="minimap-canvas" width="120" height="150"></canvas></div>
+        <div class="map-zoom-btns">
+          <button id="map-zoom-in" title="ಜೂಮ್ ಇನ್">+</button>
+          <button id="map-zoom-out" title="ಜೂಮ್ ಔಟ್">−</button>
+          <button id="map-zoom-reset" title="ಮರುಹೊಂದಿಸಿ">⟲</button>
+        </div>
+        <div id="map-tooltip" class="map-tooltip"></div>
+      </div>
+      <div id="map-drawer-slot"></div>
+      <div class="map-legend">${legendHtml}</div>
+    `;
+    document.getElementById('map-tier-select').onchange = (e) => {
+      state.mapTierSel = e.target.value;
+      updateMapActiveSet();
+      mapResetView();
+      drawMap();
+    };
+    initMapCanvas();
+  }
+  const selEl = document.getElementById('map-tier-select');
+  if (selEl) selEl.value = state.mapTierSel;
+  updateMapActiveSet();
+  mapResetView();
+  drawMap();
+  renderMapDrawer();
+}
+
+function updateMapActiveSet() {
+  mapActiveSet = new Set();
+  NODES.forEach(n => {
+    if (state.mapTierSel === 'all' || n.tier === state.mapTierSel) {
+      mapActiveSet.add(n.id);
+    }
+  });
+}
+
+function getCssVar(name, fallback) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+function resizeMapCanvas() {
+  if (!mapCanvas) return;
+  const wrap = document.getElementById('map-canvas-wrap');
+  const rect = wrap.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (rect.width === 0 || rect.height === 0) return;
+  mapCanvas.width = Math.round(rect.width * dpr);
+  mapCanvas.height = Math.round(rect.height * dpr);
+  mapCanvas.style.width = rect.width + 'px';
+  mapCanvas.style.height = rect.height + 'px';
+  mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function mapResetView() {
+  if (!mapCanvas) return;
+  resizeMapCanvas();
+  const rect = mapCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  let minX = MAP_W, maxX = 0, minY = MAP_H, maxY = 0;
+  NODES.forEach(n => {
+    if (!mapActiveSet.has(n.id)) return;
+    const pos = KG_POSITIONS[n.id];
+    if (!pos) return;
+    minX = Math.min(minX, pos[0] - 80);
+    maxX = Math.max(maxX, pos[0] + 80);
+    minY = Math.min(minY, pos[1] - 45);
+    maxY = Math.max(maxY, pos[1] + 55);
+  });
+  if (minX >= maxX) { minX = 0; maxX = MAP_W; minY = 0; maxY = MAP_H; }
+  const gw = maxX - minX, gh = maxY - minY;
+  const scale = Math.max(0.28, Math.min(rect.width / gw, rect.height / gh) * 0.94);
+  mapTransform.scale = scale;
+  mapTransform.x = rect.width / 2 - ((minX + maxX) / 2) * scale;
+  mapTransform.y = rect.height / 2 - ((minY + maxY) / 2) * scale;
+}
+
+function mapClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function mapZoomAt(cx, cy, factor) {
+  const s0 = mapTransform.scale;
+  const s1 = mapClamp(s0 * factor, 0.25, 4.0);
+  const wx = (cx - mapTransform.x) / s0;
+  const wy = (cy - mapTransform.y) / s0;
+  mapTransform.scale = s1;
+  mapTransform.x = cx - wx * s1;
+  mapTransform.y = cy - wy * s1;
+  drawMap();
+}
+
+function findNodeAt(sx, sy) {
+  const wx = (sx - mapTransform.x) / mapTransform.scale;
+  const wy = (sy - mapTransform.y) / mapTransform.scale;
+  for (let i = NODES.length - 1; i >= 0; i--) {
+    const n = NODES[i];
+    if (!mapActiveSet.has(n.id)) continue;
+    const p = KG_POSITIONS[n.id];
+    if (!p) continue;
+    const dx = wx - p[0], dy = wy - p[1];
+    if (dx * dx + dy * dy <= (p[2] + 8) * (p[2] + 8)) return n;
+  }
+  return null;
+}
+
+function shortLabel(str, maxLen) {
+  return str.length > maxLen ? str.slice(0, maxLen - 1) + '…' : str;
+}
+
+function drawMap() {
+  if (!mapCanvas || !mapCtx) return;
+  const rect = mapCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const ctx = mapCtx;
+  const paper = getCssVar('--paper', '#fbf5e6');
+  const ink = getCssVar('--ink', '#1f1a13');
+  const inkSoft = getCssVar('--ink-soft', '#4a3f30');
+  const rule = getCssVar('--rule', '#d6c599');
+
+  ctx.save();
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.translate(mapTransform.x, mapTransform.y);
+  ctx.scale(mapTransform.scale, mapTransform.scale);
+
+  // Subtle horizontal tier bands
+  const bandLabels = [
+    [60, 145, 'ಶಾಸ್ತ್ರ-ಮೂಲ'],
+    [255, 195, 'ಚತುರ್ವಿಧ ಪದಜಾತ'],
+    [455, 145, 'ಭಾವವಿಕಾರ'],
+    [615, 120, 'ನಾಮಾಖ್ಯಾತಜತ್ವ'],
+    [775, 100, 'ಕೌತ್ಸವಾದ · ವೇದಾರ್ಥ'],
+    [925, 90,  'ಪ್ರಯೋಜನ · ಜ್ಞಾನಪ್ರಶಂಸೆ'],
+    [1070, 155,'ಆಚಾರ್ಯರು · ಸಂಪ್ರದಾಯ'],
+  ];
+  bandLabels.forEach(([y, h, txt], idx) => {
+    if (idx % 2 === 0) {
+      ctx.fillStyle = 'rgba(214,197,153,0.12)';
+      ctx.fillRect(10, y - 20, MAP_W - 20, h);
+    }
+    ctx.fillStyle = 'rgba(122,108,84,0.45)';
+    ctx.font = '600 11px "Noto Sans Kannada", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(txt, 24, y);
+  });
+
+  // Edges
+  EDGES.forEach(e => {
+    const a = KG_POSITIONS[e.source], b = KG_POSITIONS[e.target];
+    if (!a || !b) return;
+    const bothActive = mapActiveSet.has(e.source) && mapActiveSet.has(e.target);
+    const touchesSel = state.mapSelectedId && (e.source === state.mapSelectedId || e.target === state.mapSelectedId);
+    if (!bothActive && !touchesSel) return;
+
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.strokeStyle = getCssVar('--e-' + e.type, rule);
+    ctx.globalAlpha = touchesSel ? 0.92 : (state.mapSelectedId ? 0.14 : 0.36);
+    ctx.lineWidth = touchesSel ? 2.6 : 1.25;
+    ctx.stroke();
+
+    // Small directional arrowhead near target
+    if (touchesSel || mapTransform.scale >= 0.72) {
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      const tipX = b[0] - Math.cos(ang) * (b[2] + 3);
+      const tipY = b[1] - Math.sin(ang) * (b[2] + 3);
+      const al = touchesSel ? 8 : 5;
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(tipX - Math.cos(ang - 0.45) * al, tipY - Math.sin(ang - 0.45) * al);
+      ctx.lineTo(tipX - Math.cos(ang + 0.45) * al, tipY - Math.sin(ang + 0.45) * al);
+      ctx.closePath();
+      ctx.fillStyle = getCssVar('--e-' + e.type, rule);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+
+  // Nodes
+  NODES.forEach(n => {
+    const p = KG_POSITIONS[n.id];
+    if (!p) return;
+    const active = mapActiveSet.has(n.id);
+    const isSel = state.mapSelectedId === n.id;
+    const isNeighbor = state.mapSelectedId && EDGES.some(e =>
+      (e.source === state.mapSelectedId && e.target === n.id) ||
+      (e.target === state.mapSelectedId && e.source === n.id)
+    );
+    const col = TIER_COLOR[n.tier] || '#8b1e1a';
+
+    ctx.globalAlpha = !active ? 0.18 : (state.mapSelectedId && !isSel && !isNeighbor ? 0.35 : 1);
+
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.lineWidth = isSel ? 3.5 : 1.8;
+    ctx.strokeStyle = isSel ? ink : paper;
+    ctx.stroke();
+
+    // Label pill underneath node
+    const lbl = shortLabel(n.kn, mapTransform.scale < 0.7 ? 16 : 26);
+    ctx.font = (isSel ? '700 ' : '600 ') + '12.5px "Noto Sans Kannada", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const tw = ctx.measureText(lbl).width;
+    const ly = p[1] + p[2] + 4;
+    ctx.fillStyle = 'rgba(251,245,230,0.9)';
+    ctx.fillRect(p[0] - tw / 2 - 4, ly - 1, tw + 8, 17);
+    ctx.fillStyle = isSel ? ink : inkSoft;
+    ctx.fillText(lbl, p[0], ly);
+  });
+  ctx.restore();
+
+  // Minimap
+  if (mmCtx && mmCanvas) {
+    const mw = mmCanvas.width, mh = mmCanvas.height;
+    const sx = mw / MAP_W, sy = mh / MAP_H;
+    mmCtx.fillStyle = paper;
+    mmCtx.fillRect(0, 0, mw, mh);
+    NODES.forEach(n => {
+      const p = KG_POSITIONS[n.id];
+      if (!p) return;
+      mmCtx.beginPath();
+      mmCtx.arc(p[0] * sx, p[1] * sy, Math.max(2, p[2] * sx), 0, Math.PI * 2);
+      mmCtx.fillStyle = mapActiveSet.has(n.id) ? TIER_COLOR[n.tier] : '#d6c599';
+      mmCtx.fill();
+    });
+    // Viewport box
+    const vx = (-mapTransform.x / mapTransform.scale) * sx;
+    const vy = (-mapTransform.y / mapTransform.scale) * sy;
+    const vw = (rect.width / mapTransform.scale) * sx;
+    const vh = (rect.height / mapTransform.scale) * sy;
+    mmCtx.strokeStyle = '#9e3a1a';
+    mmCtx.lineWidth = 1.2;
+    mmCtx.strokeRect(vx, vy, vw, vh);
+  }
+}
+
+function renderMapDrawer() {
+  const slot = document.getElementById('map-drawer-slot');
+  if (!slot) return;
+  const n = NODE_BY_ID[state.mapSelectedId];
+  if (!n) {
+    slot.innerHTML = '';
+    return;
+  }
+  const tier = TIER_BY_ID[n.tier];
+  slot.innerHTML = `
+    <div class="map-drawer">
+      <div class="map-drawer-info">
+        <div class="map-drawer-title">${escapeHtml(n.kn)}</div>
+        <div class="map-drawer-sub">${escapeHtml(n.title.kn)}</div>
+        <div class="map-drawer-tier">${escapeHtml(tier.kn)} · ${escapeHtml(n.refs)}</div>
+      </div>
+      <button class="ch-nav-btn primary" onclick="setView('focus', '${n.id}')">${UI('openFocus')}</button>
+    </div>
+  `;
+}
+
+function initMapCanvas() {
+  mapCanvas = document.getElementById('map-canvas');
+  mapCtx = mapCanvas.getContext('2d');
+  mmCanvas = document.getElementById('minimap-canvas');
+  mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
+  const tip = document.getElementById('map-tooltip');
+
+  document.getElementById('map-zoom-in').onclick = () => {
+    const r = mapCanvas.getBoundingClientRect();
+    mapZoomAt(r.width / 2, r.height / 2, 1.25);
+  };
+  document.getElementById('map-zoom-out').onclick = () => {
+    const r = mapCanvas.getBoundingClientRect();
+    mapZoomAt(r.width / 2, r.height / 2, 0.8);
+  };
+  document.getElementById('map-zoom-reset').onclick = () => {
+    state.mapSelectedId = null;
+    mapResetView();
+    drawMap();
+    renderMapDrawer();
+  };
+
+  mapCanvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = mapCanvas.getBoundingClientRect();
+    mapZoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 0.89);
+  }, { passive: false });
+
+  mapCanvas.addEventListener('mousedown', e => {
+    mapDragging = true; mapDidDrag = false;
+    mapDragStart = { x: e.clientX, y: e.clientY };
+    mapTransformStart = { x: mapTransform.x, y: mapTransform.y };
+  });
+  window.addEventListener('mousemove', e => {
+    if (mapDragging && state.view === 'map') {
+      const dx = e.clientX - mapDragStart.x, dy = e.clientY - mapDragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) mapDidDrag = true;
+      mapTransform.x = mapTransformStart.x + dx;
+      mapTransform.y = mapTransformStart.y + dy;
+      drawMap();
+      if (tip) tip.classList.remove('visible');
+    } else if (state.view === 'map' && mapCanvas && tip) {
+      const r = mapCanvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x >= 0 && y >= 0 && x <= r.width && y <= r.height) {
+        const hit = findNodeAt(x, y);
+        if (hit) {
+          tip.textContent = hit.kn + '\n' + hit.refs;
+          tip.style.left = Math.min(r.width - 180, x + 12) + 'px';
+          tip.style.top = Math.max(8, y - 10) + 'px';
+          tip.classList.add('visible');
+          mapCanvas.style.cursor = 'pointer';
+        } else {
+          tip.classList.remove('visible');
+          mapCanvas.style.cursor = 'grab';
+        }
+      }
+    }
+  });
+  window.addEventListener('mouseup', () => { mapDragging = false; });
+
+  mapCanvas.addEventListener('click', e => {
+    if (mapDidDrag) return;
+    const r = mapCanvas.getBoundingClientRect();
+    const hit = findNodeAt(e.clientX - r.left, e.clientY - r.top);
+    state.mapSelectedId = hit ? hit.id : null;
+    drawMap();
+    renderMapDrawer();
+  });
+
+  // Touch drag & pinch
+  mapCanvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      mapDragging = true; mapPinching = false; mapDidDrag = false;
+      mapDragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      mapTransformStart = { x: mapTransform.x, y: mapTransform.y };
+    } else if (e.touches.length === 2) {
+      mapDragging = false; mapPinching = true;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      mapPinchDist = Math.hypot(dx, dy);
+      mapPinchScale = mapTransform.scale;
+      mapPinchT = { x: mapTransform.x, y: mapTransform.y };
+    }
+  }, { passive: true });
+  mapCanvas.addEventListener('touchmove', e => {
+    if (mapDragging && e.touches.length === 1) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - mapDragStart.x;
+      const dy = e.touches[0].clientY - mapDragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) mapDidDrag = true;
+      mapTransform.x = mapTransformStart.x + dx;
+      mapTransform.y = mapTransformStart.y + dy;
+      drawMap();
+    } else if (mapPinching && e.touches.length === 2) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const d = Math.hypot(dx, dy);
+      const r = mapCanvas.getBoundingClientRect();
+      const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+      const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      const s1 = mapClamp(mapPinchScale * (d / (mapPinchDist || 1)), 0.25, 4.0);
+      const wx = (cx - mapPinchT.x) / mapPinchScale;
+      const wy = (cy - mapPinchT.y) / mapPinchScale;
+      mapTransform.scale = s1;
+      mapTransform.x = cx - wx * s1;
+      mapTransform.y = cy - wy * s1;
+      drawMap();
+    }
+  }, { passive: false });
+  mapCanvas.addEventListener('touchend', () => { mapDragging = false; mapPinching = false; });
+
+  window.addEventListener('resize', () => {
+    if (state.view === 'map') {
+      resizeMapCanvas();
+      drawMap();
+    }
+  });
+}
+
+function updateFooter() {
+  const secCount = Object.keys(NIRUKTA_MULA).length;
+  document.getElementById('stats').textContent =
+    `ಪ್ರಸ್ತಾವನೆ + ಅಧ್ಯಾಯ ೧ (${knNum(secCount)} ಖಂಡಗಳು) · ${knNum(NODES.length)} ಪರಿಕಲ್ಪನೆಗಳು · ${knNum(EDGES.length)} ಸಂಬಂಧಗಳು · ${knNum(TIERS.length)} ವರ್ಗಗಳು · ಮೂಲ: ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`;
+}
+
+function render() {
+  if (state.view === 'chapters') renderChapters();
+  else if (state.view === 'browse') renderBrowse();
+  else if (state.view === 'focus') renderFocus();
+  else if (state.view === 'map') renderMap();
+  updateFooter();
+}
+
+function applyInitialHash() {
+  const h = decodeURIComponent((location.hash || '').slice(1));
+  if (!h) return;
+  if (h === 'browse') { state.view = 'browse'; }
+  else if (h === 'map') { state.view = 'map'; }
+  else if (h.startsWith('focus:')) {
+    const id = h.slice(6);
+    if (NODE_BY_ID[id]) { state.view = 'focus'; state.focusId = id; }
+  } else if (h === 'chapters:preface') { state.view = 'chapters'; state.chapterSel = 0; }
+  else if (h === 'chapters:1') { state.view = 'chapters'; state.chapterSel = 1; }
+  else if (h === 'chapters:all') { state.view = 'chapters'; state.chapterSel = -1; }
+  else if (h.startsWith('section:')) {
+    const sec = h.slice(8);
+    if (NIRUKTA_MULA[sec]) {
+      state.view = 'chapters';
+      state.chapterSel = 1;
+      setTimeout(() => {
+        const el = document.getElementById('card-' + sec);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#script-tabs button').forEach(b => {
+    b.onclick = () => setScript(b.dataset.script);
+  });
+  document.querySelectorAll('#view-tabs button').forEach(b => {
+    b.onclick = () => setView(b.dataset.view);
+  });
+  const qEl = document.getElementById('q');
+  qEl.addEventListener('input', () => {
+    state.query = qEl.value;
+    if (state.view === 'chapters' || state.view === 'browse') render();
+  });
+
+  applyInitialHash();
+  document.querySelectorAll('#view-tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.view === state.view);
+  });
+  document.getElementById('view-chapters').hidden = state.view !== 'chapters';
+  document.getElementById('view-browse').hidden   = state.view !== 'browse';
+  document.getElementById('view-focus').hidden    = state.view !== 'focus';
+  document.getElementById('view-map').hidden      = state.view !== 'map';
+  document.getElementById('search-bar').hidden    = (state.view === 'map' || state.view === 'focus');
+  render();
+});
+</script>
+</body>
+</html>

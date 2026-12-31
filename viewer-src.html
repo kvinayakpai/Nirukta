@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="kn">
+<head>
+<script>if ('scrollRestoration' in history) history.scrollRestoration = 'manual';</script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#f4ead8">
+<title>ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ — ಯಾಸ್ಕಮುನಿ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4ead8; --bg-2:#ebdfc7; --ink:#1f1a13; --ink-soft:#4a3f30; --ink-fade:#7a6c54;
+  --rule:#d6c599; --rule-soft:#e6d8b0; --paper:#fbf5e6; --paper-2:#f6ecd2;
+  --hl:#f9d57a; --rust:#9e3a1a;
+
+  /* Tier colors matching Tatva Jalam palette */
+  --t-shastra:#8b1e1a;
+  --t-padajata:#a83f1a;
+  --t-bhavavikara:#b8702a;
+  --t-vyutpatti:#3f7a4a;
+  --t-kautsa:#2f6e7a;
+  --t-prayojana:#3a4a7a;
+  --t-acharya:#6a2e5a;
+
+  /* Edge colors matching Tatva Jalam palette */
+  --e-is-a:#5a5a5a;
+  --e-includes:#3a6a3a;
+  --e-leads-to:#2e6a7a;
+  --e-opposite-of:#8a3a3a;
+  --e-antidote-to:#3a6a7a;
+  --e-arises-from:#7a4a2a;
+  --e-predicates-on:#4a3a7a;
+  --e-grounded-in:#7a5a3a;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100svh;margin:0;padding:0}
+body{
+  background:
+    radial-gradient(ellipse at 20% -10%, #f9efd9 0%, transparent 55%),
+    radial-gradient(ellipse at 110% 110%, #ead9b3 0%, transparent 55%),
+    var(--bg);
+  color:var(--ink);
+  font-family:'Noto Sans Kannada','Inter',system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+  overscroll-behavior-y:contain;
+}
+.app{
+  position:relative;z-index:1;
+  max-width:840px;margin:0 auto;
+  min-height:100svh;
+  display:flex;flex-direction:column;
+}
+
+/* ============ HEADER ============ */
+header.top{
+  position:sticky;top:0;z-index:12;
+  display:flex;align-items:center;gap:10px;
+  padding:max(10px,env(safe-area-inset-top,0)) 14px 10px;
+  background:#f4ead8;
+  border-bottom:1px solid var(--rule);
+}
+header .brand{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+header .brand .name{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-weight:700;font-size:16px;line-height:1.25;
+  color:var(--ink);cursor:pointer;
+}
+header .brand .crumb{
+  font-size:11px;letter-spacing:.12em;
+  color:var(--ink-fade);white-space:nowrap;flex:0 0 auto;
+}
+header .lang{
+  display:flex;gap:0;background:var(--paper);border:1px solid var(--rule);
+  border-radius:8px;overflow:hidden;font-size:11.5px;flex-shrink:0;
+}
+header .lang button{
+  background:transparent;border:0;color:var(--ink-soft);
+  padding:6px 10px;cursor:pointer;font-family:'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;
+  font-size:11.5px;font-weight:500;
+}
+header .lang button.on{background:var(--ink);color:var(--paper)}
+header .lang button + button{border-left:1px solid var(--rule)}
+
+/* ============ SUBHEADER / VIEW TABS ============ */
+.subhead{
+  display:flex;gap:0;border-bottom:1px solid var(--rule);background:#f4ead8;
+  position:sticky;top:49px;z-index:11;
+}
+.subhead button{
+  flex:1;padding:10px 4px;background:transparent;border:0;
+  font-family:'Noto Sans Kannada',sans-serif;color:var(--ink-fade);
+  font-size:12.5px;font-weight:500;letter-spacing:.03em;cursor:pointer;
+  transition:color .15s, box-shadow .15s;
+}
+.subhead button:hover{color:var(--ink-soft)}
+.subhead button.on{color:var(--ink);font-weight:600;box-shadow:inset 0 -2.5px 0 var(--ink)}
+
+/* ============ SEARCH ============ */
+.search{
+  padding:10px 14px;background:#f4ead8;border-bottom:1px solid var(--rule-soft);
+  position:sticky;top:88px;z-index:10;
+}
+.search input{
+  width:100%;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);font-family:'Noto Sans Kannada','Noto Sans Devanagari',sans-serif;
+  font-size:13.5px;color:var(--ink);
+}
+.search input:focus{outline:0;border-color:var(--rust);box-shadow:0 0 0 2px rgba(158,58,26,.12)}
+
+/* ============ MAIN ============ */
+main{flex:1;padding:8px 0 76px}
+#view-map{padding-bottom:24px;min-height:0}
+.hl{background:var(--hl);padding:0 2px;border-radius:2px}
+
+/* ============ CHAPTERS & PREFACE ============ */
+.ch-grid{
+  display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px 4px;align-items:center;
+}
+.ch-btn{
+  min-width:34px;padding:6px 11px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);color:var(--ink);font-size:13px;font-weight:500;
+  cursor:pointer;font-family:'Noto Sans Kannada',sans-serif;
+  transition:background .15s, color .15s, border-color .15s;
+}
+.ch-btn:hover:not(:disabled){border-color:var(--rust);color:var(--rust)}
+.ch-btn.active{background:var(--rust);color:#fff;border-color:var(--rust);font-weight:600}
+.ch-btn.planned{
+  opacity:.52;cursor:not-allowed;background:var(--bg-2);border-style:dashed;
+  font-size:12px;padding:5px 8px;min-width:28px;color:var(--ink-fade);
+}
+.ch-planned-note{
+  width:100%;font-size:11.5px;color:var(--ink-fade);margin-top:4px;
+}
+.ch-list-wrap{padding:10px 14px 36px}
+.ch-hd{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;
+  font-size:20px;font-weight:700;color:var(--ink);margin:6px 0 2px;line-height:1.35;
+}
+.ch-sub{
+  font-size:12px;color:var(--ink-fade);margin-bottom:12px;line-height:1.5;
+}
+.ch-nav-row{
+  display:flex;justify-content:space-between;align-items:center;gap:10px;
+  margin:14px 0 8px;flex-wrap:wrap;
+}
+.ch-nav-btn{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:8px 14px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--paper);color:var(--rust);font-family:inherit;
+  font-size:13px;font-weight:600;cursor:pointer;
+  transition:background .15s, border-color .15s;
+}
+.ch-nav-btn:hover{background:var(--paper-2);border-color:var(--rust)}
+.ch-nav-btn.primary{background:var(--rust);color:#fff;border-color:var(--rust)}
+.ch-nav-btn.primary:hover{opacity:.92}
+
+/* Preface cards */
+.pref-card{
+  margin:12px 0;padding:16px 18px;border-radius:10px;
+  background:var(--paper);border:1px solid var(--rule);
+  box-shadow:0 1px 4px rgba(31,26,19,.04);
+}
+.pref-badge{
+  display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:.08em;
+  color:var(--rust);background:rgba(158,58,26,.09);
+  padding:2px 8px;border-radius:10px;margin-bottom:8px;
+}
+.pref-card h2{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;
+  font-size:17.5px;font-weight:700;color:var(--ink);margin:0 0 6px;line-height:1.4;
+}
+.pref-meta{
+  font-size:11.5px;color:var(--ink-fade);margin-bottom:12px;
+  padding-bottom:8px;border-bottom:1px solid var(--rule-soft);
+}
+.pref-body{
+  font-size:14.5px;line-height:1.85;color:var(--ink-soft);white-space:pre-wrap;
+}
+
+/* Chapter controls */
+.ch-controls{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px;margin:12px 0 14px;padding-bottom:12px;
+  border-bottom:1px solid var(--rule-soft);
+}
+.ch-select-wrap{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-soft)}
+.sh-dropdown{
+  padding:6px 10px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;
+  outline:none;cursor:pointer;max-width:260px;
+}
+.ch-toggle-group{
+  display:flex;background:var(--paper-2);border:1px solid var(--rule);
+  border-radius:10px;overflow:hidden;padding:2px;
+}
+.ch-toggle-btn{
+  background:transparent;border:none;color:var(--ink-fade);
+  padding:6px 12px;font-size:11.5px;font-weight:600;cursor:pointer;
+  border-radius:8px;transition:background .15s, color .15s;font-family:inherit;
+}
+.ch-toggle-btn.active{background:var(--rust);color:#fff}
+
+/* Concepts index inside chapters */
+.ch-section-hd{
+  font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--ink-fade);
+  margin:18px 0 8px;border-top:1px solid var(--rule);padding-top:12px;
+}
+.ch-concept-row{
+  display:flex;justify-content:space-between;align-items:baseline;gap:10px;
+  padding:7px 2px;border-bottom:1px solid var(--rule-soft);
+}
+.ch-concept-label{font-size:14px;color:var(--rust);cursor:pointer;font-weight:600}
+.ch-concept-label:hover{text-decoration:underline}
+.ch-verses{font-size:11.5px;color:var(--ink-fade);white-space:nowrap}
+
+/* Section cards */
+.sl-card{
+  background:var(--paper);border:1px solid var(--rule);border-radius:10px;
+  padding:14px 16px;margin-bottom:12px;scroll-margin-top:150px;
+  transition:border-color .25s, box-shadow .25s;
+}
+.sl-card.flash{
+  border-color:var(--rust);
+  box-shadow:0 0 0 3px rgba(158,58,26,.18);
+}
+.sl-head{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8px;
+  flex-wrap:wrap;margin-bottom:6px;
+}
+.sl-ref{
+  font-size:12px;font-weight:700;letter-spacing:.04em;color:var(--rust);
+}
+.sl-pages{font-size:11px;color:var(--ink-fade)}
+.sl-topic{
+  font-size:15px;font-weight:700;color:var(--ink);margin-bottom:10px;line-height:1.4;
+}
+.sl-verse{
+  font-size:16px;line-height:1.85;color:var(--ink);white-space:pre-wrap;
+  margin-bottom:8px;padding:11px 14px;
+  background:linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+  border-left:3px solid var(--rule);border-radius:0 6px 6px 0;
+  font-family:'Tiro Kannada','Noto Sans Kannada',serif;
+}
+body.script-dev .sl-verse{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;
+  font-size:17.5px;line-height:1.8;
+}
+.sl-toggle-btn{
+  background:transparent;border:1px solid var(--rule);color:var(--rust);
+  padding:5px 12px;border-radius:12px;font-size:11.5px;font-weight:600;
+  cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  transition:background .15s, border-color .15s;margin-top:4px;font-family:inherit;
+}
+.sl-toggle-btn:hover{background:var(--paper-2);border-color:var(--rust)}
+.sl-meaning{
+  font-size:14.5px;line-height:1.85;color:var(--ink-soft);white-space:pre-wrap;
+  margin-top:10px;padding:12px 14px;
+  background:rgba(0,0,0,0.018);border-left:3px solid var(--rust);
+  border-radius:0 6px 6px 0;font-family:'Noto Sans Kannada',sans-serif;
+}
+.sl-meaning.collapsed{display:none}
+.sl-concepts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--rule-soft)}
+.sl-concept-chip{
+  font-size:11.5px;background:var(--rust);color:#fff;border-radius:12px;
+  padding:3px 10px;cursor:pointer;font-weight:500;
+  transition:opacity .15s, transform .1s;
+}
+.sl-concept-chip:hover{opacity:.88;transform:translateY(-1px)}
+
+/* ============ BROWSE ============ */
+.tier-section{padding:12px 14px 4px}
+.tier-section .tier-head{
+  display:flex;align-items:baseline;gap:8px;margin-bottom:4px;flex-wrap:wrap;
+}
+.tier-section .tier-dot{
+  display:inline-block;width:10px;height:10px;border-radius:50%;flex-shrink:0;
+}
+.tier-section .tier-name{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:16px;font-weight:700;
+}
+.tier-section .tier-gloss{font-size:11.5px;color:var(--ink-fade)}
+.tier-section .tier-count{font-size:11px;color:var(--ink-fade);margin-left:auto}
+ul.entry-list{list-style:none;margin:0;padding:0 14px 10px}
+ul.entry-list li{
+  padding:10px 12px;margin:5px 0;border-radius:8px;
+  background:var(--paper);border:1px solid var(--rule-soft);
+  display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;
+  cursor:pointer;transition:transform .08s, border-color .08s;
+}
+ul.entry-list li:hover{border-color:var(--rule);transform:translateY(-1px)}
+ul.entry-list li .label{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:16px;font-weight:600;color:var(--ink);
+}
+ul.entry-list li .sub{font-size:12px;color:var(--ink-fade);margin-top:2px;line-height:1.4}
+ul.entry-list li .ref{font-size:11px;color:var(--ink-fade);white-space:nowrap}
+
+/* ============ FOCUS ============ */
+.focus-card{
+  margin:10px 14px;padding:16px 18px;border-radius:10px;
+  background:var(--paper);border:1px solid var(--rule);
+}
+.focus-card .tier-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  font-size:11px;font-weight:600;letter-spacing:.06em;color:var(--ink-fade);
+}
+.focus-card .tier-badge .tdot{
+  display:inline-block;width:9px;height:9px;border-radius:50%;
+}
+.focus-card h1{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-weight:700;font-size:24px;
+  margin:8px 0 4px;line-height:1.3;
+}
+.focus-card .subtitle{font-size:13.5px;color:var(--ink-soft);font-style:normal;margin-bottom:10px}
+.focus-card .note{font-size:14.5px;line-height:1.8;color:var(--ink);margin:8px 0}
+.focus-card .yaska-box{
+  font-size:13.5px;line-height:1.7;color:var(--ink-soft);
+  padding:10px 12px;background:var(--paper-2);border-left:3px solid var(--rust);
+  border-radius:0 6px 6px 0;margin:10px 0;
+}
+.focus-card .yaska-prefix{font-weight:700;color:var(--rust)}
+.focus-card .focus-shloka{
+  margin:14px 0 10px;padding:12px 14px;
+  border-left:3px solid var(--rule);
+  background:linear-gradient(180deg, var(--paper-2) 0%, var(--paper) 100%);
+  border-radius:0 6px 6px 0;
+}
+.focus-card .focus-shloka .shloka-script{
+  font-family:'Tiro Kannada','Noto Sans Kannada',serif;
+  font-size:16.5px;line-height:1.75;white-space:pre-wrap;color:var(--ink);
+}
+body.script-dev .focus-card .focus-shloka .shloka-script{
+  font-family:'Tiro Devanagari Sanskrit','Noto Sans Devanagari',serif;
+  font-size:18px;
+}
+.focus-card .focus-shloka .shloka-ref{
+  font-size:11px;color:var(--ink-fade);margin-top:6px;text-align:right;
+}
+.focus-card .focus-shloka .shloka-attr{
+  font-size:10.5px;color:var(--ink-fade);margin-top:2px;text-align:right;
+}
+.focus-sections{
+  display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--rule-soft);
+}
+.focus-sections .fs-label{font-size:11.5px;color:var(--ink-fade);margin-right:4px}
+.sec-jump-chip{
+  font-size:11.5px;font-weight:600;color:var(--rust);background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:12px;padding:3px 10px;cursor:pointer;
+}
+.sec-jump-chip:hover{background:var(--rust);color:#fff;border-color:var(--rust)}
+.relations{margin:0 14px 40px}
+.relations h2{
+  font-family:'Noto Sans Kannada',sans-serif;font-weight:700;font-size:14.5px;
+  margin:14px 0 6px;color:var(--ink-soft);
+}
+.relations ul{list-style:none;margin:0;padding:0}
+.relations li{
+  display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;
+  padding:9px 10px;margin:4px 0;border-radius:6px;
+  background:var(--paper);border:1px solid var(--rule-soft);cursor:pointer;
+  transition:transform .08s, border-color .08s;
+}
+.relations li:hover{border-color:var(--rule);transform:translateX(2px)}
+.relations li .edge-type{
+  font-size:10.5px;padding:2px 7px;border-radius:3px;color:#fff;font-weight:600;
+  white-space:nowrap;
+}
+.relations li .edge-label{font-size:12.5px;color:var(--ink-soft)}
+.relations li .other{
+  font-family:'Noto Sans Kannada','Tiro Kannada',serif;font-size:14.5px;
+  font-weight:600;color:var(--ink);text-align:right;
+}
+
+/* ============ MAP (canvas-based) ============ */
+.map-controls-panel{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;
+  gap:12px;margin:10px 14px 12px;padding:10px 14px;
+  background:var(--paper-2);border:1px solid var(--rule);border-radius:10px;
+}
+.map-control-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-control-label{font-weight:600;color:var(--ink-soft);font-size:12.5px;white-space:nowrap}
+.map-dropdown{
+  padding:6px 10px;border:1px solid var(--rule);border-radius:8px;
+  background:var(--paper);color:var(--ink);font-family:inherit;font-size:13px;
+  outline:none;cursor:pointer;
+}
+.map-hint{font-size:11.5px;color:var(--ink-fade)}
+.map-canvas-wrap{
+  position:relative;width:calc(100% - 28px);margin:0 14px;height:520px;
+  overflow:hidden;background:var(--paper);border-radius:10px;
+  border:1px solid var(--rule);box-sizing:border-box;
+}
+#map-canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+#map-canvas:active{cursor:grabbing}
+.map-minimap{
+  position:absolute;bottom:10px;right:10px;border:1px solid var(--rule);
+  border-radius:4px;overflow:hidden;background:var(--paper);opacity:.9;
+}
+.map-zoom-btns{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;gap:4px}
+.map-zoom-btns button{
+  width:30px;height:30px;border:1px solid var(--rule);border-radius:6px;
+  background:var(--paper);color:var(--ink);font-size:16px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0;
+}
+.map-zoom-btns button:hover{background:var(--paper-2);border-color:var(--rust);color:var(--rust)}
+.map-tooltip{
+  position:absolute;pointer-events:none;background:var(--paper-2);
+  border:1px solid var(--rule);border-radius:6px;padding:6px 10px;
+  font-size:12px;max-width:220px;opacity:0;transition:opacity .12s;
+  white-space:pre-line;z-index:10;line-height:1.45;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.map-tooltip.visible{opacity:1}
+.map-drawer{
+  margin:12px 14px 0;padding:12px 14px;background:var(--paper);
+  border:1px solid var(--rule);border-radius:10px;
+  display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.map-drawer-info{flex:1;min-width:200px}
+.map-drawer-title{font-size:15.5px;font-weight:700;color:var(--ink);margin-bottom:3px}
+.map-drawer-sub{font-size:12.5px;color:var(--ink-soft);line-height:1.5}
+.map-drawer-tier{font-size:11px;color:var(--ink-fade);margin-top:4px}
+.map-legend{
+  display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 14px 0;
+  font-size:11.5px;color:var(--ink-soft);
+}
+.map-legend-item{display:inline-flex;align-items:center;gap:5px}
+.map-legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+
+.empty-msg{
+  padding:28px 16px;text-align:center;color:var(--ink-fade);font-size:14px;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  position:fixed;bottom:0;left:0;right:0;z-index:15;
+  padding:8px 14px max(8px,env(safe-area-inset-bottom,0));
+  background:rgba(244,234,216,.94);backdrop-filter:blur(8px);
+  border-top:1px solid var(--rule);
+  font-size:11px;color:var(--ink-fade);text-align:center;
+}
+@media (max-width:520px){
+  header .brand .name{font-size:14.5px}
+  header .brand .crumb{display:none}
+  .map-canvas-wrap{height:430px}
+  .map-minimap{display:none}
+}
+</style>
+</head>
+<body class="lang-kn script-kn">
+<div class="app">
+
+<header class="top">
+  <div class="brand">
+    <span class="name" id="brand-name" onclick="setView('chapters', null, 0)">ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ</span>
+    <span class="crumb" id="brand-crumb">ಯಾಸ್ಕಮುನಿ</span>
+  </div>
+  <div class="lang" id="script-tabs" aria-label="ಮೂಲಪಠ್ಯ ಲಿಪಿ">
+    <button data-script="kn" class="on">ಕನ್ನಡ</button>
+    <button data-script="dev">देवनागरी</button>
+  </div>
+</header>
+
+<nav class="subhead" id="view-tabs">
+  <button data-view="chapters" class="on">ಅಧ್ಯಾಯಗಳು</button>
+  <button data-view="browse">ಸೂಚಿ</button>
+  <button data-view="focus">ವಿವರಣೆ</button>
+  <button data-view="map">ನಕ್ಷೆ</button>
+</nav>
+
+<section class="search" id="search-bar">
+  <input id="q" type="search" placeholder="ಪ್ರಸ್ತಾವನೆ, ಖಂಡಗಳು, ಪರಿಕಲ್ಪನೆ ಅಥವಾ ಶ್ಲೋಕ ಹುಡುಕಿ…" autocomplete="off" />
+</section>
+
+<main>
+  <div id="view-chapters"></div>
+  <div id="view-browse" hidden></div>
+  <div id="view-focus" hidden></div>
+  <div id="view-map" hidden></div>
+</main>
+
+</div>
+
+<footer>
+  <span id="stats"></span>
+</footer>
+
+<script src="data.js"></script>
+<script src="positions.js"></script>
+<script src="nirukta_mula.js"></script>
+<script src="nirukta_kn.js"></script>
+<script>
+const UI_STRINGS = {
+  brandName:        { kn: 'ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ', en: 'Nirukta · Tatva Jalam' },
+  brandCrumb:       { kn: 'ಯಾಸ್ಕಮುನಿ', en: 'Yāska' },
+  navChapters:      { kn: 'ಅಧ್ಯಾಯಗಳು', en: 'Chapters' },
+  navBrowse:        { kn: 'ಸೂಚಿ', en: 'Browse' },
+  navFocus:         { kn: 'ವಿವರಣೆ', en: 'Focus' },
+  navMap:           { kn: 'ನಕ್ಷೆ', en: 'Map' },
+  searchPlaceholder:{ kn: 'ಪ್ರಸ್ತಾವನೆ, ಖಂಡಗಳು, ಪರಿಕಲ್ಪನೆ ಅಥವಾ ಸಂಸ್ಕೃತ ಪದ ಹುಡುಕಿ…', en: 'Search preface, sections, concepts…' },
+  prefaceTab:       { kn: 'ಪ್ರಸ್ತಾವನೆ', en: 'Preface' },
+  allConceptsTab:   { kn: 'ಎಲ್ಲ', en: 'All' },
+  plannedHint:      { kn: 'ಅಧ್ಯಾಯ ೨–೧೨: ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.', en: 'Chapters 2–12 planned next.' },
+  jumpToSection:    { kn: 'ಖಂಡಕ್ಕೆ ಹೋಗಿ:', en: 'Jump to section:' },
+  selectOption:     { kn: '-- ಆರಿಸಿ --', en: '-- Select --' },
+  onlyMula:         { kn: 'ಮೂಲ ಮಾತ್ರ', en: 'Mūla Only' },
+  mulaAndMeaning:   { kn: 'ಮೂಲ + ಕನ್ನಡ ಅರ್ಥ', en: 'Mūla + Meaning' },
+  showMeaning:      { kn: 'ಕನ್ನಡ ಅನುವಾದ ತೋರಿಸಿ ▾', en: 'Show translation ▾' },
+  hideMeaning:      { kn: 'ಕನ್ನಡ ಅನುವಾದ ಮುಚ್ಚಿ ▴', en: 'Hide translation ▴' },
+  outgoing:         { kn: 'ಹೊರಹೋಗುವ ಸಂಬಂಧಗಳು', en: 'Outgoing Relations' },
+  incoming:         { kn: 'ಒಳಬರುವ ಸಂಬಂಧಗಳು', en: 'Incoming Relations' },
+  highlightLabel:   { kn: 'ಮುಖ್ಯಾಂಶ', en: 'Key Point' },
+  relatedSections:  { kn: 'ಸಂಬಂಧಿತ ಖಂಡಗಳು:', en: 'Sections:' },
+  noMatch:          { kn: 'ಯಾವುದೇ ಹೊಂದಾಣಿಕೆ ಕಂಡುಬಂದಿಲ್ಲ.', en: 'No matching items found.' },
+  openFocus:        { kn: 'ಪೂರ್ಣ ವಿವರಣೆ ತೆರೆಯಿರಿ →', en: 'Open Focus →' },
+  mapFilterLabel:   { kn: 'ವರ್ಗ:', en: 'Tier:' },
+  allTiers:         { kn: 'ಎಲ್ಲಾ ವರ್ಗಗಳು', en: 'All Tiers' },
+  mapHint:          { kn: 'ಎಳೆಯಲು ಡ್ರ್ಯಾಗ್ · ಜೂಮ್: ಸ್ಕ್ರೋಲ್ · ವಿವರ: ಕ್ಲಿಕ್', en: 'Drag to pan · Scroll to zoom · Click node' },
+  'is-a':           { kn: 'ಪ್ರಕಾರ', en: 'IS-A' },
+  'includes':       { kn: 'ಒಳಗೊಂಡಿದೆ', en: 'INCLUDES' },
+  'leads-to':       { kn: '→ ಫಲ/ಮೂಲ', en: 'LEADS-TO' },
+  'opposite-of':    { kn: 'ವಿರೋಧೀ', en: 'OPPOSITE-OF' },
+  'antidote-to':    { kn: 'ಪ್ರತಿಕಾರ', en: 'ANTIDOTE-TO' },
+  'arises-from':    { kn: 'ಉದ್ಭವಿಸುತ್ತದೆ', en: 'ARISES-FROM' },
+  'predicates-on':  { kn: 'ವಿಷಯೀಕರಿಸುತ್ತದೆ', en: 'PREDICATES-ON' },
+  'grounded-in':    { kn: 'ಪ್ರತಿಷ್ಠಿತ', en: 'GROUNDED-IN' },
+};
+
+const KN_DIGITS = '೦೧೨೩೪೫೬೭೮೯';
+function knNum(s) { return String(s).replace(/[0-9]/g, d => KN_DIGITS[d]); }
+
+const state = {
+  lang: 'kn',
+  mulaScript: 'kn',      // 'kn' (default) | 'dev'
+  view: 'chapters',      // 'chapters' (default) | 'browse' | 'focus' | 'map'
+  chapterSel: 0,         // 0 = Preface, 1 = Ch 1, -1 = All Concepts
+  focusId: 'nirukta',
+  showAllMeaning: true,
+  query: '',
+  mapTierSel: 'all',
+  mapSelectedId: null,
+};
+
+function UI(key) {
+  const row = UI_STRINGS[key];
+  return row ? (row[state.lang] || row.kn) : key;
+}
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function highlightText(s, q) {
+  const str = String(s == null ? '' : s);
+  if (!q) return escapeHtml(str);
+  const idx = str.toLowerCase().indexOf(q.toLowerCase());
+  if (idx < 0) return escapeHtml(str);
+  return escapeHtml(str.slice(0, idx))
+    + '<span class="hl">' + escapeHtml(str.slice(idx, idx + q.length)) + '</span>'
+    + escapeHtml(str.slice(idx + q.length));
+}
+
+/* Devanāgarī → Kannada transliteration (adapted from Bhagavadgita viewer-src.html,
+   with avagraha ऽ → ಽ and Vedic accent mark handling added). */
+function devToKn(str) {
+  const V = {
+    '\u0905':'ಅ','\u0906':'ಆ','\u0907':'ಇ','\u0908':'ಈ',
+    '\u0909':'ಉ','\u090A':'ಊ','\u090B':'ಋ','\u0960':'ೠ',
+    '\u090C':'ಌ','\u0961':'ೡ','\u090F':'ಏ','\u0910':'ಐ',
+    '\u0913':'ಓ','\u0914':'ಔ',
+  };
+  const M = {
+    '\u093E':'ಾ','\u093F':'ಿ','\u0940':'ೀ','\u0941':'ು','\u0942':'ೂ',
+    '\u0943':'ೃ','\u0944':'ೄ','\u0947':'ೇ','\u0948':'ೈ',
+    '\u094B':'ೋ','\u094C':'ೌ','\u094D':'್',
+    '\u0902':'ಂ','\u0903':'ಃ','\u0901':'ಁ','\u0900':'ಀ',
+  };
+  const C = {
+    '\u0915':'ಕ','\u0916':'ಖ','\u0917':'ಗ','\u0918':'ಘ','\u0919':'ಙ',
+    '\u091A':'ಚ','\u091B':'ಛ','\u091C':'ಜ','\u091D':'ಝ','\u091E':'ಞ',
+    '\u091F':'ಟ','\u0920':'ಠ','\u0921':'ಡ','\u0922':'ಢ','\u0923':'ಣ',
+    '\u0924':'ತ','\u0925':'ಥ','\u0926':'ದ','\u0927':'ಧ','\u0928':'ನ',
+    '\u092A':'ಪ','\u092B':'ಫ','\u092C':'ಬ','\u092D':'ಭ','\u092E':'ಮ',
+    '\u092F':'ಯ','\u0930':'ರ','\u0932':'ಲ','\u0935':'ವ',
+    '\u0936':'ಶ','\u0937':'ಷ','\u0938':'ಸ','\u0939':'ಹ',
+    '\u0933':'ಳ','\u0929':'ನ','\u0931':'ರ','\u0934':'ಳ',
+  };
+  const S = {
+    '\u093D':'ಽ', /* अवग्रह → ಽ */
+    '\u0950':'ಓಂ',
+    '\u0964':'।','\u0965':'॥',
+    '\u0966':'೦','\u0967':'೧','\u0968':'೨','\u0969':'೩',
+    '\u096A':'೪','\u096B':'೫','\u096C':'೬','\u096D':'೭',
+    '\u096E':'೮','\u096F':'೯',
+    '\u0951':'','\u0952':'', /* strip stray Vedic udātta/anudātta if present */
+  };
+  const combined = Object.assign({}, V, M, C, S);
+  let res = Array.from(String(str || '')).map(ch => (ch in combined ? combined[ch] : ch)).join('');
+  // Normalize homorganic nasal clusters to anusvāra for idiomatic Kannada reading
+  res = res.replace(/ಙ್(?=[ಕಖಗಘ])/g, 'ಂ');
+  res = res.replace(/ಞ್(?=[ಚಛಜಝ])/g, 'ಂ');
+  res = res.replace(/ಣ್(?=[ಟಠಡಢ])/g, 'ಂ');
+  res = res.replace(/ನ್(?=[ತಥದಧ])/g, 'ಂ');
+  res = res.replace(/ಮ್(?=[ಪಫಬಭ])/g, 'ಂ');
+  return res;
+}
+
+function renderSanskrit(devText) {
+  return state.mulaScript === 'dev' ? devText : devToKn(devText);
+}
+
+const NODE_BY_ID = Object.fromEntries(NODES.map(n => [n.id, n]));
+const TIER_BY_ID = Object.fromEntries(TIERS.map(t => [t.id, t]));
+const ADJ = {};
+NODES.forEach(n => { ADJ[n.id] = { out: [], in: [] }; });
+EDGES.forEach(e => {
+  if (!ADJ[e.source] || !ADJ[e.target]) return;
+  ADJ[e.source].out.push(e);
+  ADJ[e.target].in.push(e);
+});
+
+const NODES_BY_SECTION = {};
+NODES.forEach(n => {
+  (n.sections || []).forEach(sec => {
+    if (!NODES_BY_SECTION[sec]) NODES_BY_SECTION[sec] = [];
+    NODES_BY_SECTION[sec].push(n);
+  });
+});
+
+function setScript(s) {
+  state.mulaScript = s;
+  document.body.classList.toggle('script-kn', s === 'kn');
+  document.body.classList.toggle('script-dev', s === 'dev');
+  document.querySelectorAll('#script-tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.script === s);
+  });
+  render();
+}
+
+function setView(v, id, chSel, sectionToScroll) {
+  state.view = v;
+  if (id) {
+    state.focusId = id;
+    state.mapSelectedId = id;
+  }
+  if (chSel !== undefined && chSel !== null) {
+    state.chapterSel = chSel;
+  }
+  document.querySelectorAll('#view-tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.view === v);
+  });
+  document.getElementById('view-chapters').hidden = v !== 'chapters';
+  document.getElementById('view-browse').hidden   = v !== 'browse';
+  document.getElementById('view-focus').hidden    = v !== 'focus';
+  document.getElementById('view-map').hidden      = v !== 'map';
+  document.getElementById('search-bar').hidden    = (v === 'map' || v === 'focus');
+
+  if (v === 'chapters') {
+    if (sectionToScroll) location.replace('#section:' + sectionToScroll);
+    else location.replace(state.chapterSel === 0 ? '#chapters:preface' : state.chapterSel === 1 ? '#chapters:1' : '#chapters:all');
+  } else if (v === 'focus') {
+    location.replace('#focus:' + state.focusId);
+  } else {
+    location.replace('#' + v);
+  }
+
+  render();
+
+  if (sectionToScroll) {
+    setTimeout(() => {
+      const card = document.getElementById('card-' + sectionToScroll);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        card.classList.add('flash');
+        setTimeout(() => card.classList.remove('flash'), 1600);
+      }
+    }, 60);
+  } else {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+}
+
+function jumpToSection(secKey) {
+  state.query = '';
+  const qEl = document.getElementById('q');
+  if (qEl) qEl.value = '';
+  setView('chapters', null, 1, secKey);
+}
+
+/* ============ CHAPTERS & PREFACE ============ */
+function renderChapters() {
+  const root = document.getElementById('view-chapters');
+  const q = state.query.trim().toLowerCase();
+  const sel = state.chapterSel;
+
+  const plannedBtns = CHAPTER_META.filter(m => m.status === 'planned').map(m =>
+    `<button class="ch-btn planned" disabled title="${escapeHtml(m.kn + ' — ಮುಂದಿನ ಹಂತದಲ್ಲಿ')}">${knNum(m.ch)}</button>`
+  ).join('');
+
+  const btnRow = `
+    <button class="ch-btn${sel === 0 ? ' active' : ''}" onclick="setView('chapters', null, 0)">${UI('prefaceTab')}</button>
+    <button class="ch-btn${sel === 1 ? ' active' : ''}" onclick="setView('chapters', null, 1)">${knNum(1)}</button>
+    <button class="ch-btn${sel === -1 ? ' active' : ''}" onclick="setView('chapters', null, -1)">${UI('allConceptsTab')}</button>
+    ${plannedBtns}
+    <div class="ch-planned-note">${UI('plannedHint')}</div>
+  `;
+
+  if (sel === 0) {
+    // Preface view
+    const items = (typeof NIRUKTA_PREFACE_KN !== 'undefined' ? NIRUKTA_PREFACE_KN : []).filter(p => {
+      if (!q) return true;
+      return (p.title + ' ' + p.body + ' ' + p.meta + ' ' + p.sourceRef).toLowerCase().includes(q);
+    });
+    const cardsHtml = items.length ? items.map(p => `
+      <article class="pref-card" id="pref-${p.id}">
+        <span class="pref-badge">${escapeHtml(p.badge)}</span>
+        <h2>${highlightText(p.title, q)}</h2>
+        <div class="pref-meta">${escapeHtml(p.meta)} · ${escapeHtml(p.sourceRef)}</div>
+        <div class="pref-body">${highlightText(p.body, q)}</div>
+      </article>
+    `).join('') : `<div class="empty-msg">${UI('noMatch')}</div>`;
+
+    root.innerHTML = `
+      <div class="ch-grid">${btnRow}</div>
+      <div class="ch-list-wrap">
+        <div class="ch-hd">ಪ್ರಸ್ತಾವನೆ — ನಿಘಂಟು ಮತ್ತು ನಿರುಕ್ತ</div>
+        <div class="ch-sub">ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರ ವಿಮರ್ಶಾತ್ಮಕ ಆವೃತ್ತಿಯ ಪ್ರಸ್ತಾವನೆಗಳು (ಆಕ್ಸ್‌ಫರ್ಡ್ ೧೯೨೦ &amp; ಲಾಹೋರ್ ೧೯೨೬) — ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ಪರಿಚಯ.</div>
+        <div class="ch-nav-row">
+          <span></span>
+          <button class="ch-nav-btn primary" onclick="setView('chapters', null, 1)">ಮುಂದೆ: ಅಧ್ಯಾಯ ೧ (ಪ್ರಥಮೋಽಧ್ಯಾಯಃ) →</button>
+        </div>
+        ${cardsHtml}
+        <div class="ch-nav-row">
+          <button class="ch-nav-btn" onclick="setView('browse')">ಪರಿಕಲ್ಪನೆಗಳ ಸೂಚಿ ನೋಡಿ</button>
+          <button class="ch-nav-btn primary" onclick="setView('chapters', null, 1)">ಮುಂದೆ: ಅಧ್ಯಾಯ ೧ (ಪ್ರಥಮೋಽಧ್ಯಾಯಃ) →</button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  if (sel === -1) {
+    // All concepts index
+    const sorted = NODES.slice().sort((a, b) => {
+      return (TIER_INDEX[a.tier] || 0) - (TIER_INDEX[b.tier] || 0) || a.kn.localeCompare(b.kn);
+    }).filter(n => {
+      if (!q) return true;
+      return (n.kn + ' ' + n.dev + ' ' + n.en + ' ' + (n.title.kn || '') + ' ' + (n.note.kn || '')).toLowerCase().includes(q);
+    });
+    const rows = sorted.map(n => `
+      <div class="ch-concept-row">
+        <span class="ch-concept-label" onclick="setView('focus', '${n.id}')">${highlightText(n.kn, q)}</span>
+        <span class="ch-verses">${escapeHtml(n.refs || '')}</span>
+      </div>
+    `).join('');
+    root.innerHTML = `
+      <div class="ch-grid">${btnRow}</div>
+      <div class="ch-list-wrap">
+        <div class="ch-hd">ಎಲ್ಲಾ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(sorted.length)})</div>
+        <div class="ch-sub">ಪ್ರಸ್ತಾವನೆ ಮತ್ತು ಪ್ರಥಮ ಅಧ್ಯಾಯದ ಪರಿಕಲ್ಪನೆಗಳು ಹಾಗೂ ಆಚಾರ್ಯರು.</div>
+        ${rows || `<div class="empty-msg">${UI('noMatch')}</div>`}
+      </div>
+    `;
+    return;
+  }
+
+  // Chapter 1 view
+  const sectionKeys = Object.keys(NIRUKTA_MULA).sort((a, b) => {
+    return parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10);
+  });
+
+  const filteredKeys = sectionKeys.filter(key => {
+    if (!q) return true;
+    const m = NIRUKTA_MULA[key];
+    const kn = (typeof NIRUKTA_KN !== 'undefined' && NIRUKTA_KN[key]) || '';
+    const knMula = devToKn(m.dev);
+    const haystack = [key, knNum(key), m.title.kn, m.title.en, m.dev, knMula, kn].join(' ').toLowerCase();
+    return haystack.includes(q);
+  });
+
+  const showAll = state.showAllMeaning;
+  const dropdownOpts = sectionKeys.map(k =>
+    `<option value="${k}">ಖಂಡ ${knNum(k)} — ${escapeHtml(NIRUKTA_MULA[k].title.kn.slice(0, 32))}</option>`
+  ).join('');
+
+  const sectionCards = filteredKeys.map(key => {
+    const m = NIRUKTA_MULA[key];
+    const meaning = (typeof NIRUKTA_KN !== 'undefined' && NIRUKTA_KN[key]) || '';
+    const mulaText = renderSanskrit(m.dev);
+    const chips = (NODES_BY_SECTION[key] || []).map(n =>
+      `<span class="sl-concept-chip" onclick="setView('focus', '${n.id}')">${escapeHtml(n.kn)}</span>`
+    ).join('');
+
+    return `
+      <article class="sl-card" id="card-${key}">
+        <div class="sl-head">
+          <span class="sl-ref">ನಿರುಕ್ತ ${knNum(key)}</span>
+          <span class="sl-pages">ಮೂಲ ಪು. ${escapeHtml(devToKn(m.bookPages))} · ಸರೂಪ್ ಅನುವಾದ ಪು. ${escapeHtml(knNum(m.sarupTransPage))}</span>
+        </div>
+        <div class="sl-topic">${highlightText(m.title.kn, q)}</div>
+        <div class="sl-verse">${highlightText(mulaText, q)}</div>
+        ${meaning ? `
+          <button class="sl-toggle-btn" id="btn-${key}" onclick="toggleSectionMeaning('${key}')">${showAll ? UI('hideMeaning') : UI('showMeaning')}</button>
+          <div class="sl-meaning${showAll ? '' : ' collapsed'}" id="meaning-${key}">${highlightText(meaning, q)}</div>
+        ` : ''}
+        ${chips ? `<div class="sl-concepts">${chips}</div>` : ''}
+      </article>
+    `;
+  }).join('');
+
+  const chConcepts = NODES.filter(n => (n.sections || []).some(s => s.startsWith('1.')));
+  const conceptListHtml = !q ? `
+    <div class="ch-section-hd">ಪ್ರಥಮ ಅಧ್ಯಾಯದ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(chConcepts.length)})</div>
+    ${chConcepts.map(n => `
+      <div class="ch-concept-row">
+        <span class="ch-concept-label" onclick="setView('focus', '${n.id}')">${escapeHtml(n.kn)}</span>
+        <span class="ch-verses">${escapeHtml(n.refs)}</span>
+      </div>
+    `).join('')}
+  ` : '';
+
+  root.innerHTML = `
+    <div class="ch-grid">${btnRow}</div>
+    <div class="ch-list-wrap">
+      <div class="ch-nav-row" style="margin-top:4px">
+        <button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆ</button>
+        <button class="ch-nav-btn" onclick="setView('map')">ಪರಿಕಲ್ಪನಾ ನಕ್ಷೆ ನೋಡಿ →</button>
+      </div>
+      <div class="ch-hd">ಅಧ್ಯಾಯ ೧ — ಪ್ರಥಮೋಽಧ್ಯಾಯಃ</div>
+      <div class="ch-sub">ಚತುರ್ವಿಧ ಪದಜಾತ, ಷಡ್ಭಾವವಿಕಾರ, ಉಪಸರ್ಗ–ನಿಪಾತಗಳು, ನಾಮಾಖ್ಯಾತಜತ್ವ ವಾದ, ಕೌತ್ಸನ ಆಕ್ಷೇಪ ಮತ್ತು ನಿರುಕ್ತದ ಮಹತ್ವ (ಖಂಡ ೧.೧–೧.೨೦).</div>
+
+      <div class="ch-controls">
+        <div class="ch-select-wrap">
+          <span>${UI('jumpToSection')}</span>
+          <select class="sh-dropdown" onchange="if(this.value){const el=document.getElementById('card-'+this.value); if(el){el.scrollIntoView({behavior:'smooth',block:'start'}); el.classList.add('flash'); setTimeout(()=>el.classList.remove('flash'),1500);} this.value='';}">
+            <option value="">${UI('selectOption')}</option>
+            ${dropdownOpts}
+          </select>
+        </div>
+        <div class="ch-toggle-group">
+          <button class="ch-toggle-btn${!showAll ? ' active' : ''}" id="global-only-mula" onclick="setGlobalMeaning(false)">${UI('onlyMula')}</button>
+          <button class="ch-toggle-btn${showAll ? ' active' : ''}" id="global-show-all" onclick="setGlobalMeaning(true)">${UI('mulaAndMeaning')}</button>
+        </div>
+      </div>
+
+      <div class="ch-section-hd" style="border-top:0;padding-top:0;margin-top:4px">ಖಂಡಗಳು (${knNum(filteredKeys.length)} / ${knNum(sectionKeys.length)})</div>
+      ${sectionCards || `<div class="empty-msg">${UI('noMatch')}</div>`}
+      ${conceptListHtml}
+      <div class="ch-nav-row" style="margin-top:20px">
+        <button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆಗೆ ಹಿಂತಿರುಗಿ</button>
+        <span style="font-size:12px;color:var(--ink-fade)">ಅಧ್ಯಾಯ ೨ ಮುಂದಿನ ಹಂತದಲ್ಲಿ</span>
+      </div>
+    </div>
+  `;
+}
+
+window.toggleSectionMeaning = function(key) {
+  const el = document.getElementById('meaning-' + key);
+  const btn = document.getElementById('btn-' + key);
+  if (el && btn) {
+    const collapsed = el.classList.toggle('collapsed');
+    btn.textContent = collapsed ? UI('showMeaning') : UI('hideMeaning');
+  }
+};
+
+window.setGlobalMeaning = function(show) {
+  state.showAllMeaning = show;
+  const bOnly = document.getElementById('global-only-mula');
+  const bAll  = document.getElementById('global-show-all');
+  if (bOnly) bOnly.classList.toggle('active', !show);
+  if (bAll)  bAll.classList.toggle('active', show);
+  document.querySelectorAll('.sl-meaning').forEach(el => {
+    el.classList.toggle('collapsed', !show);
+  });
+  document.querySelectorAll('.sl-toggle-btn').forEach(btn => {
+    btn.textContent = show ? UI('hideMeaning') : UI('showMeaning');
+  });
+};
+
+/* ============ BROWSE ============ */
+function renderBrowse() {
+  const root = document.getElementById('view-browse');
+  const q = state.query.trim().toLowerCase();
+  let html = '';
+  let total = 0;
+
+  TIERS.forEach(tier => {
+    const members = NODES.filter(n => n.tier === tier.id).filter(n => {
+      if (!q) return true;
+      const hay = [n.kn, n.dev, n.en, n.title.kn, n.note.kn, n.refs, tier.kn, tier.gloss.kn].join(' ').toLowerCase();
+      return hay.includes(q);
+    });
+    if (!members.length) return;
+    total += members.length;
+    html += `
+      <section class="tier-section">
+        <div class="tier-head">
+          <span class="tier-dot" style="background:${TIER_COLOR[tier.id]}"></span>
+          <span class="tier-name">${escapeHtml(tier.kn)}</span>
+          <span class="tier-gloss">${escapeHtml(tier.gloss.kn)}</span>
+          <span class="tier-count">${knNum(members.length)}</span>
+        </div>
+      </section>
+      <ul class="entry-list">
+        ${members.map(n => `
+          <li onclick="setView('focus', '${n.id}')">
+            <div>
+              <div class="label">${highlightText(n.kn, q)}</div>
+              <div class="sub">${highlightText(n.title.kn, q)}</div>
+            </div>
+            <span class="ref">${escapeHtml(n.refs)}</span>
+          </li>
+        `).join('')}
+      </ul>
+    `;
+  });
+
+  if (!total) html = `<div class="empty-msg">${UI('noMatch')}</div>`;
+  root.innerHTML = html;
+}
+
+/* ============ FOCUS ============ */
+function renderFocus() {
+  const root = document.getElementById('view-focus');
+  const n = NODE_BY_ID[state.focusId] || NODES[0];
+  const tier = TIER_BY_ID[n.tier];
+  const anchor = ANCHORS[n.id];
+
+  const anchorHtml = anchor ? `
+    <div class="focus-shloka">
+      <div class="shloka-script">${escapeHtml(renderSanskrit(anchor.dev))}</div>
+      <div class="shloka-ref">${escapeHtml(anchor.ref)}</div>
+      <div class="shloka-attr">${escapeHtml(anchor.source)}</div>
+    </div>
+  ` : '';
+
+  const secChips = (n.sections || []).map(sec =>
+    `<span class="sec-jump-chip" onclick="jumpToSection('${sec}')">ನಿರುಕ್ತ ${knNum(sec)} ↗</span>`
+  ).join('');
+
+  let html = `
+    <article class="focus-card">
+      <span class="tier-badge">
+        <span class="tdot" style="background:${TIER_COLOR[tier.id]}"></span>
+        ${escapeHtml(tier.kn)}
+      </span>
+      <h1>${escapeHtml(n.kn)}</h1>
+      <div class="subtitle">${escapeHtml(n.title.kn)} · <em>${escapeHtml(n.en)}</em></div>
+      <p class="note">${escapeHtml(n.note.kn)}</p>
+      ${n.highlight ? `<div class="yaska-box"><span class="yaska-prefix">${UI('highlightLabel')} · </span>${escapeHtml(n.highlight.kn)}</div>` : ''}
+      ${anchorHtml}
+      <div class="focus-sections">
+        <span class="fs-label">${UI('relatedSections')}</span>
+        ${secChips || `<span class="sec-jump-chip" onclick="setView('chapters', null, 0)">ಪ್ರಸ್ತಾವನೆ ↗</span>`}
+      </div>
+    </article>
+  `;
+
+  const out = ADJ[n.id]?.out || [];
+  const inc = ADJ[n.id]?.in || [];
+  if (out.length || inc.length) {
+    html += `<section class="relations">`;
+    if (out.length) {
+      html += `<h2>${UI('outgoing')}</h2><ul>`;
+      out.forEach(e => {
+        const other = NODE_BY_ID[e.target];
+        if (!other) return;
+        html += `
+          <li onclick="setView('focus', '${other.id}')">
+            <span class="edge-type" style="background:var(--e-${e.type})">${escapeHtml(UI(e.type))}</span>
+            <span class="edge-label">${escapeHtml((e.label && e.label.kn) || '')}</span>
+            <span class="other">${escapeHtml(other.kn)} →</span>
+          </li>
+        `;
+      });
+      html += `</ul>`;
+    }
+    if (inc.length) {
+      html += `<h2>${UI('incoming')}</h2><ul>`;
+      inc.forEach(e => {
+        const other = NODE_BY_ID[e.source];
+        if (!other) return;
+        html += `
+          <li onclick="setView('focus', '${other.id}')">
+            <span class="edge-type" style="background:var(--e-${e.type})">${escapeHtml(UI(e.type))}</span>
+            <span class="edge-label">${escapeHtml((e.label && e.label.kn) || '')}</span>
+            <span class="other">← ${escapeHtml(other.kn)}</span>
+          </li>
+        `;
+      });
+      html += `</ul>`;
+    }
+    html += `</section>`;
+  }
+
+  root.innerHTML = html;
+}
+
+/* ============ MAP (Canvas) ============ */
+const MAP_W = 1000, MAP_H = 1260;
+let mapCanvas = null, mapCtx = null, mmCanvas = null, mmCtx = null;
+let mapTransform = { x: 0, y: 0, scale: 1 };
+let mapDragging = false, mapDidDrag = false;
+let mapDragStart = { x: 0, y: 0 }, mapTransformStart = { x: 0, y: 0 };
+let mapPinching = false, mapPinchDist = 0, mapPinchScale = 1, mapPinchT = { x: 0, y: 0 };
+let mapActiveSet = new Set();
+
+function renderMap() {
+  const root = document.getElementById('view-map');
+  if (!document.getElementById('map-canvas-wrap')) {
+    const tierOpts = `<option value="all">${UI('allTiers')}</option>` +
+      TIERS.map(t => `<option value="${t.id}">${escapeHtml(t.kn)}</option>`).join('');
+    const legendHtml = TIERS.map(t =>
+      `<span class="map-legend-item"><span class="map-legend-dot" style="background:${TIER_COLOR[t.id]}"></span>${escapeHtml(t.kn)}</span>`
+    ).join('');
+
+    root.innerHTML = `
+      <div class="map-controls-panel">
+        <div class="map-control-item">
+          <label class="map-control-label" for="map-tier-select">${UI('mapFilterLabel')}</label>
+          <select id="map-tier-select" class="map-dropdown">${tierOpts}</select>
+        </div>
+        <span class="map-hint">${UI('mapHint')}</span>
+      </div>
+      <div class="map-canvas-wrap" id="map-canvas-wrap">
+        <canvas id="map-canvas"></canvas>
+        <div class="map-minimap"><canvas id="minimap-canvas" width="120" height="150"></canvas></div>
+        <div class="map-zoom-btns">
+          <button id="map-zoom-in" title="ಜೂಮ್ ಇನ್">+</button>
+          <button id="map-zoom-out" title="ಜೂಮ್ ಔಟ್">−</button>
+          <button id="map-zoom-reset" title="ಮರುಹೊಂದಿಸಿ">⟲</button>
+        </div>
+        <div id="map-tooltip" class="map-tooltip"></div>
+      </div>
+      <div id="map-drawer-slot"></div>
+      <div class="map-legend">${legendHtml}</div>
+    `;
+    document.getElementById('map-tier-select').onchange = (e) => {
+      state.mapTierSel = e.target.value;
+      updateMapActiveSet();
+      mapResetView();
+      drawMap();
+    };
+    initMapCanvas();
+  }
+  const selEl = document.getElementById('map-tier-select');
+  if (selEl) selEl.value = state.mapTierSel;
+  updateMapActiveSet();
+  mapResetView();
+  drawMap();
+  renderMapDrawer();
+}
+
+function updateMapActiveSet() {
+  mapActiveSet = new Set();
+  NODES.forEach(n => {
+    if (state.mapTierSel === 'all' || n.tier === state.mapTierSel) {
+      mapActiveSet.add(n.id);
+    }
+  });
+}
+
+function getCssVar(name, fallback) {
+  return getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback;
+}
+
+function resizeMapCanvas() {
+  if (!mapCanvas) return;
+  const wrap = document.getElementById('map-canvas-wrap');
+  const rect = wrap.getBoundingClientRect();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (rect.width === 0 || rect.height === 0) return;
+  mapCanvas.width = Math.round(rect.width * dpr);
+  mapCanvas.height = Math.round(rect.height * dpr);
+  mapCanvas.style.width = rect.width + 'px';
+  mapCanvas.style.height = rect.height + 'px';
+  mapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+function mapResetView() {
+  if (!mapCanvas) return;
+  resizeMapCanvas();
+  const rect = mapCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  let minX = MAP_W, maxX = 0, minY = MAP_H, maxY = 0;
+  NODES.forEach(n => {
+    if (!mapActiveSet.has(n.id)) return;
+    const pos = KG_POSITIONS[n.id];
+    if (!pos) return;
+    minX = Math.min(minX, pos[0] - 80);
+    maxX = Math.max(maxX, pos[0] + 80);
+    minY = Math.min(minY, pos[1] - 45);
+    maxY = Math.max(maxY, pos[1] + 55);
+  });
+  if (minX >= maxX) { minX = 0; maxX = MAP_W; minY = 0; maxY = MAP_H; }
+  const gw = maxX - minX, gh = maxY - minY;
+  const scale = Math.max(0.28, Math.min(rect.width / gw, rect.height / gh) * 0.94);
+  mapTransform.scale = scale;
+  mapTransform.x = rect.width / 2 - ((minX + maxX) / 2) * scale;
+  mapTransform.y = rect.height / 2 - ((minY + maxY) / 2) * scale;
+}
+
+function mapClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+function mapZoomAt(cx, cy, factor) {
+  const s0 = mapTransform.scale;
+  const s1 = mapClamp(s0 * factor, 0.25, 4.0);
+  const wx = (cx - mapTransform.x) / s0;
+  const wy = (cy - mapTransform.y) / s0;
+  mapTransform.scale = s1;
+  mapTransform.x = cx - wx * s1;
+  mapTransform.y = cy - wy * s1;
+  drawMap();
+}
+
+function findNodeAt(sx, sy) {
+  const wx = (sx - mapTransform.x) / mapTransform.scale;
+  const wy = (sy - mapTransform.y) / mapTransform.scale;
+  for (let i = NODES.length - 1; i >= 0; i--) {
+    const n = NODES[i];
+    if (!mapActiveSet.has(n.id)) continue;
+    const p = KG_POSITIONS[n.id];
+    if (!p) continue;
+    const dx = wx - p[0], dy = wy - p[1];
+    if (dx * dx + dy * dy <= (p[2] + 8) * (p[2] + 8)) return n;
+  }
+  return null;
+}
+
+function shortLabel(str, maxLen) {
+  return str.length > maxLen ? str.slice(0, maxLen - 1) + '…' : str;
+}
+
+function drawMap() {
+  if (!mapCanvas || !mapCtx) return;
+  const rect = mapCanvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const ctx = mapCtx;
+  const paper = getCssVar('--paper', '#fbf5e6');
+  const ink = getCssVar('--ink', '#1f1a13');
+  const inkSoft = getCssVar('--ink-soft', '#4a3f30');
+  const rule = getCssVar('--rule', '#d6c599');
+
+  ctx.save();
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, rect.width, rect.height);
+  ctx.translate(mapTransform.x, mapTransform.y);
+  ctx.scale(mapTransform.scale, mapTransform.scale);
+
+  // Subtle horizontal tier bands
+  const bandLabels = [
+    [60, 145, 'ಶಾಸ್ತ್ರ-ಮೂಲ'],
+    [255, 195, 'ಚತುರ್ವಿಧ ಪದಜಾತ'],
+    [455, 145, 'ಭಾವವಿಕಾರ'],
+    [615, 120, 'ನಾಮಾಖ್ಯಾತಜತ್ವ'],
+    [775, 100, 'ಕೌತ್ಸವಾದ · ವೇದಾರ್ಥ'],
+    [925, 90,  'ಪ್ರಯೋಜನ · ಜ್ಞಾನಪ್ರಶಂಸೆ'],
+    [1070, 155,'ಆಚಾರ್ಯರು · ಸಂಪ್ರದಾಯ'],
+  ];
+  bandLabels.forEach(([y, h, txt], idx) => {
+    if (idx % 2 === 0) {
+      ctx.fillStyle = 'rgba(214,197,153,0.12)';
+      ctx.fillRect(10, y - 20, MAP_W - 20, h);
+    }
+    ctx.fillStyle = 'rgba(122,108,84,0.45)';
+    ctx.font = '600 11px "Noto Sans Kannada", sans-serif';
+    ctx.textAlign = 'left';
+    ctx.fillText(txt, 24, y);
+  });
+
+  // Edges
+  EDGES.forEach(e => {
+    const a = KG_POSITIONS[e.source], b = KG_POSITIONS[e.target];
+    if (!a || !b) return;
+    const bothActive = mapActiveSet.has(e.source) && mapActiveSet.has(e.target);
+    const touchesSel = state.mapSelectedId && (e.source === state.mapSelectedId || e.target === state.mapSelectedId);
+    if (!bothActive && !touchesSel) return;
+
+    ctx.beginPath();
+    ctx.moveTo(a[0], a[1]);
+    ctx.lineTo(b[0], b[1]);
+    ctx.strokeStyle = getCssVar('--e-' + e.type, rule);
+    ctx.globalAlpha = touchesSel ? 0.92 : (state.mapSelectedId ? 0.14 : 0.36);
+    ctx.lineWidth = touchesSel ? 2.6 : 1.25;
+    ctx.stroke();
+
+    // Small directional arrowhead near target
+    if (touchesSel || mapTransform.scale >= 0.72) {
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      const tipX = b[0] - Math.cos(ang) * (b[2] + 3);
+      const tipY = b[1] - Math.sin(ang) * (b[2] + 3);
+      const al = touchesSel ? 8 : 5;
+      ctx.beginPath();
+      ctx.moveTo(tipX, tipY);
+      ctx.lineTo(tipX - Math.cos(ang - 0.45) * al, tipY - Math.sin(ang - 0.45) * al);
+      ctx.lineTo(tipX - Math.cos(ang + 0.45) * al, tipY - Math.sin(ang + 0.45) * al);
+      ctx.closePath();
+      ctx.fillStyle = getCssVar('--e-' + e.type, rule);
+      ctx.fill();
+    }
+  });
+  ctx.globalAlpha = 1;
+
+  // Nodes
+  NODES.forEach(n => {
+    const p = KG_POSITIONS[n.id];
+    if (!p) return;
+    const active = mapActiveSet.has(n.id);
+    const isSel = state.mapSelectedId === n.id;
+    const isNeighbor = state.mapSelectedId && EDGES.some(e =>
+      (e.source === state.mapSelectedId && e.target === n.id) ||
+      (e.target === state.mapSelectedId && e.source === n.id)
+    );
+    const col = TIER_COLOR[n.tier] || '#8b1e1a';
+
+    ctx.globalAlpha = !active ? 0.18 : (state.mapSelectedId && !isSel && !isNeighbor ? 0.35 : 1);
+
+    ctx.beginPath();
+    ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
+    ctx.fillStyle = col;
+    ctx.fill();
+    ctx.lineWidth = isSel ? 3.5 : 1.8;
+    ctx.strokeStyle = isSel ? ink : paper;
+    ctx.stroke();
+
+    // Label pill underneath node
+    const lbl = shortLabel(n.kn, mapTransform.scale < 0.7 ? 16 : 26);
+    ctx.font = (isSel ? '700 ' : '600 ') + '12.5px "Noto Sans Kannada", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const tw = ctx.measureText(lbl).width;
+    const ly = p[1] + p[2] + 4;
+    ctx.fillStyle = 'rgba(251,245,230,0.9)';
+    ctx.fillRect(p[0] - tw / 2 - 4, ly - 1, tw + 8, 17);
+    ctx.fillStyle = isSel ? ink : inkSoft;
+    ctx.fillText(lbl, p[0], ly);
+  });
+  ctx.restore();
+
+  // Minimap
+  if (mmCtx && mmCanvas) {
+    const mw = mmCanvas.width, mh = mmCanvas.height;
+    const sx = mw / MAP_W, sy = mh / MAP_H;
+    mmCtx.fillStyle = paper;
+    mmCtx.fillRect(0, 0, mw, mh);
+    NODES.forEach(n => {
+      const p = KG_POSITIONS[n.id];
+      if (!p) return;
+      mmCtx.beginPath();
+      mmCtx.arc(p[0] * sx, p[1] * sy, Math.max(2, p[2] * sx), 0, Math.PI * 2);
+      mmCtx.fillStyle = mapActiveSet.has(n.id) ? TIER_COLOR[n.tier] : '#d6c599';
+      mmCtx.fill();
+    });
+    // Viewport box
+    const vx = (-mapTransform.x / mapTransform.scale) * sx;
+    const vy = (-mapTransform.y / mapTransform.scale) * sy;
+    const vw = (rect.width / mapTransform.scale) * sx;
+    const vh = (rect.height / mapTransform.scale) * sy;
+    mmCtx.strokeStyle = '#9e3a1a';
+    mmCtx.lineWidth = 1.2;
+    mmCtx.strokeRect(vx, vy, vw, vh);
+  }
+}
+
+function renderMapDrawer() {
+  const slot = document.getElementById('map-drawer-slot');
+  if (!slot) return;
+  const n = NODE_BY_ID[state.mapSelectedId];
+  if (!n) {
+    slot.innerHTML = '';
+    return;
+  }
+  const tier = TIER_BY_ID[n.tier];
+  slot.innerHTML = `
+    <div class="map-drawer">
+      <div class="map-drawer-info">
+        <div class="map-drawer-title">${escapeHtml(n.kn)}</div>
+        <div class="map-drawer-sub">${escapeHtml(n.title.kn)}</div>
+        <div class="map-drawer-tier">${escapeHtml(tier.kn)} · ${escapeHtml(n.refs)}</div>
+      </div>
+      <button class="ch-nav-btn primary" onclick="setView('focus', '${n.id}')">${UI('openFocus')}</button>
+    </div>
+  `;
+}
+
+function initMapCanvas() {
+  mapCanvas = document.getElementById('map-canvas');
+  mapCtx = mapCanvas.getContext('2d');
+  mmCanvas = document.getElementById('minimap-canvas');
+  mmCtx = mmCanvas ? mmCanvas.getContext('2d') : null;
+  const tip = document.getElementById('map-tooltip');
+
+  document.getElementById('map-zoom-in').onclick = () => {
+    const r = mapCanvas.getBoundingClientRect();
+    mapZoomAt(r.width / 2, r.height / 2, 1.25);
+  };
+  document.getElementById('map-zoom-out').onclick = () => {
+    const r = mapCanvas.getBoundingClientRect();
+    mapZoomAt(r.width / 2, r.height / 2, 0.8);
+  };
+  document.getElementById('map-zoom-reset').onclick = () => {
+    state.mapSelectedId = null;
+    mapResetView();
+    drawMap();
+    renderMapDrawer();
+  };
+
+  mapCanvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const r = mapCanvas.getBoundingClientRect();
+    mapZoomAt(e.clientX - r.left, e.clientY - r.top, e.deltaY < 0 ? 1.12 : 0.89);
+  }, { passive: false });
+
+  mapCanvas.addEventListener('mousedown', e => {
+    mapDragging = true; mapDidDrag = false;
+    mapDragStart = { x: e.clientX, y: e.clientY };
+    mapTransformStart = { x: mapTransform.x, y: mapTransform.y };
+  });
+  window.addEventListener('mousemove', e => {
+    if (mapDragging && state.view === 'map') {
+      const dx = e.clientX - mapDragStart.x, dy = e.clientY - mapDragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 4) mapDidDrag = true;
+      mapTransform.x = mapTransformStart.x + dx;
+      mapTransform.y = mapTransformStart.y + dy;
+      drawMap();
+      if (tip) tip.classList.remove('visible');
+    } else if (state.view === 'map' && mapCanvas && tip) {
+      const r = mapCanvas.getBoundingClientRect();
+      const x = e.clientX - r.left, y = e.clientY - r.top;
+      if (x >= 0 && y >= 0 && x <= r.width && y <= r.height) {
+        const hit = findNodeAt(x, y);
+        if (hit) {
+          tip.textContent = hit.kn + '\n' + hit.refs;
+          tip.style.left = Math.min(r.width - 180, x + 12) + 'px';
+          tip.style.top = Math.max(8, y - 10) + 'px';
+          tip.classList.add('visible');
+          mapCanvas.style.cursor = 'pointer';
+        } else {
+          tip.classList.remove('visible');
+          mapCanvas.style.cursor = 'grab';
+        }
+      }
+    }
+  });
+  window.addEventListener('mouseup', () => { mapDragging = false; });
+
+  mapCanvas.addEventListener('click', e => {
+    if (mapDidDrag) return;
+    const r = mapCanvas.getBoundingClientRect();
+    const hit = findNodeAt(e.clientX - r.left, e.clientY - r.top);
+    state.mapSelectedId = hit ? hit.id : null;
+    drawMap();
+    renderMapDrawer();
+  });
+
+  // Touch drag & pinch
+  mapCanvas.addEventListener('touchstart', e => {
+    if (e.touches.length === 1) {
+      mapDragging = true; mapPinching = false; mapDidDrag = false;
+      mapDragStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+      mapTransformStart = { x: mapTransform.x, y: mapTransform.y };
+    } else if (e.touches.length === 2) {
+      mapDragging = false; mapPinching = true;
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      mapPinchDist = Math.hypot(dx, dy);
+      mapPinchScale = mapTransform.scale;
+      mapPinchT = { x: mapTransform.x, y: mapTransform.y };
+    }
+  }, { passive: true });
+  mapCanvas.addEventListener('touchmove', e => {
+    if (mapDragging && e.touches.length === 1) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - mapDragStart.x;
+      const dy = e.touches[0].clientY - mapDragStart.y;
+      if (Math.abs(dx) + Math.abs(dy) > 5) mapDidDrag = true;
+      mapTransform.x = mapTransformStart.x + dx;
+      mapTransform.y = mapTransformStart.y + dy;
+      drawMap();
+    } else if (mapPinching && e.touches.length === 2) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const d = Math.hypot(dx, dy);
+      const r = mapCanvas.getBoundingClientRect();
+      const cx = (e.touches[0].clientX + e.touches[1].clientX) / 2 - r.left;
+      const cy = (e.touches[0].clientY + e.touches[1].clientY) / 2 - r.top;
+      const s1 = mapClamp(mapPinchScale * (d / (mapPinchDist || 1)), 0.25, 4.0);
+      const wx = (cx - mapPinchT.x) / mapPinchScale;
+      const wy = (cy - mapPinchT.y) / mapPinchScale;
+      mapTransform.scale = s1;
+      mapTransform.x = cx - wx * s1;
+      mapTransform.y = cy - wy * s1;
+      drawMap();
+    }
+  }, { passive: false });
+  mapCanvas.addEventListener('touchend', () => { mapDragging = false; mapPinching = false; });
+
+  window.addEventListener('resize', () => {
+    if (state.view === 'map') {
+      resizeMapCanvas();
+      drawMap();
+    }
+  });
+}
+
+function updateFooter() {
+  const secCount = Object.keys(NIRUKTA_MULA).length;
+  document.getElementById('stats').textContent =
+    `ಪ್ರಸ್ತಾವನೆ + ಅಧ್ಯಾಯ ೧ (${knNum(secCount)} ಖಂಡಗಳು) · ${knNum(NODES.length)} ಪರಿಕಲ್ಪನೆಗಳು · ${knNum(EDGES.length)} ಸಂಬಂಧಗಳು · ${knNum(TIERS.length)} ವರ್ಗಗಳು · ಮೂಲ: ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`;
+}
+
+function render() {
+  if (state.view === 'chapters') renderChapters();
+  else if (state.view === 'browse') renderBrowse();
+  else if (state.view === 'focus') renderFocus();
+  else if (state.view === 'map') renderMap();
+  updateFooter();
+}
+
+function applyInitialHash() {
+  const h = decodeURIComponent((location.hash || '').slice(1));
+  if (!h) return;
+  if (h === 'browse') { state.view = 'browse'; }
+  else if (h === 'map') { state.view = 'map'; }
+  else if (h.startsWith('focus:')) {
+    const id = h.slice(6);
+    if (NODE_BY_ID[id]) { state.view = 'focus'; state.focusId = id; }
+  } else if (h === 'chapters:preface') { state.view = 'chapters'; state.chapterSel = 0; }
+  else if (h === 'chapters:1') { state.view = 'chapters'; state.chapterSel = 1; }
+  else if (h === 'chapters:all') { state.view = 'chapters'; state.chapterSel = -1; }
+  else if (h.startsWith('section:')) {
+    const sec = h.slice(8);
+    if (NIRUKTA_MULA[sec]) {
+      state.view = 'chapters';
+      state.chapterSel = 1;
+      setTimeout(() => {
+        const el = document.getElementById('card-' + sec);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('#script-tabs button').forEach(b => {
+    b.onclick = () => setScript(b.dataset.script);
+  });
+  document.querySelectorAll('#view-tabs button').forEach(b => {
+    b.onclick = () => setView(b.dataset.view);
+  });
+  const qEl = document.getElementById('q');
+  qEl.addEventListener('input', () => {
+    state.query = qEl.value;
+    if (state.view === 'chapters' || state.view === 'browse') render();
+  });
+
+  applyInitialHash();
+  document.querySelectorAll('#view-tabs button').forEach(b => {
+    b.classList.toggle('on', b.dataset.view === state.view);
+  });
+  document.getElementById('view-chapters').hidden = state.view !== 'chapters';
+  document.getElementById('view-browse').hidden   = state.view !== 'browse';
+  document.getElementById('view-focus').hidden    = state.view !== 'focus';
+  document.getElementById('view-map').hidden      = state.view !== 'map';
+  document.getElementById('search-bar').hidden    = (state.view === 'map' || state.view === 'focus');
+  render();
+});
+</script>
+</body>
+</html>
