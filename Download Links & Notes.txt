@@ -1,0 +1,98 @@
+﻿NIRUKTA & BANNANJE — PUBLIC DOMAIN BOOKS
+Download links for this folder
+=========================================================
+All texts below are in the public domain. Download each PDF and
+upload it into this Google Drive folder.
+
+
+Tip: Install the "Save to Google Drive" Chrome extension — you can
+right-click any PDF link and save it directly to this folder.
+=========================================================
+
+
+
+
+── YĀSKA'S NIRUKTA (core text) ─────────────────────────────────────
+
+
+1. Lakshman Sarup Edition — THE STANDARD CRITICAL EDITION
+   Sanskrit text + full English translation + indices (3 vols)
+   University of Punjab, 1921
+   ▶ https://archive.org/details/nighantuniruktao00yaskuoft
+   Direct PDF: https://archive.org/download/nighantuniruktao00yaskuoft/nighantuniruktao00yaskuoft.pdf
+   ★ Start here — this is the edition most cross-referenced in
+     modern scholarship on Vedic etymology.
+
+
+2. Nighaṇṭu and Nirukta (microform / Sanskrit text only)
+   Sanskrit text with appendix on relation to other Sanskrit works
+   ▶ https://archive.org/details/nighantuniruktao00yask
+
+
+3. R.G. Bhadkamkar Edition — Vol. II
+   Sanskrit, Allahabad University
+   ▶ https://archive.org/details/in.ernet.dli.2015.485860
+   Direct PDF: https://archive.org/download/in.ernet.dli.2015.485860/in.ernet.dli.2015.485860.pdf
+
+
+4. V.K. Rajavade Edition — Vol. I
+   Sanskrit, Bhandarkar Oriental Research Institute, Poona (1940)
+   ▶ https://archive.org/details/in.ernet.dli.2015.407538
+   Direct PDF: https://archive.org/download/in.ernet.dli.2015.407538/in.ernet.dli.2015.407538.pdf
+
+
+5. Chaukhamba Vidyabhavan Edition
+   Sanskrit text with Hindi commentary by Uma Shankar Sharma
+   ▶ https://archive.org/details/SlXC_nirukta-of-yaska-with-commentary-vidyabhavan-sanskrit-granthamala-series-no.-57-
+
+
+
+
+── BANNANJE GOVINDACHARYA ───────────────────────────────────────────
+
+
+6. Bhagavantana Nālnudi (Bhagavad Gita in Kannada)
+   Kannada, based on Bannanje's discourses — popular rendering
+   ▶ https://archive.org/details/bhagavadgita_bhagavantana_naalnudi_-_bannanje_govindacharya
+   Direct PDF: https://archive.org/download/bhagavadgita_bhagavantana_naalnudi_-_bannanje_govindacharya/bhagavadgita_bhagavantana_naalnudi_-_bannanje_govindacharya.pdf
+   Note: This is the discourse-based popular book, NOT the
+   technical 4-volume Gītā-bhāṣya (which remains in copyright).
+
+
+
+
+── HOW TO DOWNLOAD ─────────────────────────────────────────────────
+
+
+Option A — Chrome extension (easiest):
+  1. Install "Save to Google Drive" from Chrome Web Store
+  2. Open each Archive.org link above
+  3. Right-click the PDF download button → "Save to Google Drive"
+  4. Navigate to this folder: Nirukta & Bannanje — Public Domain Books
+
+
+Option B — Download then upload:
+  1. Click each "Direct PDF" link above to download to your computer
+  2. Drag and drop into this Google Drive folder
+
+
+Option C — rclone / command line:
+  rclone copy <local-pdf> gdrive:"Nirukta & Bannanje — Public Domain Books"/
+
+
+
+
+── ALSO AVAILABLE (plain text, searchable) ─────────────────────────
+
+
+GRETIL (Göttingen Register of Electronic Texts in Indian Languages)
+has a plain-text, machine-readable version of the Nirukta:
+▶ http://gretil.sub.uni-goettingen.de/gretil/1_sanskr/6_vedanga/3_nirukta/yasniruu.htm
+This is useful for word searches (e.g. finding all occurrences of
+"aśvattha" or "vaiśvānara" in Yāska's etymologies).
+
+
+=========================================================
+Created for Bhagavad Gītā grammar study project
+Chapter 15 analysis in progress — Puruṣottama Yoga
+=========================================================
