@@ -1,6 +1,6 @@
 /* positions.js — hand-laid coordinates for the Nirukta · Tatva Jalam concept map.
  *
- * Coordinate system: x in [0, 1100], y in [0, 1480], r = node radius.
+ * Coordinate system: x in [0, 1100], y in [0, 2120], r = node radius.
  * Spacious horizontal spacing (>= 165 units) prevents Kannada label overlap.
  */
 
@@ -67,7 +67,7 @@ const KG_POSITIONS = {
   'indra_rshi_samvada':      [785, 1435, 15],
   'bekanata_kusida':         [995, 1435, 14],
 
-  // ── Tier 9: Daivata Kanda Part 1 (Ch 7–9, y 1555–1650) ──────────────
+  // ── Tier 9: Daivata Kanda (Ch 7–12, y 1555–1835) ────────────────────
   'daivata_kanda':               [135, 1560, 18],
   'mantra_trividha':             [345, 1560, 15],
   'eka_atma_bahudha':            [565, 1560, 18],
@@ -78,16 +78,24 @@ const KG_POSITIONS = {
   'apri_devatah':                [565, 1650, 15],
   'prthivisthana_stuti':         [785, 1650, 15],
   'nadi_stuti':                  [995, 1650, 16],
+  'antarikshasthana_vayu':       [180, 1740, 16],
+  'rudra_brhaspati_yama':        [425, 1740, 15],
+  'soma_chandrama':              [675, 1740, 15],
+  'marut_gana':                  [920, 1740, 14],
+  'madhyama_sthana_devi':        [180, 1830, 15],
+  'dyusthana_ashvinau':          [425, 1830, 16],
+  'savitr_surya_vishnu':         [675, 1830, 16],
+  'saptarshi_devapatni':         [920, 1830, 15],
 
-  // ── Tier 10: Acharyas & Tradition (y 1775–1875) ─────────────────────
-  'yaska':                   [550, 1775, 20],
-  'shakatayana':             [115, 1805, 14],
-  'gargya':                  [275, 1845, 14],
-  'varsyayani_audumbarayana':[445, 1845, 14],
-  'agrayana':                [655, 1845, 14],
-  'shakapuni':               [825, 1805, 14],
-  'aitihasika_nairukta':     [985, 1845, 14],
-  'durga_sarup':             [550, 1875, 14],
+  // ── Tier 10: Acharyas & Tradition (y 1955–2055) ─────────────────────
+  'yaska':                   [550, 1955, 20],
+  'shakatayana':             [115, 1985, 14],
+  'gargya':                  [275, 2025, 14],
+  'varsyayani_audumbarayana':[445, 2025, 14],
+  'agrayana':                [655, 2025, 14],
+  'shakapuni':               [825, 1985, 14],
+  'aitihasika_nairukta':     [985, 2025, 14],
+  'durga_sarup':             [550, 2055, 14],
 };
 
 if (typeof window !== 'undefined') {
