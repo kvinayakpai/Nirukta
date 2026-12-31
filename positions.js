@@ -1,55 +1,69 @@
 /* positions.js — hand-laid coordinates for the Nirukta · Tatva Jalam concept map.
  *
- * Coordinate system: x in [0, 1000], y in [0, 1260], r = node radius.
- * Spacious horizontal spacing (>= 180 units) prevents Kannada label overlap.
+ * Coordinate system: x in [0, 1100], y in [0, 1480], r = node radius.
+ * Spacious horizontal spacing (>= 165 units) prevents Kannada label overlap.
  */
 
 const KG_POSITIONS = {
-  // ── Tier 1: Shastra (y 80–185) ──────────────────────────────────────
-  'nirukta':                [500,  90, 24],
-  'samamnaya':              [220, 140, 17],
-  'nighantu_compilation':   [780, 140, 17],
-  'recensions':             [500, 195, 14],
+  // ── Tier 1: Shastra (y 80–195) ──────────────────────────────────────
+  'nirukta':                 [550,  88, 24],
+  'samamnaya':               [230, 140, 17],
+  'nighantu_compilation':    [870, 140, 17],
+  'recensions':              [550, 192, 14],
 
-  // ── Tier 2: Padajata (y 280–400) ────────────────────────────────────
-  'chaturvidha_pada':       [500, 290, 19],
-  'nama':                   [150, 355, 15],
-  'akhyata':                [375, 355, 15],
-  'upasarga':               [625, 355, 15],
-  'nipata':                 [850, 355, 15],
-  'upamartha_nipata':       [630, 440, 12],
-  'karmopasangraha':        [795, 465, 12],
-  'padapurana':             [920, 435, 12],
+  // ── Tier 2: Padajata (y 290–445) ────────────────────────────────────
+  'chaturvidha_pada':        [550, 292, 19],
+  'nama':                    [155, 355, 15],
+  'akhyata':                 [390, 355, 15],
+  'upasarga':                [650, 355, 15],
+  'nipata':                  [895, 355, 15],
+  'upamartha_nipata':        [650, 440, 12],
+  'karmopasangraha':         [830, 440, 12],
+  'padapurana':              [1000, 440, 12],
 
-  // ── Tier 3: Bhavavikara (y 480–560) ─────────────────────────────────
-  'bhava_sattva':           [245, 485, 15],
-  'shad_bhavavikara':       [425, 515, 16],
-  'indriyanitya_vacana':    [155, 575, 14],
+  // ── Tier 3: Bhavavikara (y 510–585) ─────────────────────────────────
+  'bhava_sattva':            [260, 520, 15],
+  'shad_bhavavikara':        [470, 555, 16],
+  'indriyanitya_vacana':     [130, 585, 14],
 
-  // ── Tier 4: Vyutpatti (y 630–710) ───────────────────────────────────
-  'namakhyatajatva':        [345, 650, 17],
-  'dhatu':                  [140, 695, 14],
-  'gargya_purvapaksha':     [590, 660, 15],
-  'yaska_siddhanta':        [815, 660, 16],
+  // ── Tier 4: Vyutpatti & Nirvacana (y 665–745) ───────────────────────
+  'dhatu':                   [115, 705, 14],
+  'namakhyatajatva':         [290, 675, 17],
+  'gargya_purvapaksha':      [470, 725, 15],
+  'yaska_siddhanta':         [650, 675, 16],
+  'nirvacana_niyama':        [835, 675, 17],
+  'desha_bhasha':            [990, 740, 13],
+  'ekapada_anupadesha':      [815, 755, 13],
 
-  // ── Tier 5: Kautsa & Vedic Meaning (y 790–875) ──────────────────────
-  'kautsa_anarthakya':      [205, 815, 16],
-  'mantra_arthavattva':     [455, 815, 18],
-  'padaprakriti_samhita':   [700, 815, 15],
-  'devata_linga':           [875, 815, 14],
+  // ── Tier 5: Kautsa & Vedic Meaning (y 850–890) ──────────────────────
+  'kautsa_anarthakya':       [190, 860, 16],
+  'mantra_arthavattva':      [430, 860, 18],
+  'padaprakriti_samhita':    [690, 860, 15],
+  'devata_linga':            [915, 860, 14],
 
-  // ── Tier 6: Prayojana & Knowledge (y 940–1010) ──────────────────────
-  'vyakaranasya_kartsnya':  [245, 965, 15],
-  'sthanu_bharahara':       [505, 965, 16],
-  'vak_darshana':           [765, 965, 17],
+  // ── Tier 6: Prayojana & Knowledge (y 995–1025) ──────────────────────
+  'vyakaranasya_kartsnya':   [185, 1005, 15],
+  'sthanu_bharahara':        [425, 1005, 16],
+  'vak_darshana':            [675, 1005, 17],
+  'vidya_sukta':             [915, 1005, 15],
 
-  // ── Tier 7: Acharyas & Tradition (y 1110–1185) ──────────────────────
-  'yaska':                  [500, 1105, 20],
-  'shakatayana':            [155, 1140, 14],
-  'gargya':                 [325, 1175, 14],
-  'varsyayani_audumbarayana':[675, 1175, 14],
-  'agrayana':               [845, 1140, 13],
-  'durga_sarup':            [500, 1205, 14],
+  // ── Tier 7: Naighantuka & Legends (y 1140–1215) ─────────────────────
+  'gau_bahvartha':           [140, 1145, 16],
+  'aditya_ushas_ratrya':     [355, 1145, 15],
+  'vrtra_mimamsa':           [575, 1145, 17],
+  'sarasvati_dvividha':      [805, 1145, 16],
+  'devapi_shantanu':         [340, 1225, 14],
+  'vishvamitra_nadya':       [690, 1225, 15],
+
+  // ── Tier 8: Acharyas & Tradition (y 1335–1415) ──────────────────────
+  'yaska':                   [550, 1335, 20],
+  'shakatayana':             [115, 1365, 14],
+  'gargya':                  [275, 1405, 14],
+  'varsyayani_audumbarayana':[445, 1405, 14],
+  'agrayana':                [655, 1405, 14],
+  'shakapuni':               [825, 1365, 14],
+  'aitihasika_nairukta':     [985, 1405, 14],
+  'durga_sarup':             [550, 1435, 14],
 };
 
 if (typeof window !== 'undefined') {

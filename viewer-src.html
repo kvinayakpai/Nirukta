@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#f4ead8">
 <title>ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ — ಯಾಸ್ಕಮುನಿ</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%239e3a1a'/%3E%3Ctext x='32' y='44' font-family='serif' font-size='34' font-weight='700' text-anchor='middle' fill='%23fbf5e6'%3E%E0%B2%A8%E0%B2%BF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Tiro+Devanagari+Sanskrit:ital@0;1&family=Tiro+Kannada:ital@0;1&display=swap" rel="stylesheet">
@@ -22,6 +23,9 @@
   --t-vyutpatti:#3f7a4a;
   --t-kautsa:#2f6e7a;
   --t-prayojana:#3a4a7a;
+  --t-naighantuka:#7c4d2b;
+  --t-naigama:#5c6b2e;
+  --t-daivata:#9b4d1a;
   --t-acharya:#6a2e5a;
 
   /* Edge colors matching Tatva Jalam palette */
@@ -490,6 +494,8 @@ footer{
 <script src="positions.js"></script>
 <script src="nirukta_mula.js"></script>
 <script src="nirukta_kn.js"></script>
+<script src="chapters/ch02_mula.js"></script>
+<script src="chapters/ch02_kn.js"></script>
 <script>
 const UI_STRINGS = {
   brandName:        { kn: 'ನಿರುಕ್ತ · ತತ್ತ್ವ-ಜಾಲ', en: 'Nirukta · Tatva Jalam' },
@@ -501,7 +507,7 @@ const UI_STRINGS = {
   searchPlaceholder:{ kn: 'ಪ್ರಸ್ತಾವನೆ, ಖಂಡಗಳು, ಪರಿಕಲ್ಪನೆ ಅಥವಾ ಸಂಸ್ಕೃತ ಪದ ಹುಡುಕಿ…', en: 'Search preface, sections, concepts…' },
   prefaceTab:       { kn: 'ಪ್ರಸ್ತಾವನೆ', en: 'Preface' },
   allConceptsTab:   { kn: 'ಎಲ್ಲ', en: 'All' },
-  plannedHint:      { kn: 'ಅಧ್ಯಾಯ ೨–೧೨: ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.', en: 'Chapters 2–12 planned next.' },
+  plannedHint:      { kn: 'ಬಾಕಿ ಅಧ್ಯಾಯಗಳನ್ನು ಮುಂದಿನ ಹಂತದಲ್ಲಿ ಸೇರಿಸಲಾಗುವುದು.', en: 'Remaining chapters planned next.' },
   jumpToSection:    { kn: 'ಖಂಡಕ್ಕೆ ಹೋಗಿ:', en: 'Jump to section:' },
   selectOption:     { kn: '-- ಆರಿಸಿ --', en: '-- Select --' },
   onlyMula:         { kn: 'ಮೂಲ ಮಾತ್ರ', en: 'Mūla Only' },
@@ -516,6 +522,8 @@ const UI_STRINGS = {
   openFocus:        { kn: 'ಪೂರ್ಣ ವಿವರಣೆ ತೆರೆಯಿರಿ →', en: 'Open Focus →' },
   mapFilterLabel:   { kn: 'ವರ್ಗ:', en: 'Tier:' },
   allTiers:         { kn: 'ಎಲ್ಲಾ ವರ್ಗಗಳು', en: 'All Tiers' },
+  mapChapterLabel:  { kn: 'ಅಧ್ಯಾಯ:', en: 'Chapter:' },
+  allChapters:      { kn: 'ಎಲ್ಲಾ ಅಧ್ಯಾಯಗಳು', en: 'All Chapters' },
   mapHint:          { kn: 'ಎಳೆಯಲು ಡ್ರ್ಯಾಗ್ · ಜೂಮ್: ಸ್ಕ್ರೋಲ್ · ವಿವರ: ಕ್ಲಿಕ್', en: 'Drag to pan · Scroll to zoom · Click node' },
   'is-a':           { kn: 'ಪ್ರಕಾರ', en: 'IS-A' },
   'includes':       { kn: 'ಒಳಗೊಂಡಿದೆ', en: 'INCLUDES' },
@@ -534,11 +542,12 @@ const state = {
   lang: 'kn',
   mulaScript: 'kn',      // 'kn' (default) | 'dev'
   view: 'chapters',      // 'chapters' (default) | 'browse' | 'focus' | 'map'
-  chapterSel: 0,         // 0 = Preface, 1 = Ch 1, -1 = All Concepts
+  chapterSel: 0,         // 0 = Preface, 1..12 = Ch N, -1 = All Concepts
   focusId: 'nirukta',
   showAllMeaning: true,
   query: '',
   mapTierSel: 'all',
+  mapChapterSel: 'all',
   mapSelectedId: null,
 };
 
@@ -660,7 +669,9 @@ function setView(v, id, chSel, sectionToScroll) {
 
   if (v === 'chapters') {
     if (sectionToScroll) location.replace('#section:' + sectionToScroll);
-    else location.replace(state.chapterSel === 0 ? '#chapters:preface' : state.chapterSel === 1 ? '#chapters:1' : '#chapters:all');
+    else if (state.chapterSel === 0) location.replace('#chapters:preface');
+    else if (state.chapterSel === -1) location.replace('#chapters:all');
+    else location.replace('#chapters:' + state.chapterSel);
   } else if (v === 'focus') {
     location.replace('#focus:' + state.focusId);
   } else {
@@ -687,7 +698,8 @@ function jumpToSection(secKey) {
   state.query = '';
   const qEl = document.getElementById('q');
   if (qEl) qEl.value = '';
-  setView('chapters', null, 1, secKey);
+  const ch = parseInt(String(secKey).split('.')[0], 10) || 1;
+  setView('chapters', null, ch, secKey);
 }
 
 /* ============ CHAPTERS & PREFACE ============ */
@@ -696,20 +708,27 @@ function renderChapters() {
   const q = state.query.trim().toLowerCase();
   const sel = state.chapterSel;
 
-  const plannedBtns = CHAPTER_META.filter(m => m.status === 'planned').map(m =>
+  const readyChapters = CHAPTER_META.filter(m => m.ch > 0 && m.status === 'ready');
+  const plannedChapters = CHAPTER_META.filter(m => m.ch > 0 && m.status === 'planned');
+
+  const readyBtns = readyChapters.map(m =>
+    `<button class="ch-btn${sel === m.ch ? ' active' : ''}" onclick="setView('chapters', null, ${m.ch})" title="${escapeHtml(m.kn)}">${knNum(m.ch)}</button>`
+  ).join('');
+  const plannedBtns = plannedChapters.map(m =>
     `<button class="ch-btn planned" disabled title="${escapeHtml(m.kn + ' — ಮುಂದಿನ ಹಂತದಲ್ಲಿ')}">${knNum(m.ch)}</button>`
   ).join('');
 
   const btnRow = `
     <button class="ch-btn${sel === 0 ? ' active' : ''}" onclick="setView('chapters', null, 0)">${UI('prefaceTab')}</button>
-    <button class="ch-btn${sel === 1 ? ' active' : ''}" onclick="setView('chapters', null, 1)">${knNum(1)}</button>
+    ${readyBtns}
     <button class="ch-btn${sel === -1 ? ' active' : ''}" onclick="setView('chapters', null, -1)">${UI('allConceptsTab')}</button>
     ${plannedBtns}
-    <div class="ch-planned-note">${UI('plannedHint')}</div>
+    ${plannedChapters.length ? `<div class="ch-planned-note">${UI('plannedHint')}</div>` : ''}
   `;
 
   if (sel === 0) {
-    // Preface view
+    const prefMeta = CHAPTER_META.find(m => m.ch === 0) || {};
+    const firstReady = readyChapters[0];
     const items = (typeof NIRUKTA_PREFACE_KN !== 'undefined' ? NIRUKTA_PREFACE_KN : []).filter(p => {
       if (!q) return true;
       return (p.title + ' ' + p.body + ' ' + p.meta + ' ' + p.sourceRef).toLowerCase().includes(q);
@@ -723,19 +742,23 @@ function renderChapters() {
       </article>
     `).join('') : `<div class="empty-msg">${UI('noMatch')}</div>`;
 
+    const nextBtn = firstReady
+      ? `<button class="ch-nav-btn primary" onclick="setView('chapters', null, ${firstReady.ch})">ಮುಂದೆ: ಅಧ್ಯಾಯ ${knNum(firstReady.ch)} (${escapeHtml(devToKn(firstReady.dev || ''))}) →</button>`
+      : '';
+
     root.innerHTML = `
       <div class="ch-grid">${btnRow}</div>
       <div class="ch-list-wrap">
-        <div class="ch-hd">ಪ್ರಸ್ತಾವನೆ — ನಿಘಂಟು ಮತ್ತು ನಿರುಕ್ತ</div>
-        <div class="ch-sub">ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರ ವಿಮರ್ಶಾತ್ಮಕ ಆವೃತ್ತಿಯ ಪ್ರಸ್ತಾವನೆಗಳು (ಆಕ್ಸ್‌ಫರ್ಡ್ ೧೯೨೦ &amp; ಲಾಹೋರ್ ೧೯೨೬) — ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ಪರಿಚಯ.</div>
+        <div class="ch-hd">${escapeHtml(prefMeta.kn || 'ಪ್ರಸ್ತಾವನೆ')} — ನಿಘಂಟು ಮತ್ತು ನಿರುಕ್ತ</div>
+        <div class="ch-sub">${escapeHtml(prefMeta.subtitle || 'ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಅವರ ವಿಮರ್ಶಾತ್ಮಕ ಆವೃತ್ತಿಯ ಪ್ರಸ್ತಾವನೆಗಳು (ಆಕ್ಸ್‌ಫರ್ಡ್ ೧೯೨೦ & ಲಾಹೋರ್ ೧೯೨೬) — ಕನ್ನಡ ಅನುವಾದ ಮತ್ತು ಪರಿಚಯ.')}</div>
         <div class="ch-nav-row">
           <span></span>
-          <button class="ch-nav-btn primary" onclick="setView('chapters', null, 1)">ಮುಂದೆ: ಅಧ್ಯಾಯ ೧ (ಪ್ರಥಮೋಽಧ್ಯಾಯಃ) →</button>
+          ${nextBtn}
         </div>
         ${cardsHtml}
         <div class="ch-nav-row">
           <button class="ch-nav-btn" onclick="setView('browse')">ಪರಿಕಲ್ಪನೆಗಳ ಸೂಚಿ ನೋಡಿ</button>
-          <button class="ch-nav-btn primary" onclick="setView('chapters', null, 1)">ಮುಂದೆ: ಅಧ್ಯಾಯ ೧ (ಪ್ರಥಮೋಽಧ್ಯಾಯಃ) →</button>
+          ${nextBtn}
         </div>
       </div>
     `;
@@ -743,7 +766,6 @@ function renderChapters() {
   }
 
   if (sel === -1) {
-    // All concepts index
     const sorted = NODES.slice().sort((a, b) => {
       return (TIER_INDEX[a.tier] || 0) - (TIER_INDEX[b.tier] || 0) || a.kn.localeCompare(b.kn);
     }).filter(n => {
@@ -760,30 +782,32 @@ function renderChapters() {
       <div class="ch-grid">${btnRow}</div>
       <div class="ch-list-wrap">
         <div class="ch-hd">ಎಲ್ಲಾ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(sorted.length)})</div>
-        <div class="ch-sub">ಪ್ರಸ್ತಾವನೆ ಮತ್ತು ಪ್ರಥಮ ಅಧ್ಯಾಯದ ಪರಿಕಲ್ಪನೆಗಳು ಹಾಗೂ ಆಚಾರ್ಯರು.</div>
+        <div class="ch-sub">ಪ್ರಸ್ತಾವನೆ ಮತ್ತು ಲಭ್ಯವಿರುವ ಅಧ್ಯಾಯಗಳ (${knNum(readyChapters.length)} / ೧೨) ಪರಿಕಲ್ಪನೆಗಳು ಹಾಗೂ ಆಚಾರ್ಯರು.</div>
         ${rows || `<div class="empty-msg">${UI('noMatch')}</div>`}
       </div>
     `;
     return;
   }
 
-  // Chapter 1 view
-  const sectionKeys = Object.keys(NIRUKTA_MULA).sort((a, b) => {
-    return parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10);
-  });
+  // Dynamic Chapter N view
+  const meta = CHAPTER_META.find(m => m.ch === sel) || { ch: sel, kn: `ಅಧ್ಯಾಯ ${knNum(sel)}`, dev: '', subtitle: '' };
+  const prefix = sel + '.';
+  const sectionKeys = Object.keys(NIRUKTA_MULA)
+    .filter(k => k.startsWith(prefix))
+    .sort((a, b) => parseInt(a.split('.')[1], 10) - parseInt(b.split('.')[1], 10));
 
   const filteredKeys = sectionKeys.filter(key => {
     if (!q) return true;
     const m = NIRUKTA_MULA[key];
     const kn = (typeof NIRUKTA_KN !== 'undefined' && NIRUKTA_KN[key]) || '';
     const knMula = devToKn(m.dev);
-    const haystack = [key, knNum(key), m.title.kn, m.title.en, m.dev, knMula, kn].join(' ').toLowerCase();
+    const haystack = [key, knNum(key), (m.title && m.title.kn) || '', (m.title && m.title.en) || '', m.dev, knMula, kn].join(' ').toLowerCase();
     return haystack.includes(q);
   });
 
   const showAll = state.showAllMeaning;
   const dropdownOpts = sectionKeys.map(k =>
-    `<option value="${k}">ಖಂಡ ${knNum(k)} — ${escapeHtml(NIRUKTA_MULA[k].title.kn.slice(0, 32))}</option>`
+    `<option value="${k}">ಖಂಡ ${knNum(k)} — ${escapeHtml(((NIRUKTA_MULA[k].title && NIRUKTA_MULA[k].title.kn) || '').slice(0, 32))}</option>`
   ).join('');
 
   const sectionCards = filteredKeys.map(key => {
@@ -793,14 +817,17 @@ function renderChapters() {
     const chips = (NODES_BY_SECTION[key] || []).map(n =>
       `<span class="sl-concept-chip" onclick="setView('focus', '${n.id}')">${escapeHtml(n.kn)}</span>`
     ).join('');
+    const pageMeta = [];
+    if (m.bookPages) pageMeta.push(`ಮೂಲ ಪು. ${escapeHtml(devToKn(m.bookPages))}`);
+    if (m.sarupTransPage) pageMeta.push(`ಸರೂಪ್ ಅನುವಾದ ಪು. ${escapeHtml(knNum(m.sarupTransPage))}`);
 
     return `
       <article class="sl-card" id="card-${key}">
         <div class="sl-head">
           <span class="sl-ref">ನಿರುಕ್ತ ${knNum(key)}</span>
-          <span class="sl-pages">ಮೂಲ ಪು. ${escapeHtml(devToKn(m.bookPages))} · ಸರೂಪ್ ಅನುವಾದ ಪು. ${escapeHtml(knNum(m.sarupTransPage))}</span>
+          <span class="sl-pages">${pageMeta.join(' · ')}</span>
         </div>
-        <div class="sl-topic">${highlightText(m.title.kn, q)}</div>
+        <div class="sl-topic">${highlightText((m.title && m.title.kn) || '', q)}</div>
         <div class="sl-verse">${highlightText(mulaText, q)}</div>
         ${meaning ? `
           <button class="sl-toggle-btn" id="btn-${key}" onclick="toggleSectionMeaning('${key}')">${showAll ? UI('hideMeaning') : UI('showMeaning')}</button>
@@ -811,9 +838,9 @@ function renderChapters() {
     `;
   }).join('');
 
-  const chConcepts = NODES.filter(n => (n.sections || []).some(s => s.startsWith('1.')));
-  const conceptListHtml = !q ? `
-    <div class="ch-section-hd">ಪ್ರಥಮ ಅಧ್ಯಾಯದ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(chConcepts.length)})</div>
+  const chConcepts = NODES.filter(n => (n.sections || []).some(s => s.startsWith(prefix)));
+  const conceptListHtml = !q && chConcepts.length ? `
+    <div class="ch-section-hd">ಅಧ್ಯಾಯ ${knNum(sel)}ರ ಪ್ರಮುಖ ಪರಿಕಲ್ಪನೆಗಳು (${knNum(chConcepts.length)})</div>
     ${chConcepts.map(n => `
       <div class="ch-concept-row">
         <span class="ch-concept-label" onclick="setView('focus', '${n.id}')">${escapeHtml(n.kn)}</span>
@@ -822,15 +849,36 @@ function renderChapters() {
     `).join('')}
   ` : '';
 
+  const prevMeta = sel === 1
+    ? { ch: 0, label: '← ಪ್ರಸ್ತಾವನೆ' }
+    : readyChapters.slice().reverse().find(m => m.ch < sel);
+  const nextMeta = readyChapters.find(m => m.ch > sel);
+
+  const prevBtn = prevMeta
+    ? `<button class="ch-nav-btn" onclick="setView('chapters', null, ${prevMeta.ch})">${prevMeta.ch === 0 ? '← ಪ್ರಸ್ತಾವನೆ' : '← ಅಧ್ಯಾಯ ' + knNum(prevMeta.ch)}</button>`
+    : `<button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆ</button>`;
+  const nextBtnBottom = nextMeta
+    ? `<button class="ch-nav-btn primary" onclick="setView('chapters', null, ${nextMeta.ch})">ಮುಂದೆ: ಅಧ್ಯಾಯ ${knNum(nextMeta.ch)} →</button>`
+    : (sel < 12
+      ? `<span style="font-size:12px;color:var(--ink-fade)">ಅಧ್ಯಾಯ ${knNum(sel + 1)} ಮುಂದಿನ ಹಂತದಲ್ಲಿ</span>`
+      : `<button class="ch-nav-btn" onclick="setView('map')">ಪರಿಕಲ್ಪನಾ ನಕ್ಷೆ ನೋಡಿ →</button>`);
+
+  const rangeLabel = sectionKeys.length
+    ? `ಖಂಡ ${knNum(sectionKeys[0])}–${knNum(sectionKeys[sectionKeys.length - 1])}`
+    : '';
+  const subText = meta.subtitle
+    ? `${escapeHtml(meta.subtitle)}${rangeLabel ? ` (${rangeLabel}).` : ''}`
+    : (rangeLabel ? `${escapeHtml(meta.en || '')} (${rangeLabel}).` : '');
+
   root.innerHTML = `
     <div class="ch-grid">${btnRow}</div>
     <div class="ch-list-wrap">
       <div class="ch-nav-row" style="margin-top:4px">
-        <button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆ</button>
+        ${prevBtn}
         <button class="ch-nav-btn" onclick="setView('map')">ಪರಿಕಲ್ಪನಾ ನಕ್ಷೆ ನೋಡಿ →</button>
       </div>
-      <div class="ch-hd">ಅಧ್ಯಾಯ ೧ — ಪ್ರಥಮೋಽಧ್ಯಾಯಃ</div>
-      <div class="ch-sub">ಚತುರ್ವಿಧ ಪದಜಾತ, ಷಡ್ಭಾವವಿಕಾರ, ಉಪಸರ್ಗ–ನಿಪಾತಗಳು, ನಾಮಾಖ್ಯಾತಜತ್ವ ವಾದ, ಕೌತ್ಸನ ಆಕ್ಷೇಪ ಮತ್ತು ನಿರುಕ್ತದ ಮಹತ್ವ (ಖಂಡ ೧.೧–೧.೨೦).</div>
+      <div class="ch-hd">ಅಧ್ಯಾಯ ${knNum(sel)} — ${escapeHtml(meta.kn)}</div>
+      <div class="ch-sub">${subText}</div>
 
       <div class="ch-controls">
         <div class="ch-select-wrap">
@@ -850,8 +898,8 @@ function renderChapters() {
       ${sectionCards || `<div class="empty-msg">${UI('noMatch')}</div>`}
       ${conceptListHtml}
       <div class="ch-nav-row" style="margin-top:20px">
-        <button class="ch-nav-btn" onclick="setView('chapters', null, 0)">← ಪ್ರಸ್ತಾವನೆಗೆ ಹಿಂತಿರುಗಿ</button>
-        <span style="font-size:12px;color:var(--ink-fade)">ಅಧ್ಯಾಯ ೨ ಮುಂದಿನ ಹಂತದಲ್ಲಿ</span>
+        ${prevBtn}
+        ${nextBtnBottom}
       </div>
     </div>
   `;
@@ -1000,7 +1048,7 @@ function renderFocus() {
 }
 
 /* ============ MAP (Canvas) ============ */
-const MAP_W = 1000, MAP_H = 1260;
+let MAP_W = 1100, MAP_H = 1480;
 let mapCanvas = null, mapCtx = null, mmCanvas = null, mmCtx = null;
 let mapTransform = { x: 0, y: 0, scale: 1 };
 let mapDragging = false, mapDidDrag = false;
@@ -1008,11 +1056,25 @@ let mapDragStart = { x: 0, y: 0 }, mapTransformStart = { x: 0, y: 0 };
 let mapPinching = false, mapPinchDist = 0, mapPinchScale = 1, mapPinchT = { x: 0, y: 0 };
 let mapActiveSet = new Set();
 
+function computeMapBounds() {
+  let maxX = 1000, maxY = 1200;
+  Object.values(KG_POSITIONS).forEach(p => {
+    if (p[0] + 120 > maxX) maxX = p[0] + 120;
+    if (p[1] + 90 > maxY) maxY = p[1] + 90;
+  });
+  MAP_W = maxX;
+  MAP_H = maxY;
+}
+
 function renderMap() {
+  computeMapBounds();
   const root = document.getElementById('view-map');
+  const readyChapters = CHAPTER_META.filter(m => m.ch > 0 && m.status === 'ready');
   if (!document.getElementById('map-canvas-wrap')) {
     const tierOpts = `<option value="all">${UI('allTiers')}</option>` +
       TIERS.map(t => `<option value="${t.id}">${escapeHtml(t.kn)}</option>`).join('');
+    const chOpts = `<option value="all">${UI('allChapters')}</option>` +
+      readyChapters.map(m => `<option value="${m.ch}">ಅಧ್ಯಾಯ ${knNum(m.ch)}</option>`).join('');
     const legendHtml = TIERS.map(t =>
       `<span class="map-legend-item"><span class="map-legend-dot" style="background:${TIER_COLOR[t.id]}"></span>${escapeHtml(t.kn)}</span>`
     ).join('');
@@ -1022,12 +1084,14 @@ function renderMap() {
         <div class="map-control-item">
           <label class="map-control-label" for="map-tier-select">${UI('mapFilterLabel')}</label>
           <select id="map-tier-select" class="map-dropdown">${tierOpts}</select>
+          <label class="map-control-label" for="map-chapter-select" style="margin-left:8px">${UI('mapChapterLabel')}</label>
+          <select id="map-chapter-select" class="map-dropdown">${chOpts}</select>
         </div>
         <span class="map-hint">${UI('mapHint')}</span>
       </div>
       <div class="map-canvas-wrap" id="map-canvas-wrap">
         <canvas id="map-canvas"></canvas>
-        <div class="map-minimap"><canvas id="minimap-canvas" width="120" height="150"></canvas></div>
+        <div class="map-minimap"><canvas id="minimap-canvas" width="120" height="160"></canvas></div>
         <div class="map-zoom-btns">
           <button id="map-zoom-in" title="ಜೂಮ್ ಇನ್">+</button>
           <button id="map-zoom-out" title="ಜೂಮ್ ಔಟ್">−</button>
@@ -1044,10 +1108,32 @@ function renderMap() {
       mapResetView();
       drawMap();
     };
+    document.getElementById('map-chapter-select').onchange = (e) => {
+      state.mapChapterSel = e.target.value;
+      updateMapActiveSet();
+      mapResetView();
+      drawMap();
+    };
     initMapCanvas();
+  } else {
+    // Refresh dynamic dropdowns/legend when chapters or tiers change
+    const chEl = document.getElementById('map-chapter-select');
+    if (chEl) {
+      chEl.innerHTML = `<option value="all">${UI('allChapters')}</option>` +
+        readyChapters.map(m => `<option value="${m.ch}">ಅಧ್ಯಾಯ ${knNum(m.ch)}</option>`).join('');
+      chEl.value = state.mapChapterSel;
+    }
+    const selEl = document.getElementById('map-tier-select');
+    if (selEl) {
+      selEl.innerHTML = `<option value="all">${UI('allTiers')}</option>` +
+        TIERS.map(t => `<option value="${t.id}">${escapeHtml(t.kn)}</option>`).join('');
+      selEl.value = state.mapTierSel;
+    }
   }
   const selEl = document.getElementById('map-tier-select');
   if (selEl) selEl.value = state.mapTierSel;
+  const chEl = document.getElementById('map-chapter-select');
+  if (chEl) chEl.value = state.mapChapterSel;
   updateMapActiveSet();
   mapResetView();
   drawMap();
@@ -1056,10 +1142,11 @@ function renderMap() {
 
 function updateMapActiveSet() {
   mapActiveSet = new Set();
+  const chPrefix = state.mapChapterSel === 'all' ? null : (String(state.mapChapterSel) + '.');
   NODES.forEach(n => {
-    if (state.mapTierSel === 'all' || n.tier === state.mapTierSel) {
-      mapActiveSet.add(n.id);
-    }
+    const tierOk = state.mapTierSel === 'all' || n.tier === state.mapTierSel;
+    const chOk = !chPrefix || (n.sections || []).some(s => s.startsWith(chPrefix));
+    if (tierOk && chOk) mapActiveSet.add(n.id);
   });
 }
 
@@ -1090,14 +1177,14 @@ function mapResetView() {
     if (!mapActiveSet.has(n.id)) return;
     const pos = KG_POSITIONS[n.id];
     if (!pos) return;
-    minX = Math.min(minX, pos[0] - 80);
-    maxX = Math.max(maxX, pos[0] + 80);
-    minY = Math.min(minY, pos[1] - 45);
-    maxY = Math.max(maxY, pos[1] + 55);
+    minX = Math.min(minX, pos[0] - 90);
+    maxX = Math.max(maxX, pos[0] + 90);
+    minY = Math.min(minY, pos[1] - 48);
+    maxY = Math.max(maxY, pos[1] + 58);
   });
   if (minX >= maxX) { minX = 0; maxX = MAP_W; minY = 0; maxY = MAP_H; }
   const gw = maxX - minX, gh = maxY - minY;
-  const scale = Math.max(0.28, Math.min(rect.width / gw, rect.height / gh) * 0.94);
+  const scale = Math.max(0.24, Math.min(rect.width / gw, rect.height / gh) * 0.94);
   mapTransform.scale = scale;
   mapTransform.x = rect.width / 2 - ((minX + maxX) / 2) * scale;
   mapTransform.y = rect.height / 2 - ((minY + maxY) / 2) * scale;
@@ -1107,7 +1194,7 @@ function mapClamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
 function mapZoomAt(cx, cy, factor) {
   const s0 = mapTransform.scale;
-  const s1 = mapClamp(s0 * factor, 0.25, 4.0);
+  const s1 = mapClamp(s0 * factor, 0.22, 4.0);
   const wx = (cx - mapTransform.x) / s0;
   const wy = (cy - mapTransform.y) / s0;
   mapTransform.scale = s1;
@@ -1150,25 +1237,21 @@ function drawMap() {
   ctx.translate(mapTransform.x, mapTransform.y);
   ctx.scale(mapTransform.scale, mapTransform.scale);
 
-  // Subtle horizontal tier bands
-  const bandLabels = [
-    [60, 145, 'ಶಾಸ್ತ್ರ-ಮೂಲ'],
-    [255, 195, 'ಚತುರ್ವಿಧ ಪದಜಾತ'],
-    [455, 145, 'ಭಾವವಿಕಾರ'],
-    [615, 120, 'ನಾಮಾಖ್ಯಾತಜತ್ವ'],
-    [775, 100, 'ಕೌತ್ಸವಾದ · ವೇದಾರ್ಥ'],
-    [925, 90,  'ಪ್ರಯೋಜನ · ಜ್ಞಾನಪ್ರಶಂಸೆ'],
-    [1070, 155,'ಆಚಾರ್ಯರು · ಸಂಪ್ರದಾಯ'],
-  ];
-  bandLabels.forEach(([y, h, txt], idx) => {
+  // Dynamic horizontal tier bands computed from TIERS + KG_POSITIONS
+  TIERS.forEach((tier, idx) => {
+    const ys = NODES.filter(n => n.tier === tier.id && KG_POSITIONS[n.id]).map(n => KG_POSITIONS[n.id][1]);
+    if (!ys.length) return;
+    const yMin = Math.min(...ys) - 42;
+    const yMax = Math.max(...ys) + 54;
     if (idx % 2 === 0) {
-      ctx.fillStyle = 'rgba(214,197,153,0.12)';
-      ctx.fillRect(10, y - 20, MAP_W - 20, h);
+      ctx.fillStyle = 'rgba(214,197,153,0.13)';
+      ctx.fillRect(10, yMin, MAP_W - 20, yMax - yMin);
     }
-    ctx.fillStyle = 'rgba(122,108,84,0.45)';
-    ctx.font = '600 11px "Noto Sans Kannada", sans-serif';
+    ctx.fillStyle = 'rgba(122,108,84,0.52)';
+    ctx.font = '700 12px "Noto Sans Kannada", sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText(txt, 24, y);
+    ctx.textBaseline = 'top';
+    ctx.fillText(tier.kn, 24, yMin + 8);
   });
 
   // Edges
@@ -1183,11 +1266,10 @@ function drawMap() {
     ctx.moveTo(a[0], a[1]);
     ctx.lineTo(b[0], b[1]);
     ctx.strokeStyle = getCssVar('--e-' + e.type, rule);
-    ctx.globalAlpha = touchesSel ? 0.92 : (state.mapSelectedId ? 0.14 : 0.36);
+    ctx.globalAlpha = touchesSel ? 0.92 : (state.mapSelectedId ? 0.14 : 0.34);
     ctx.lineWidth = touchesSel ? 2.6 : 1.25;
     ctx.stroke();
 
-    // Small directional arrowhead near target
     if (touchesSel || mapTransform.scale >= 0.72) {
       const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
       const tipX = b[0] - Math.cos(ang) * (b[2] + 3);
@@ -1216,7 +1298,7 @@ function drawMap() {
     );
     const col = TIER_COLOR[n.tier] || '#8b1e1a';
 
-    ctx.globalAlpha = !active ? 0.18 : (state.mapSelectedId && !isSel && !isNeighbor ? 0.35 : 1);
+    ctx.globalAlpha = !active ? 0.16 : (state.mapSelectedId && !isSel && !isNeighbor ? 0.35 : 1);
 
     ctx.beginPath();
     ctx.arc(p[0], p[1], p[2], 0, Math.PI * 2);
@@ -1226,15 +1308,15 @@ function drawMap() {
     ctx.strokeStyle = isSel ? ink : paper;
     ctx.stroke();
 
-    // Label pill underneath node
-    const lbl = shortLabel(n.kn, mapTransform.scale < 0.7 ? 16 : 26);
-    ctx.font = (isSel ? '700 ' : '600 ') + '12.5px "Noto Sans Kannada", sans-serif';
+    // Crisp legible label pill underneath node
+    const lbl = shortLabel(n.kn, mapTransform.scale < 0.65 ? 20 : 30);
+    ctx.font = (isSel ? '700 ' : '600 ') + '13.5px "Noto Sans Kannada", sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'top';
     const tw = ctx.measureText(lbl).width;
     const ly = p[1] + p[2] + 4;
-    ctx.fillStyle = 'rgba(251,245,230,0.9)';
-    ctx.fillRect(p[0] - tw / 2 - 4, ly - 1, tw + 8, 17);
+    ctx.fillStyle = 'rgba(251,245,230,0.92)';
+    ctx.fillRect(p[0] - tw / 2 - 4, ly - 1, tw + 8, 18);
     ctx.fillStyle = isSel ? ink : inkSoft;
     ctx.fillText(lbl, p[0], ly);
   });
@@ -1254,7 +1336,6 @@ function drawMap() {
       mmCtx.fillStyle = mapActiveSet.has(n.id) ? TIER_COLOR[n.tier] : '#d6c599';
       mmCtx.fill();
     });
-    // Viewport box
     const vx = (-mapTransform.x / mapTransform.scale) * sx;
     const vy = (-mapTransform.y / mapTransform.scale) * sy;
     const vw = (rect.width / mapTransform.scale) * sx;
@@ -1409,8 +1490,14 @@ function initMapCanvas() {
 
 function updateFooter() {
   const secCount = Object.keys(NIRUKTA_MULA).length;
+  const ready = CHAPTER_META.filter(m => m.ch > 0 && m.status === 'ready').map(m => m.ch);
+  let chLabel = 'ಅಧ್ಯಾಯ ೧';
+  if (ready.length > 1) {
+    const lo = ready[0], hi = ready[ready.length - 1];
+    chLabel = `ಅಧ್ಯಾಯ ${knNum(lo)}–${knNum(hi)}${ready.length === 12 ? ' (ಸಂಪೂರ್ಣ)' : ''}`;
+  }
   document.getElementById('stats').textContent =
-    `ಪ್ರಸ್ತಾವನೆ + ಅಧ್ಯಾಯ ೧ (${knNum(secCount)} ಖಂಡಗಳು) · ${knNum(NODES.length)} ಪರಿಕಲ್ಪನೆಗಳು · ${knNum(EDGES.length)} ಸಂಬಂಧಗಳು · ${knNum(TIERS.length)} ವರ್ಗಗಳು · ಮೂಲ: ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`;
+    `ಪ್ರಸ್ತಾವನೆ + ${chLabel} (${knNum(secCount)} ಖಂಡಗಳು) · ${knNum(NODES.length)} ಪರಿಕಲ್ಪನೆಗಳು · ${knNum(EDGES.length)} ಸಂಬಂಧಗಳು · ${knNum(TIERS.length)} ವರ್ಗಗಳು · ಮೂಲ: ಲಕ್ಷ್ಮಣ ಸರೂಪ್ ಆವೃತ್ತಿ`;
 }
 
 function render() {
@@ -1430,13 +1517,17 @@ function applyInitialHash() {
     const id = h.slice(6);
     if (NODE_BY_ID[id]) { state.view = 'focus'; state.focusId = id; }
   } else if (h === 'chapters:preface') { state.view = 'chapters'; state.chapterSel = 0; }
-  else if (h === 'chapters:1') { state.view = 'chapters'; state.chapterSel = 1; }
   else if (h === 'chapters:all') { state.view = 'chapters'; state.chapterSel = -1; }
-  else if (h.startsWith('section:')) {
+  else if (h.startsWith('chapters:')) {
+    const num = parseInt(h.slice(9), 10);
+    const meta = CHAPTER_META.find(m => m.ch === num && m.status === 'ready');
+    if (meta) { state.view = 'chapters'; state.chapterSel = num; }
+  } else if (h.startsWith('section:')) {
     const sec = h.slice(8);
     if (NIRUKTA_MULA[sec]) {
+      const ch = parseInt(sec.split('.')[0], 10) || 1;
       state.view = 'chapters';
-      state.chapterSel = 1;
+      state.chapterSel = ch;
       setTimeout(() => {
         const el = document.getElementById('card-' + sec);
         if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });

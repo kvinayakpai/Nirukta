@@ -1,4 +1,4 @@
-"""verify.py — file integrity and bundle checks for the Nirukta · Tatva Jalam repo."""
+"""verify.py — file integrity and dynamic bundle checks for Nirukta · Tatva Jalam."""
 import os
 import re
 import sys
@@ -20,7 +20,20 @@ def main():
         elif fn != '.nojekyll' and os.path.getsize(p) == 0:
             errors.append(f"Empty file: {fn}")
 
+    src_path = os.path.join(ROOT, 'viewer-src.html')
     viewer_path = os.path.join(ROOT, 'viewer.html')
+    script_refs = []
+    if os.path.exists(src_path):
+        with open(src_path, 'r', encoding='utf-8') as f:
+            src_html = f.read()
+        script_refs = re.findall(r'<script\s+src="([^"]+\.js)"></script>', src_html)
+        for rel in script_refs:
+            p = os.path.join(ROOT, rel)
+            if not os.path.exists(p):
+                errors.append(f"viewer-src.html references missing JS file: {rel}")
+            elif os.path.getsize(p) == 0:
+                errors.append(f"viewer-src.html references empty JS file: {rel}")
+
     if os.path.exists(viewer_path):
         with open(viewer_path, 'r', encoding='utf-8') as f:
             html = f.read()
@@ -32,12 +45,13 @@ def main():
         closes = len(re.findall(r'</script>', html, re.I))
         if opens != closes:
             errors.append(f"Mismatched <script> ({opens}) vs </script> ({closes}) in viewer.html")
-        for fn in ('data.js', 'positions.js', 'nirukta_mula.js', 'nirukta_kn.js'):
-            marker = f"/* === inlined from {fn} === */"
+        for rel in script_refs:
+            marker = f"/* === inlined from {rel} === */"
             if marker not in html:
-                errors.append(f"Missing inlined marker for {fn} in viewer.html")
-            if f'<script src="{fn}"></script>' in html:
-                errors.append(f"Unreplaced external script tag for {fn} in viewer.html")
+                errors.append(f"Missing inlined marker for {rel} in viewer.html")
+        leftover = re.findall(r'<script\s+src="[^"]+\.js"></script>', html)
+        if leftover:
+            errors.append(f"Unreplaced external script tags in viewer.html: {leftover}")
 
     idx_path = os.path.join(ROOT, 'index.html')
     if os.path.exists(idx_path):
@@ -52,7 +66,7 @@ def main():
             print("  -", e)
         sys.exit(1)
 
-    print("OK verify.py: all required files exist, viewer.html bundle verified cleanly.")
+    print(f"OK verify.py: all required files and {len(script_refs)} inlined JS modules verified cleanly.")
 
 if __name__ == '__main__':
     main()
