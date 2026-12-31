@@ -67,15 +67,27 @@ const KG_POSITIONS = {
   'indra_rshi_samvada':      [785, 1435, 15],
   'bekanata_kusida':         [995, 1435, 14],
 
-  // ── Tier 9: Acharyas & Tradition (y 1560–1660) ──────────────────────
-  'yaska':                   [550, 1560, 20],
-  'shakatayana':             [115, 1590, 14],
-  'gargya':                  [275, 1630, 14],
-  'varsyayani_audumbarayana':[445, 1630, 14],
-  'agrayana':                [655, 1630, 14],
-  'shakapuni':               [825, 1590, 14],
-  'aitihasika_nairukta':     [985, 1630, 14],
-  'durga_sarup':             [550, 1660, 14],
+  // ── Tier 9: Daivata Kanda Part 1 (Ch 7–9, y 1555–1650) ──────────────
+  'daivata_kanda':               [135, 1560, 18],
+  'mantra_trividha':             [345, 1560, 15],
+  'eka_atma_bahudha':            [565, 1560, 18],
+  'tristhana_devata':            [785, 1560, 17],
+  'devata_akara_mimamsa':        [995, 1560, 14],
+  'chandas_nirukta':             [145, 1650, 14],
+  'agni_jatavedas_vaishvanara':  [355, 1650, 16],
+  'apri_devatah':                [565, 1650, 15],
+  'prthivisthana_stuti':         [785, 1650, 15],
+  'nadi_stuti':                  [995, 1650, 16],
+
+  // ── Tier 10: Acharyas & Tradition (y 1775–1875) ─────────────────────
+  'yaska':                   [550, 1775, 20],
+  'shakatayana':             [115, 1805, 14],
+  'gargya':                  [275, 1845, 14],
+  'varsyayani_audumbarayana':[445, 1845, 14],
+  'agrayana':                [655, 1845, 14],
+  'shakapuni':               [825, 1805, 14],
+  'aitihasika_nairukta':     [985, 1845, 14],
+  'durga_sarup':             [550, 1875, 14],
 };
 
 if (typeof window !== 'undefined') {
